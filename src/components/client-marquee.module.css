@@ -1,0 +1,146 @@
+.marquee {
+  --client-gap: clamp(0.65rem, 1.3vw, 1.1rem);
+  --client-width: clamp(12rem, 22vw, 16.5rem);
+  display: grid;
+  min-width: 0;
+}
+
+.rows {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.viewport {
+  min-width: 0;
+  overflow: hidden;
+  padding-block: 0.25rem 0.65rem;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 1rem,
+    black calc(100% - 1rem),
+    transparent
+  );
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: client-scroll 44s linear infinite;
+}
+
+.viewport[data-direction="right"] .track {
+  animation-duration: 36s;
+  animation-direction: reverse;
+}
+
+.list {
+  display: flex;
+  align-items: stretch;
+  gap: var(--client-gap);
+  padding-inline-end: var(--client-gap);
+}
+
+.card {
+  display: flex;
+  width: var(--client-width);
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 0.15rem);
+  padding: 0.85rem 0.9rem 1rem;
+  background: var(--card);
+  box-shadow: 0 8px 16px -12px color-mix(in oklab, var(--primary) 32%, transparent);
+  text-align: center;
+}
+
+.logo {
+  position: relative;
+  flex: none;
+  width: min(100%, 9rem);
+  height: 5rem;
+  margin-bottom: 0.15rem;
+  border-radius: 0.5rem;
+  background: var(--background);
+}
+
+.logo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.name {
+  color: var(--primary);
+  font-family: var(--font-serif);
+  font-size: 1.23rem;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.description {
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+@keyframes client-scroll {
+  to {
+    transform: translateX(-33.3333333333%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rows:hover .track {
+    animation-play-state: paused;
+  }
+
+  .card {
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 18px -10px color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list[aria-hidden="true"] {
+    display: none;
+  }
+
+  .viewport {
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .rows {
+    grid-auto-rows: auto;
+  }
+
+  .viewport .track {
+    width: 100%;
+    animation: none;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    padding-inline-end: 0;
+  }
+
+  .card {
+    width: auto;
+  }
+}

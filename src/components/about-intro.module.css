@@ -1,0 +1,207 @@
+.section {
+  background-color: color-mix(in srgb, var(--background) 62%, white);
+}
+
+.canvas {
+  width: min(100%, 2084px);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.layout {
+  display: grid;
+  align-items: start;
+  gap: 1.9rem;
+  max-width: 50rem;
+  margin-inline: auto;
+  padding: 2rem 1rem 2.5rem;
+}
+
+.artwork {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 918 / 648;
+  container-type: inline-size;
+}
+
+.facade {
+  inset: 0 auto auto 0;
+  width: 79.96%;
+  aspect-ratio: 734 / 583;
+  border-radius: 2.8cqi;
+}
+
+.interior {
+  inset: 35.66% 0 0 62.66%;
+  border: max(3px, 0.89cqi) solid var(--background);
+  border-radius: 3.2cqi;
+  background-color: var(--background);
+  box-shadow: 0 1.2rem 2.2rem -0.65rem color-mix(in srgb, var(--midnight-navy) 18%, transparent);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  inset: 81% auto auto 1.9%;
+  display: flex;
+  width: max(6.5rem, 21cqi);
+  min-height: max(2.45rem, 9cqi);
+  align-items: center;
+  gap: max(0.36rem, 1.4cqi);
+  padding: max(0.35rem, 1.3cqi) max(0.47rem, 1.9cqi);
+  border-radius: max(0.55rem, 1.65cqi);
+  background: var(--midnight-navy);
+  color: var(--pearl-white);
+  font-size: clamp(0.6rem, 2.05cqi, 1.17rem);
+  line-height: 1.32;
+  white-space: nowrap;
+}
+
+.badge strong {
+  display: block;
+  font-size: clamp(0.72rem, 2.4cqi, 1.39rem);
+}
+
+.badge svg {
+  width: max(1rem, 3.1cqi);
+  height: auto;
+  flex: none;
+  color: var(--copper);
+}
+
+.copy {
+  min-width: 0;
+}
+
+.copy :global(.eyebrow) {
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+}
+
+.section .copy .title {
+  margin-top: 0.75rem;
+
+  letter-spacing: -0.035em;
+
+  text-wrap: balance;
+}
+
+.description {
+  margin-top: 0.85rem;
+  color: var(--muted-foreground);
+}
+
+.disciplines {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.15rem;
+  padding-block: 0.9rem;
+  border-block: 1px solid var(--border);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.disciplines li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+  padding-inline-start: 0.22rem;
+}
+
+.disciplines strong {
+  font-weight: 750;
+}
+
+.disciplines svg {
+  width: 1.05rem;
+  height: auto;
+  margin-top: 0.1em;
+  color: var(--accent-ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  margin-top: 1.15rem;
+}
+
+.section .actions :global(.resort-action) {
+  min-height: 2.75rem;
+  padding: 0.55em 1.3em;
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: 44cqi minmax(0, 1fr);
+    column-gap: 4.05cqi;
+    max-width: none;
+    padding: 3.36cqi 2.8cqi 1.73cqi 5.04cqi;
+  }
+
+  .copy {
+    padding-top: 0.62cqi;
+  }
+
+  .copy :global(.eyebrow) {
+    gap: 0.66cqi;
+    font-size: max(0.75rem, 0.91cqi);
+  }
+
+  .copy :global(.eyebrow)::before {
+    width: 2cqi;
+  }
+
+  .section .copy .title {
+    margin-top: 1.48cqi;
+  }
+
+  .description {
+    margin-top: 1.23cqi;
+
+    letter-spacing: -0.018em;
+  }
+
+  .disciplines {
+    gap: 0.76cqi;
+    margin-top: 1.3cqi;
+    padding-block: 1.15cqi;
+    font-size: max(0.875rem, 1.04cqi);
+  }
+
+  .disciplines li {
+    gap: 0.85cqi;
+    padding-inline-start: 0.33cqi;
+  }
+
+  .disciplines svg {
+    width: max(1rem, 1.25cqi);
+  }
+
+  .actions {
+    column-gap: 1.15cqi;
+    margin-top: 1.64cqi;
+  }
+
+  .section .actions :global(.resort-action) {
+    min-height: max(2.5rem, 3.02cqi);
+    font-size: max(0.875rem, 1.04cqi);
+  }
+
+  .actions svg {
+    width: max(0.9rem, 1.1cqi);
+    height: auto;
+  }
+}

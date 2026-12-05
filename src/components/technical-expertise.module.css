@@ -1,0 +1,247 @@
+.section {
+  background-image: radial-gradient(
+    ellipse at 40% 67%,
+    color-mix(in srgb, var(--copper) 3%, transparent),
+    transparent 70%
+  );
+}
+
+.canvas {
+  position: relative;
+  max-width: 1774px;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-areas: "heading" "artwork" "standards";
+  gap: 1.5rem;
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  padding: 2.5rem 1rem 3rem;
+}
+
+.heading {
+  grid-area: heading;
+  min-width: 0;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 750;
+  letter-spacing: 0.025em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.kicker::before,
+.kicker::after {
+  width: 2em;
+  height: 2px;
+  background-color: currentColor;
+  content: "";
+}
+
+.section .heading .title {
+  margin-top: 0.13em;
+
+  letter-spacing: -0.035em;
+}
+
+.titleLine {
+  display: block;
+}
+
+.highlight {
+  color: var(--accent-ink);
+  background: linear-gradient(105deg, var(--accent-ink) 4%, var(--copper) 91%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.artwork {
+  position: relative;
+  grid-area: artwork;
+  min-width: 0;
+  aspect-ratio: 680 / 550;
+}
+
+.artworkLayer,
+.photoShadow,
+.photos {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.artworkLayer {
+  pointer-events: none;
+}
+
+.photoShadow {
+  filter: drop-shadow(0 1.2rem 1.15rem color-mix(in srgb, var(--midnight-navy) 16%, transparent));
+}
+
+.photos {
+  overflow: hidden;
+  clip-path: url("#technical-photo-frame");
+}
+
+.detailPhoto {
+  position: absolute;
+  inset: 66% 9.55% 0 45.55%;
+  clip-path: polygon(0 86%, 100% 0, 100% 100%, 0 100%);
+}
+
+.standards {
+  grid-area: standards;
+  min-width: 0;
+}
+
+.standard {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.875rem;
+  align-content: start;
+  padding-block: 0.875rem;
+}
+
+.standard + .standard::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--copper) 45%, transparent),
+    color-mix(in srgb, var(--copper) 15%, transparent)
+  );
+  content: "";
+}
+
+.iconBox {
+  display: grid;
+  grid-row: span 2;
+  align-self: start;
+  place-items: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--copper) 10%, transparent);
+  border-radius: 0.8rem;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--copper) 9%, var(--pearl-white)),
+    color-mix(in srgb, var(--copper) 22%, var(--pearl-white))
+  );
+  color: var(--accent-ink);
+}
+
+.iconBox svg {
+  width: 61%;
+  height: auto;
+}
+
+.standard dt {
+  font-size: var(--section-copy-size);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+.standard dd {
+  grid-column: 2;
+  margin-top: 0.22em;
+  color: var(--muted-foreground);
+}
+
+.copyBreak {
+  display: none;
+}
+
+.waves,
+.outlines {
+  position: absolute;
+  bottom: 0;
+  z-index: -1;
+  width: min(39%, 36rem);
+  color: var(--copper);
+  pointer-events: none;
+}
+
+.waves {
+  left: 0;
+  opacity: 0.43;
+  mask-image: linear-gradient(102deg, #000, transparent 95%);
+}
+
+.outlines {
+  right: 0;
+  width: min(24%, 26rem);
+  opacity: 0.38;
+  mask-image: linear-gradient(170deg, #000 5%, transparent 99%);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-areas: "artwork heading" "artwork standards";
+    grid-template-columns: 50cqi minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 1.5cqi 3.05cqi;
+    width: 100%;
+    padding: 4.16cqi 2.35cqi 5.4cqi 0;
+  }
+
+  .heading {
+    margin-block-start: -0.2cqi;
+    padding-inline-start: 0.73cqi;
+  }
+
+  .kicker {
+    font-size: max(0.8125rem, 1.27cqi);
+  }
+
+  .section .heading .title {
+    letter-spacing: 0.006em;
+  }
+
+  .artwork {
+    align-self: start;
+  }
+
+  .standard {
+    column-gap: 1.63cqi;
+    padding-block: 1.61cqi;
+  }
+
+  .iconBox {
+    width: 5cqi;
+    border-radius: 1.24cqi;
+  }
+
+  .standard dd {
+    letter-spacing: -0.031em;
+  }
+}
+
+@media (min-width: 1280px) {
+  .copyBreak {
+    display: initial;
+  }
+}
+
+@media (forced-colors: active) {
+  .highlight {
+    -webkit-text-fill-color: CanvasText;
+  }
+
+  .standard + .standard {
+    border-top: 1px solid CanvasText;
+  }
+}

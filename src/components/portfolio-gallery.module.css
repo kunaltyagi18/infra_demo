@@ -1,0 +1,28 @@
+.filter {
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.masonry {
+  column-count: 1;
+  column-gap: clamp(0.75rem, 1.4vw, 1.25rem);
+}
+
+.masonry > button {
+  display: inline-block;
+  margin-bottom: clamp(0.75rem, 1.4vw, 1.25rem);
+  break-inside: avoid;
+  vertical-align: top;
+}
+
+@media (min-width: 600px) {
+  .masonry {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry {
+    column-count: 3;
+  }
+}

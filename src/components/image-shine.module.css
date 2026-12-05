@@ -1,0 +1,75 @@
+.shine {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glint,
+.highlight,
+.label {
+  position: absolute;
+  pointer-events: none;
+}
+
+.glint {
+  inset: 0;
+  transform: translateX(-105%);
+  background: linear-gradient(
+    112deg,
+    transparent 32%,
+    color-mix(in srgb, var(--pearl-white) 10%, transparent) 43%,
+    color-mix(in srgb, var(--pearl-white) 32%, transparent) 50%,
+    color-mix(in srgb, var(--pearl-white) 10%, transparent) 57%,
+    transparent 68%
+  );
+}
+
+.highlight {
+  top: 0;
+  left: 0;
+  width: 8rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--pearl-white) 25%, transparent),
+    color-mix(in srgb, var(--pearl-white) 10%, transparent) 50%,
+    transparent 72%
+  );
+  transform: translate3d(var(--shine-x, 0px), var(--shine-y, 0px), 0) translate(-50%, -50%);
+}
+
+.label {
+  top: 0.65rem;
+  right: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent);
+  border-radius: 999px;
+  padding: 0.3rem 0.6rem;
+  background: var(--deep);
+  color: var(--primary-foreground);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.highlight,
+.label {
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .shine {
+    display: block;
+  }
+
+  :global([data-shine-active]) > .shine :is(.highlight, .label) {
+    opacity: 1;
+  }
+}

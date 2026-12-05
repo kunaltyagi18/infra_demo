@@ -1,0 +1,258 @@
+.section {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--soft-grey) 58%, var(--pearl-white));
+  border-radius: clamp(1rem, 2vw, 1.65rem);
+  background: var(--pearl-white);
+  color: var(--midnight-navy);
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--copper) 8%, transparent);
+}
+
+.figure {
+  --copper-edge: clamp(4px, 0.48cqi, 7px);
+  position: relative;
+  clip-path: polygon(0 0, 80% 0, 100% 47%, 84% 100%, 0 100%);
+  background: var(--copper);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    0 0,
+    calc(80% - var(--copper-edge)) 0,
+    calc(100% - var(--copper-edge)) 47%,
+    calc(84% - var(--copper-edge)) 100%,
+    0 100%
+  );
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 47% center;
+}
+
+.content {
+  position: relative;
+  z-index: 0;
+  min-width: 0;
+  padding: clamp(1.3rem, 2.55cqi, 2.8rem) clamp(1rem, 2.6cqi, 3rem) clamp(1.65rem, 3cqi, 3.35rem)
+    clamp(1.2rem, 1.65cqi, 1.85rem);
+}
+
+.content::before,
+.content::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+.content::before {
+  top: -10%;
+  right: -5%;
+  width: min(36%, 20rem);
+  height: min(32%, 12rem);
+  background: repeating-radial-gradient(
+    ellipse at 99% -35%,
+    transparent 0 6px,
+    color-mix(in srgb, var(--copper) 38%, transparent) 6px 7px
+  );
+  mask-image: linear-gradient(34deg, transparent 44%, #000 68%, transparent 100%);
+  transform: rotate(24deg);
+}
+
+.content::after {
+  right: -5%;
+  bottom: -2%;
+  width: min(62%, 34rem);
+  height: min(22%, 10rem);
+  background: repeating-radial-gradient(
+    ellipse at 68% 107%,
+    transparent 0 4px,
+    color-mix(in srgb, var(--copper) 23%, transparent) 4px 5px
+  );
+  mask-image: linear-gradient(151deg, transparent 35%, #000 59%, #000 80%, transparent);
+  transform: rotate(-8deg);
+}
+
+.section .eyebrow {
+  gap: clamp(0.65rem, 1.15cqi, 1.3rem);
+  font-size: clamp(0.7rem, 1.28cqi, 1.12rem);
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.section .eyebrow::before {
+  width: clamp(1.5rem, 3cqi, 3.3rem);
+  height: 2px;
+}
+
+.section .heading {
+  margin-top: 0.2em;
+
+  text-wrap: balance;
+}
+
+.heading span {
+  color: var(--accent-ink);
+}
+
+.intro {
+  margin-top: clamp(0.6rem, 1.2cqi, 1.15rem);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.12cqi, 1.1rem) clamp(0.8rem, 2cqi, 2rem);
+  margin-top: clamp(0.9rem, 1.5cqi, 1.55rem);
+}
+
+.field {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: clamp(0.35rem, 0.55cqi, 0.64rem);
+}
+
+.field[data-wide],
+.submit,
+.status {
+  grid-column: 1 / -1;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.4rem, 0.7cqi, 0.85rem);
+  font-size: clamp(0.8125rem, 1.12cqi, 1.1rem);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.icon {
+  flex: none;
+  width: clamp(1rem, 1.4cqi, 1.4rem);
+  height: auto;
+  color: var(--accent);
+  stroke-width: 2;
+}
+
+.required {
+  color: var(--accent-ink);
+}
+
+.section .field .control {
+  height: clamp(2.75rem, 3.18cqi, 3.57rem);
+  border: 1px solid color-mix(in srgb, var(--midnight-navy) 46%, var(--pearl-white));
+  border-radius: clamp(0.65rem, 0.86cqi, 1rem);
+  padding-inline: clamp(0.72rem, 1.4cqi, 1.45rem);
+  background: var(--pearl-white);
+  color: var(--midnight-navy);
+  font-size: clamp(0.875rem, 1.12cqi, 1.1rem);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.section .field .control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.section .field .control:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.section .field textarea.control {
+  min-height: clamp(5.5rem, 6.7cqi, 7.35rem);
+  padding-block: clamp(0.65rem, 0.9cqi, 1rem);
+}
+
+.section .submit {
+  display: inline-flex;
+  width: fit-content;
+  min-height: clamp(2.75rem, 3.9cqi, 4.2rem);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.55rem, 0.95cqi, 1.15rem);
+  margin-top: clamp(0.2rem, 0.55cqi, 0.65rem);
+  border-radius: clamp(0.65rem, 1.1cqi, 1.25rem);
+  padding-inline: clamp(1rem, 2cqi, 2.2rem);
+  background: var(--copper);
+  color: var(--midnight-navy);
+  font-size: clamp(0.875rem, 1.28cqi, 1.25rem);
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.submit:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--copper) 90%, var(--pearl-white));
+  box-shadow: 0 5px 13px color-mix(in srgb, var(--copper) 25%, transparent);
+}
+
+.submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.status {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .figure {
+    aspect-ratio: 1;
+    max-height: 26rem;
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 53% 100%, 0 92%);
+  }
+
+  .photo {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(92% - var(--copper-edge)),
+      53% calc(100% - var(--copper-edge)),
+      0 calc(92% - var(--copper-edge))
+    );
+  }
+
+  .photo img {
+    object-position: 47% 28%;
+  }
+
+  .content {
+    padding-inline: clamp(1rem, 4cqi, 1.65rem);
+  }
+}
+
+@media (max-width: 520px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section .field .control {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section .field .control,
+  .section .submit {
+    transition: none;
+  }
+}
