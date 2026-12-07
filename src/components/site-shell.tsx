@@ -29,13 +29,9 @@ import { SiteLogo } from "@/components/site-logo";
 import { SiteMotion } from "@/components/site-motion";
 
 const socials = [
-  [Facebook, "Facebook", "https://www.facebook.com/sumanassociatesrealestate"],
+  [Facebook, "Facebook", "https://www.facebook.com/ssiinfra"],
   [Linkedin, "LinkedIn", "https://www.linkedin.com/company/s-s-iinfra/"],
-  [
-    Instagram,
-    "Instagram",
-    "https://www.instagram.com/s.s.infra/profilecard/?igsh=anNsOWc2NWpucG8y",
-  ],
+  [Instagram, "Instagram", "https://www.instagram.com/s.s.infra/"],
 ] as const;
 
 export function ContactDetails({ enquiryHref }: { enquiryHref?: string } = {}) {
