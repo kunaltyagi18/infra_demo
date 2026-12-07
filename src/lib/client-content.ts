@@ -107,7 +107,7 @@ export const leadership = [
   {
     name: "Sameer Sher",
     role: "Chief Executive Officer",
-    image: "leadership/sameer-sher.png",
+    image: "leadership/sameer-sher-portrait.png",
     bioLead:
       "A visionary leader and dynamic entrepreneur, Sameer Sher leads S S INFRA as its CEO. With a Commerce background and",
     experience: "over 20 years of expertise in Business Development",

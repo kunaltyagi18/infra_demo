@@ -51,7 +51,7 @@ const imageDimensions: Record<string, readonly [number, number]> = {
   "service-residential.jpg": [793, 529],
   "sushil-sher.png": [695, 664],
   "leadership/saleem-khan.png": [360, 270],
-  "leadership/sameer-sher.png": [360, 270],
+  "leadership/sameer-sher-portrait.png": [360, 270],
   "leadership/sushil-sher.png": [360, 270],
   "work-visuals/about-facade-reference.webp": [734, 583],
   "work-visuals/about-meeting-room-reference.webp": [324, 398],
