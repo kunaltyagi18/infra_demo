@@ -107,31 +107,22 @@ export const leadership = [
   {
     name: "Sameer Sher",
     role: "Chief Executive Officer",
-    image: "leadership/sameer-sher-portrait.png",
-    bioLead:
-      "A visionary leader and dynamic entrepreneur, Sameer Sher leads S S INFRA as its CEO. With a Commerce background and",
+    bioLead: "With a Commerce background and",
     experience: "over 20 years of expertise in Business Development",
-    bioDetail:
-      ", Sameer excels in identifying growth opportunities, fostering strategic partnerships, and ensuring sustainable business expansion. His keen business acumen and relentless dedication have been instrumental in positioning S S INFRA as a trusted name in the construction industry.",
+    bioDetail: ", he builds partnerships and guides business growth.",
   },
   {
     name: "Sushil Sher",
     role: "Head of Civil Projects",
-    image: "leadership/sushil-sher.png",
-    bioLead:
-      "Sushil Sher, our Head of Civil Projects, is a seasoned Civil Engineer with an illustrious career spanning",
+    bioLead: "A civil engineer with",
     experience: "40+ years in the construction industry",
-    bioDetail:
-      ". His vast knowledge and hands-on experience in executing large-scale infrastructure projects make him a cornerstone of S S INFRA’s operations. Sushil’s commitment to precision, quality, and innovation has set the benchmark for excellence in every project he oversees.",
+    bioDetail: ", he oversees large-scale infrastructure projects.",
   },
   {
     name: "Saleem Khan",
     role: "Head of Interiors",
-    image: "leadership/saleem-khan.png",
-    bioLead:
-      "Saleem Khan leads our interiors division with unmatched creativity and expertise. A graduate of Delhi University, he brings",
+    bioLead: "A Delhi University graduate with",
     experience: "12+ years of experience in the interior design industry",
-    bioDetail:
-      ", specializing in transforming spaces into functional and aesthetically pleasing environments. His attention to detail and ability to tailor designs to client needs have earned him accolades and loyal clients over the years.",
+    bioDetail: ", he leads the design of functional interiors.",
   },
 ];

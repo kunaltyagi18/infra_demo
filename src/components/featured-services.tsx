@@ -6,15 +6,15 @@ import styles from "./featured-services.module.css";
 
 const featuredServices = [
   {
-    photo: "work-visuals/services-construction-reference.webp",
-    alt: "Commercial construction concept at sunset",
+    photo: "work-visuals/sector-site.webp",
+    alt: "Commercial building under construction in daylight",
     caption: "Commercial construction",
     title: "Construction",
     items: ["Residential", "Commercial", "Industrial", "Institutional"],
     href: "/services?category=construction#service-catalogue",
   },
   {
-    photo: "work-visuals/services-interior-reference.webp",
+    photo: "work-visuals/interior-example.webp",
     alt: "Residential living and dining room design concept",
     caption: "Residential interiors",
     title: "Interior Design",
@@ -62,7 +62,7 @@ function ServicesDecoration() {
   );
 }
 
-export function FeaturedServices() {
+export function FeaturedServices({ homepage = false }: { homepage?: boolean }) {
   return (
     <section
       id="residence"
@@ -89,15 +89,26 @@ export function FeaturedServices() {
           </header>
 
           <div className={styles["cards"]}>
-            {featuredServices.map(({ photo, alt, caption, title, items, href }) => (
-              <article key={title} className={`resort-shine-card ${styles["card"]}`}>
+            {featuredServices.map(({ photo, alt, caption, title, items, href }, index) => (
+              <article
+                id={
+                  homepage ? (index === 0 ? "construction-services" : "interior-design") : undefined
+                }
+                key={title}
+                className={`resort-shine-card scroll-mt-24 ${styles["card"]}`}
+              >
                 <figure className={styles["media"]}>
                   <a
                     href={href}
                     aria-label={"Explore " + title}
                     className={`resort-shine-surface ${styles["photo"]}`}
                   >
-                    <SiteImage src={media(photo)} alt={alt} loading="lazy" unoptimized />
+                    <SiteImage
+                      src={media(photo)}
+                      alt={alt}
+                      loading="lazy"
+                      sizes="(min-width: 1312px) 620px, (min-width: 768px) 47vw, 94vw"
+                    />
                     <ImageShine label="Explore" />
                   </a>
                   <figcaption className={styles["caption"]}>{caption}</figcaption>
@@ -119,6 +130,7 @@ export function FeaturedServices() {
             ))}
           </div>
 
+          {homepage && <div id="why-choose-us" className="scroll-mt-24" />}
           <ul className={styles["features"]} aria-label="Service strengths">
             {features.map(([Icon, title, description]) => (
               <li key={title} data-scroll-card>

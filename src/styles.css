@@ -49,7 +49,6 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
   --color-sidebar: var(--sidebar);
-  --color-deep: var(--deep);
   --font-serif: var(--site-serif, "Cormorant Garamond"), Georgia, serif;
   --font-sans: var(--site-sans, "DM Sans"), system-ui, sans-serif;
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -63,58 +62,54 @@
 
 :root {
   --radius: 0.75rem;
-  --midnight-navy: #081526;
-  --pearl-white: #f8f7f4;
-  --copper: #b87345;
-  --soft-grey: #e2e5e9;
+  --ink: #302820;
+  --ivory: #fffdf8;
+  --cream: #f6eee3;
+  --sand: #eadbc6;
+  --bronze: #bb9361;
+  --bronze-ink: #775128;
+  --warm-border: #ded0bc;
   --section-heading-size: clamp(1.75rem, 2.7vw, 2.625rem);
   --section-card-title-size: clamp(1.15rem, 1.55vw, 1.45rem);
   --section-copy-size: clamp(0.9rem, 1.1vw, 1rem);
 
-  /* Copper text uses contrast-adjusted shades on light and dark surfaces. */
-  --background: var(--pearl-white);
-  --foreground: var(--midnight-navy);
-  --card: var(--pearl-white);
-  --card-foreground: var(--midnight-navy);
-  --popover: var(--pearl-white);
-  --popover-foreground: var(--midnight-navy);
-  --primary: var(--midnight-navy);
-  --primary-foreground: var(--pearl-white);
-  --secondary: var(--soft-grey);
-  --secondary-foreground: var(--midnight-navy);
-  --muted: var(--soft-grey);
-  --muted-foreground: color-mix(in srgb, var(--midnight-navy) 76%, var(--pearl-white));
-  --accent: var(--copper);
-  --accent-foreground: var(--midnight-navy);
-  --accent-ink: color-mix(in srgb, var(--copper) 65%, var(--midnight-navy));
-  --accent-contrast: color-mix(in srgb, var(--copper) 78%, var(--pearl-white));
+  /* Use the deeper bronze tone for text and icons on light surfaces. */
+  --background: var(--ivory);
+  --foreground: var(--ink);
+  --card: var(--ivory);
+  --card-foreground: var(--ink);
+  --popover: var(--ivory);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--cream);
+  --secondary-foreground: var(--ink);
+  --muted: var(--cream);
+  --muted-foreground: #605348;
+  --accent: var(--bronze);
+  --accent-foreground: #261a0e;
+  --accent-ink: var(--bronze-ink);
+  --accent-contrast: var(--bronze-ink);
   --destructive: var(--accent-ink);
-  --destructive-foreground: var(--pearl-white);
-  --border: var(--soft-grey);
-  --input: color-mix(in srgb, var(--midnight-navy) 55%, var(--soft-grey));
+  --destructive-foreground: var(--ivory);
+  --border: var(--warm-border);
+  --input: color-mix(in srgb, var(--ink) 55%, var(--sand));
   --ring: var(--accent-ink);
   --focus-outline: var(--ring);
-  --deep: var(--midnight-navy);
-  --chart-1: var(--copper);
-  --chart-2: var(--midnight-navy);
-  --chart-3: var(--soft-grey);
+  --chart-1: var(--bronze);
+  --chart-2: var(--ink);
+  --chart-3: var(--sand);
   --chart-4: var(--accent-ink);
   --chart-5: var(--accent-contrast);
-  --sidebar: var(--pearl-white);
-  --sidebar-foreground: var(--midnight-navy);
-  --sidebar-primary: var(--midnight-navy);
-  --sidebar-primary-foreground: var(--pearl-white);
-  --sidebar-accent: var(--soft-grey);
-  --sidebar-accent-foreground: var(--midnight-navy);
-  --sidebar-border: var(--soft-grey);
+  --sidebar: var(--ivory);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--ivory);
+  --sidebar-accent: var(--sand);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--sand);
   --sidebar-ring: var(--accent-ink);
-  --hero-overlay: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--midnight-navy) 96%, transparent) 0%,
-    color-mix(in srgb, var(--midnight-navy) 72%, transparent) 43%,
-    color-mix(in srgb, var(--midnight-navy) 28%, transparent) 100%
-  );
-  --shadow-soft: 0 20px 50px -20px color-mix(in srgb, var(--midnight-navy) 24%, transparent);
+  --shadow-soft: 0 20px 50px -20px color-mix(in srgb, var(--ink) 24%, transparent);
 }
 
 .resort-content section h2,
@@ -166,9 +161,6 @@
   .font-serif {
     font-family: var(--font-serif);
   }
-}
-@utility bg-hero-overlay {
-  background-image: var(--hero-overlay);
 }
 @utility shadow-soft {
   box-shadow: var(--shadow-soft);
@@ -233,7 +225,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    color-mix(in srgb, var(--pearl-white) 45%, transparent),
+    color-mix(in srgb, var(--ivory) 45%, transparent),
     transparent
   );
   animation: shine 2.8s ease-in-out infinite;
@@ -296,43 +288,117 @@
   }
 }
 
+.resort-home-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: clamp(34.5rem, calc(86svh - 65px), 49rem);
+  grid-template-rows: 1fr auto;
+  background: var(--ivory);
+}
+
+.resort-hero .resort-hero-accent {
+  color: color-mix(in srgb, var(--bronze) 52%, var(--ivory));
+}
+
+.resort-home-hero .resort-hero-accent {
+  color: var(--accent-ink);
+}
+
+.resort-hero-layout,
+.resort-hero-links,
+.resort-page-hero-layout {
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3.8vw, 3.75rem);
+}
+
+.resort-hero-layout {
+  position: relative;
+  display: grid;
+  width: 100%;
+  align-items: start;
+  padding-block: clamp(1.65rem, 3.35vw, 3.75rem) 1.25rem;
+}
+
+.resort-hero-intro {
+  min-width: 0;
+  max-width: 37rem;
+}
+
+.resort-hero-backdrop,
+.resort-page-hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.resort-hero-backdrop picture,
+.resort-hero-backdrop img,
+.resort-page-hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resort-hero-backdrop img {
+  object-position: 77% 62%;
+}
+
+.resort-hero-backdrop::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ivory) 87%, transparent),
+    color-mix(in srgb, var(--ivory) 74%, transparent) 30%,
+    color-mix(in srgb, var(--ivory) 28%, transparent) 48%,
+    transparent 65%
+  );
+  content: "";
+}
+
+.resort-hero-links {
+  position: relative;
+  width: 100%;
+  padding-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
 .resort-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
   width: fit-content;
   max-width: 100%;
-  gap: 0.35rem 0.6rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--ivory);
 }
 
 .resort-hero-shortcut {
   display: flex;
+  min-width: 0;
   align-items: center;
-  gap: 0.8rem;
-  padding: 0.55rem 0.7rem;
-  border-radius: 0.45rem;
-  color: var(--pearl-white);
-}
-
-.resort-hero-shortcut:hover {
-  background: color-mix(in srgb, var(--copper) 18%, var(--midnight-navy));
+  gap: 0.65rem;
+  padding: 0.55rem 0.85rem;
+  color: var(--ink);
+  transition: background-color 180ms ease;
 }
 
 .resort-hero-shortcut + .resort-hero-shortcut {
-  position: relative;
+  border-inline-start: 1px solid var(--border);
 }
 
-.resort-hero-shortcut + .resort-hero-shortcut::before {
-  position: absolute;
-  inset: 25% auto 25% -0.3rem;
-  width: 1px;
-  background: color-mix(in srgb, var(--soft-grey) 28%, transparent);
-  content: "";
+.resort-hero-shortcut:hover {
+  background: var(--sand);
 }
 
 .resort-hero-shortcut svg {
-  flex-shrink: 0;
-  color: var(--accent);
+  flex: none;
+  color: var(--accent-ink);
 }
 
 .resort-hero-shortcut strong,
@@ -342,7 +408,7 @@
 }
 
 .resort-hero-shortcut small {
-  color: color-mix(in srgb, var(--pearl-white) 86%, transparent);
+  color: var(--muted-foreground);
   font-size: 0.75rem;
 }
 
@@ -350,85 +416,71 @@
   outline-offset: -3px;
 }
 
-.resort-hero-layout,
-.resort-hero-links {
-  max-width: 113rem;
-  padding-inline: clamp(1.25rem, 5.1vw, 6rem);
-}
-
-.resort-hero-layout {
-  position: relative;
-  display: grid;
-  min-height: clamp(31rem, 36vw, 42rem);
-  margin-inline: auto;
-  padding-block: clamp(2rem, 4vw, 4.5rem);
-}
-
-.resort-home-hero {
+.resort-page-hero {
   position: relative;
   isolation: isolate;
+  background: var(--ink);
 }
 
-.resort-hero-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
+.resort-page-hero-layout {
+  padding-block: calc(65px + clamp(2rem, 4vw, 4rem)) clamp(2rem, 4vw, 4rem);
 }
 
-.resort-hero-backdrop img {
+.resort-page-hero-photo::after {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 55%;
-}
-
-.resort-hero-backdrop::after {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--midnight-navy) 79%, transparent),
-    color-mix(in srgb, var(--midnight-navy) 67%, transparent) 32%,
-    color-mix(in srgb, var(--midnight-navy) 19%, transparent) 57%,
-    transparent 73%
-  );
+  background: rgb(29 24 19 / 67%);
   content: "";
 }
 
-.resort-home-hero .resort-hero-actions {
-  border-radius: 0.75rem;
-  background-color: color-mix(in srgb, var(--deep) 83%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--soft-grey) 40%, transparent);
+@media (min-width: 54rem) and (min-aspect-ratio: 6/5) {
+  .resort-hero-layout {
+    align-items: center;
+  }
+
+  .resort-hero-intro {
+    max-width: min(41vw, 37rem);
+  }
+
+  .resort-hero-backdrop img {
+    object-position: 73% 56%;
+  }
+
+  .resort-hero-backdrop::after {
+    background: linear-gradient(
+      104deg,
+      color-mix(in srgb, var(--ivory) 91%, transparent),
+      color-mix(in srgb, var(--ivory) 84%, transparent) 19%,
+      color-mix(in srgb, var(--ivory) 65%, transparent) 35%,
+      color-mix(in srgb, var(--ivory) 20%, transparent) 52%,
+      transparent 68%
+    );
+  }
 }
 
-.resort-home-hero .resort-hero-links {
-  padding-bottom: clamp(1.5rem, 3vw, 3.2rem);
+@media (min-width: 54rem) {
+  .resort-page-hero-photo::after {
+    background: linear-gradient(
+      90deg,
+      rgb(29 24 19 / 83%),
+      rgb(29 24 19 / 68%) 42%,
+      rgb(29 24 19 / 16%) 80%,
+      transparent
+    );
+  }
 }
 
 .resort-footer {
-  background-image: radial-gradient(
-    ellipse at top left,
-    color-mix(in srgb, var(--copper) 7%, var(--midnight-navy)),
-    transparent 62%
-  );
+  background: var(--cream);
 }
 
 .resort-header {
-  background-color: var(--midnight-navy);
-  border-bottom-color: color-mix(in srgb, var(--soft-grey) 22%, transparent);
+  background-color: var(--ivory);
+  border-bottom-color: var(--border);
 }
 
-:is(.bg-deep, .resort-header, .text-primary-foreground) {
-  --focus-outline: var(--accent-contrast);
-}
-
-:is(.bg-card, .bg-background, .bg-secondary) {
-  --focus-outline: var(--ring);
+.site-logo-mark {
+  filter: brightness(0) opacity(0.83);
 }
 
 .resort-header :focus-visible,
@@ -455,35 +507,7 @@
 @media (hover: hover) {
   .resort-property-card:hover {
     border-color: color-mix(in oklab, var(--accent) 50%, var(--border));
-    box-shadow: 0 8px 20px color-mix(in srgb, var(--midnight-navy) 9%, transparent);
-  }
-}
-
-.resort-hero-intro {
-  min-width: 0;
-  max-width: 43rem;
-  align-self: center;
-  padding-block: clamp(1rem, 2.5vw, 2.5rem);
-}
-
-@media (max-width: 54rem) {
-  .resort-hero-layout {
-    min-height: auto;
-    padding-top: 1.25rem;
-    padding-bottom: 2rem;
-  }
-
-  .resort-hero-backdrop img {
-    object-position: 58% center;
-  }
-
-  .resort-hero-backdrop::after {
-    background: linear-gradient(
-      105deg,
-      color-mix(in srgb, var(--midnight-navy) 82%, transparent),
-      color-mix(in srgb, var(--midnight-navy) 74%, transparent) 60%,
-      color-mix(in srgb, var(--midnight-navy) 39%, transparent)
-    );
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--ink) 9%, transparent);
   }
 }
 
@@ -557,10 +581,6 @@
     padding: 0.25rem 0.3rem;
   }
 
-  .resort-hero-shortcut + .resort-hero-shortcut::before {
-    left: 0;
-  }
-
   .resort-hero-shortcut svg {
     width: 0.875rem;
     height: 0.875rem;
@@ -578,11 +598,11 @@
   }
 
   .resort-content .resort-hero-intro h1 {
-    font-size: clamp(1.95rem, 8.8vw, 2.5rem);
+    font-size: clamp(2.35rem, 8.4vw, 3.55rem);
   }
 
   .resort-content .resort-page-hero h1 {
-    font-size: 1.75rem;
+    font-size: clamp(2.1rem, 6.25vw, 2.85rem);
   }
 
   .resort-content section h3:where(:not([data-section-heading], [data-card-heading])) {
@@ -644,7 +664,7 @@
   }
   :is(main article, main a.bg-accent, footer a.bg-accent):hover {
     translate: 0 -4px;
-    box-shadow: 0 10px 24px color-mix(in srgb, var(--midnight-navy) 16%, transparent);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--ink) 16%, transparent);
   }
 }
 
@@ -753,100 +773,4 @@
 }
 .eyebrow::before {
   background: var(--accent);
-}
-.bg-deep .eyebrow,
-.text-primary-foreground .eyebrow {
-  color: var(--accent-contrast);
-}
-
-.project-highlights {
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid color-mix(in srgb, var(--soft-grey) 15%, transparent);
-  background: var(--midnight-navy);
-  color: var(--pearl-white);
-}
-
-.project-highlights-window {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.project-highlights-track {
-  display: flex;
-  width: max-content;
-  animation: project-highlights-scroll 34s linear infinite;
-}
-
-.project-highlights-window[data-paused="true"] .project-highlights-track,
-.project-highlights-window:hover .project-highlights-track {
-  animation-play-state: paused;
-}
-
-.project-highlights-list {
-  display: flex;
-}
-
-.project-highlight {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-width: max(16rem, 25vw);
-  padding: 0.3rem clamp(1rem, 3vw, 3rem);
-  border-inline-end: 1px solid color-mix(in srgb, var(--soft-grey) 18%, transparent);
-  white-space: nowrap;
-}
-
-.project-highlight svg {
-  flex-shrink: 0;
-  color: var(--accent);
-}
-
-.project-highlight strong {
-  margin-inline-end: 0.55rem;
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-}
-
-.project-highlight span span {
-  font-size: 0.75rem;
-  color: color-mix(in srgb, var(--pearl-white) 76%, transparent);
-}
-
-.project-highlights-toggle {
-  display: grid;
-  min-width: 4.25rem;
-  min-height: 2.25rem;
-  padding-inline: 0.5rem;
-  font-size: 0.75rem;
-  flex-shrink: 0;
-  place-items: center;
-  border-inline-start: 1px solid color-mix(in srgb, var(--soft-grey) 18%, transparent);
-  cursor: pointer;
-}
-
-.project-highlights-toggle:hover {
-  background: color-mix(in srgb, var(--pearl-white) 12%, transparent);
-}
-
-@keyframes project-highlights-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-highlights-window {
-    overflow-x: auto;
-  }
-
-  .project-highlights-track {
-    animation: none;
-  }
-
-  .project-highlights-list[aria-hidden="true"],
-  .project-highlights-toggle {
-    display: none;
-  }
 }

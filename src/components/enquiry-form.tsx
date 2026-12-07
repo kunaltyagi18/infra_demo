@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Mail,
@@ -15,7 +15,14 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { SiteImage } from "@/components/site-image";
 import { ImageShine } from "@/components/image-shine";
-import { email, enquiryEndpoint, media, services } from "@/lib/client-content";
+import { submitEnquiry } from "@/app/actions/submit-enquiry";
+import { email, media, services } from "@/lib/client-content";
+import {
+  enquiryLimits,
+  validateEnquiry,
+  type EnquiryErrors,
+  type EnquiryFieldName,
+} from "@/lib/enquiry-validation";
 import styles from "./enquiry-form.module.css";
 
 function EnquiryField({
@@ -23,17 +30,21 @@ function EnquiryField({
   label,
   required,
   wide,
+  name,
+  errors,
   children,
 }: {
   icon: LucideIcon;
   label: string;
   required?: boolean;
   wide?: boolean;
+  name: EnquiryFieldName;
+  errors: EnquiryErrors;
   children: ReactNode;
 }) {
   return (
-    <label className={styles["field"]} data-wide={wide || undefined}>
-      <span className={styles["label"]}>
+    <div className={styles["field"]} data-wide={wide || undefined}>
+      <label htmlFor={`enquiry-${name}`} className={styles["label"]}>
         <Icon className={styles["icon"]} aria-hidden="true" />
         <span>
           {label}
@@ -44,57 +55,69 @@ function EnquiryField({
             </span>
           )}
         </span>
-      </span>
+      </label>
       {children}
-    </label>
+      {errors[name] && (
+        <span id={`enquiry-error-${name}`} className={styles["error"]}>
+          {errors[name]}
+        </span>
+      )}
+    </div>
   );
 }
 
 export function EnquiryForm({ requestedService }: { requestedService?: string | undefined } = {}) {
   const defaultSubject = services.find(({ id }) => id === requestedService)?.name;
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [errors, setErrors] = useState<EnquiryErrors>({});
+  const sending = useRef(false);
+
+  function fieldProps(name: EnquiryFieldName) {
+    return {
+      id: `enquiry-${name}`,
+      name,
+      maxLength: enquiryLimits[name],
+      readOnly: state === "sending",
+      "aria-invalid": errors[name] ? true : undefined,
+      "aria-describedby": errors[name] ? `enquiry-error-${name}` : undefined,
+      className: styles["control"],
+    };
+  }
+
+  function showErrors(form: HTMLFormElement, feedback: EnquiryErrors) {
+    setErrors(feedback);
+    requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+  }
 
   async function sendEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (state === "sending") return;
+    if (sending.current) return;
 
     const form = event.currentTarget;
     const data = new FormData(form);
-    const field = (key: string) => String(data.get(key) ?? "").trim();
-    const message = field("message");
-    if (!message) {
-      const control = form.elements.namedItem("message");
-      if (control instanceof HTMLTextAreaElement) {
-        control.setCustomValidity("Enter a message about your project.");
-        control.reportValidity();
-      }
+    setState("idle");
+    const validation = validateEnquiry(data);
+    if (!validation.ok) {
+      showErrors(form, validation.errors);
       return;
     }
+    setErrors({});
+    sending.current = true;
     setState("sending");
 
     try {
-      const response = await fetch(enquiryEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: AbortSignal.timeout(60000),
-        body: JSON.stringify({
-          name: field("name"),
-          from: field("email"),
-          subject: field("subject"),
-          message: [message, field("city") && "Project location: " + field("city")]
-            .filter(Boolean)
-            .join("\n\n"),
-          number: field("phone"),
-        }),
-      });
-      if (!response.ok) {
-        setState("failed");
+      const result = await submitEnquiry(data);
+      if (result.status === "invalid") {
+        setState("idle");
+        showErrors(form, result.errors);
         return;
       }
-      form.reset();
-      setState("sent");
+      if (result.status === "sent") form.reset();
+      setState(result.status);
     } catch {
       setState("failed");
+    } finally {
+      sending.current = false;
     }
   }
 
@@ -129,73 +152,69 @@ export function EnquiryForm({ requestedService }: { requestedService?: string | 
         <form
           method="post"
           onSubmit={sendEnquiry}
+          noValidate
           aria-describedby="enquiry-help"
           className={styles["form"]}
         >
-          <EnquiryField icon={UserRound} label="Full Name" required>
+          <EnquiryField icon={UserRound} label="Full Name" name="name" errors={errors} required>
             <Input
-              name="name"
+              {...fieldProps("name")}
               autoComplete="name"
               placeholder="Enter your full name"
               required
-              maxLength={100}
-              pattern={String.raw`.*\S.*`}
-              className={styles["control"]}
             />
           </EnquiryField>
-          <EnquiryField icon={MapPin} label="Project Location (optional)">
+          <EnquiryField
+            icon={MapPin}
+            label="Project Location (optional)"
+            name="city"
+            errors={errors}
+          >
             <Input
-              name="city"
+              {...fieldProps("city")}
               autoComplete="address-level2"
               placeholder="Enter project location"
-              maxLength={120}
-              className={styles["control"]}
             />
           </EnquiryField>
-          <EnquiryField icon={Mail} label="Email" required>
+          <EnquiryField icon={Mail} label="Email" name="email" errors={errors} required>
             <Input
-              name="email"
+              {...fieldProps("email")}
               type="email"
               autoComplete="email"
               placeholder="Enter your email address"
               required
-              maxLength={254}
-              className={styles["control"]}
             />
           </EnquiryField>
-          <EnquiryField icon={Phone} label="Phone Number" required>
+          <EnquiryField icon={Phone} label="Phone Number" name="phone" errors={errors} required>
             <Input
-              name="phone"
+              {...fieldProps("phone")}
               type="tel"
               autoComplete="tel"
               placeholder="Enter your phone number"
               required
-              maxLength={24}
-              pattern={String.raw`\+?\d(?:[ \-]?\d){8,14}`}
-              title="Enter 9 to 15 digits. Spaces and hyphens are accepted."
-              className={styles["control"]}
             />
           </EnquiryField>
-          <EnquiryField icon={Tag} label="Subject" required wide>
+          <EnquiryField icon={Tag} label="Subject" name="subject" errors={errors} required wide>
             <Input
-              name="subject"
+              {...fieldProps("subject")}
               defaultValue={defaultSubject}
               placeholder="Project enquiry / Requirement"
               required
-              maxLength={120}
-              pattern={String.raw`.*\S.*`}
-              className={styles["control"]}
             />
           </EnquiryField>
-          <EnquiryField icon={MessageSquare} label="Message" required wide>
+          <EnquiryField
+            icon={MessageSquare}
+            label="Message"
+            name="message"
+            errors={errors}
+            required
+            wide
+          >
             <Textarea
-              name="message"
+              {...fieldProps("message")}
               rows={3}
               placeholder="Tell us more about your project, requirements and timeline…"
               required
-              maxLength={2000}
-              onInput={(event) => event.currentTarget.setCustomValidity("")}
-              className={styles["control"]}
             />
           </EnquiryField>
           <button type="submit" disabled={state === "sending"} className={styles["submit"]}>

@@ -75,7 +75,7 @@ export function PortfolioGallery() {
                 type="button"
                 aria-pressed={filter === item}
                 onClick={() => setFilter(item)}
-                className={`resort-action border border-border bg-card hover:border-accent aria-pressed:border-deep aria-pressed:bg-deep aria-pressed:text-primary-foreground ${styles["filter"]}`}
+                className={`resort-action border border-border bg-card hover:border-accent aria-pressed:border-accent aria-pressed:bg-secondary aria-pressed:text-primary ${styles["filter"]}`}
               >
                 {item}
               </button>

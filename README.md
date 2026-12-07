@@ -42,8 +42,8 @@ npm run build
 npm audit --omit=dev
 ```
 
-Browser checks cover responsive layouts, navigation and redirects, service filters, photo viewers, scroll reveals, and the enquiry form. Check blank required fields, malformed email and phone values, and whitespace-only messages. Use mocked HTTP responses to test successful submission and retry behavior without sending an enquiry to the client.
+Browser checks cover responsive layouts, navigation and redirects, service filters, photo viewers, scroll reveals, and the enquiry form. The form validates names, email addresses, phone numbers, subjects and messages in the browser and revalidates submissions in a Next.js Server Action. Project location is optional. Tests mock the mail endpoint to cover successful submission and retry behavior without sending an enquiry to the client.
 
 ## Deployment
 
-Run `npm ci` and `npm run build`, then start the Next.js server with `npm start`. Set the optional `SITE_URL` to the public origin for canonical URLs and sitemap entries. The form uses the existing client mail endpoint configured in `src/lib/client-content.ts`. No application secrets are required for local development.
+Run `npm ci` and `npm run build`, then start the Next.js server with `npm start`. Set the optional `SITE_URL` to the public origin for canonical URLs and sitemap entries. The Next.js server forwards validated enquiries to the existing client mail endpoint configured in `src/lib/client-content.ts`. No application secrets are required for local development.

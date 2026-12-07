@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function GalleryPage() {
   return (
-    <SitePage title="Gallery" image={media("work-visuals/gallery-colonnade.webp")} intro={intro}>
+    <SitePage title="Gallery" image={media("work-visuals/home-lobby.webp")} intro={intro}>
       <PortfolioGallery />
     </SitePage>
   );

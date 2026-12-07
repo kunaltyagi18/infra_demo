@@ -35,7 +35,7 @@ export function Photo({
             }
             sizes={sizes}
           />
-          <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-deep/90 to-transparent px-3 pt-8 pb-3 text-left text-xs font-semibold text-primary-foreground">
+          <span className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-1.5 rounded-lg border border-border bg-card/95 px-2.5 py-1.5 text-left text-xs font-semibold leading-tight text-primary sm:inset-x-3 sm:bottom-3">
             {caption} <Maximize size={14} className="shrink-0" aria-hidden="true" />
           </span>
           <ImageShine label="View Photo" />
@@ -43,7 +43,7 @@ export function Photo({
       </DialogTrigger>
       <DialogContent
         aria-describedby={undefined}
-        className="max-h-[95dvh] w-[min(94vw,60rem)] max-w-none overflow-auto border-0 bg-deep p-5 text-primary-foreground sm:max-w-none"
+        className="max-h-[95dvh] w-[min(94vw,60rem)] max-w-none overflow-auto border border-border bg-card p-5 text-primary sm:max-w-none"
       >
         <DialogTitle className="pr-8 text-base font-sans">{caption}</DialogTitle>
         <ImageShineFrame className="relative mx-auto block max-w-full rounded-sm">

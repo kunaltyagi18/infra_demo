@@ -41,3 +41,5 @@ dist-ssr
 
 # Local client reference files (not for production)
 client-files/
+/public_html/
+/_public_html/

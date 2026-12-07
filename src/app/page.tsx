@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       title,
       description,
-      images: [new URL(media("work-visuals/commercial-dusk-hero.jpg"), origin)],
+      images: [new URL(media("work-visuals/warm-beige-entrance-hero.webp"), origin)],
     },
   };
 }

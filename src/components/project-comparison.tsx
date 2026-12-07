@@ -91,7 +91,7 @@ export function ProjectComparison() {
     <section
       id="project-comparison"
       aria-labelledby="project-comparison-heading"
-      className={`scroll-mt-24 bg-deep text-primary-foreground ${styles["section"]}`}
+      className={`scroll-mt-24 bg-secondary text-primary ${styles["section"]}`}
     >
       <ComparisonWaves />
       <ComparisonWaves mirror />

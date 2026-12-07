@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <SitePage title="Projects" image={media("work-visuals/projects-stonework.webp")} intro={intro}>
+    <SitePage title="Projects" image={media("client-source/project-exterior.webp")} intro={intro}>
       <ProjectComparison />
       <Projects linkable />
       <Clients />

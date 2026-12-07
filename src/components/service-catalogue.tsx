@@ -34,7 +34,7 @@ export function Services({ category }: { category?: string | undefined }) {
   return (
     <section
       id="service-catalogue"
-      className="relative scroll-mt-16 overflow-hidden bg-deep text-primary-foreground"
+      className="relative scroll-mt-16 overflow-hidden bg-secondary text-primary"
     >
       <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full border border-accent/20" />
       <div className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full border border-accent/20" />
@@ -58,7 +58,7 @@ export function Services({ category }: { category?: string | undefined }) {
                 setLinkedService("");
                 setFilter(category);
               }}
-              className="resort-action border border-secondary/35 transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground"
+              className="resort-action border border-border transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground"
             >
               {category}
             </button>
@@ -71,7 +71,7 @@ export function Services({ category }: { category?: string | undefined }) {
               <article
                 id={service.id}
                 key={service.id}
-                className="resort-property-card resort-shine-card group flex scroll-mt-20 flex-col overflow-hidden rounded-xl border border-secondary/20 bg-background/5"
+                className="resort-property-card resort-shine-card group flex scroll-mt-20 flex-col overflow-hidden rounded-xl border border-border bg-card"
               >
                 <a
                   href={`/projects#${service.id}`}
@@ -89,7 +89,7 @@ export function Services({ category }: { category?: string | undefined }) {
                 </a>
                 <div className="flex flex-1 flex-col p-4">
                   <h3 className="text-xl font-semibold">{service.name}</h3>
-                  <p data-section-copy className="mt-2 mb-3 text-sm text-primary-foreground/75">
+                  <p data-section-copy className="mt-2 mb-3 text-sm text-muted-foreground">
                     {service.description}
                   </p>
                   <a
@@ -97,7 +97,11 @@ export function Services({ category }: { category?: string | undefined }) {
                     className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
                   >
                     View {service.name} Projects{" "}
-                    <ArrowUpRight size={16} className="shrink-0 text-accent" aria-hidden="true" />
+                    <ArrowUpRight
+                      size={16}
+                      className="shrink-0 text-accent-ink"
+                      aria-hidden="true"
+                    />
                   </a>
                 </div>
               </article>

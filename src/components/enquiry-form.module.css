@@ -3,18 +3,18 @@
   display: grid;
   grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--soft-grey) 58%, var(--pearl-white));
+  border: 1px solid color-mix(in srgb, var(--sand) 58%, var(--ivory));
   border-radius: clamp(1rem, 2vw, 1.65rem);
-  background: var(--pearl-white);
-  color: var(--midnight-navy);
-  box-shadow: 0 6px 22px color-mix(in srgb, var(--copper) 8%, transparent);
+  background: var(--ivory);
+  color: var(--ink);
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--bronze) 8%, transparent);
 }
 
 .figure {
-  --copper-edge: clamp(4px, 0.48cqi, 7px);
+  --bronze-edge: clamp(4px, 0.48cqi, 7px);
   position: relative;
   clip-path: polygon(0 0, 80% 0, 100% 47%, 84% 100%, 0 100%);
-  background: var(--copper);
+  background: var(--bronze);
 }
 
 .photo {
@@ -22,9 +22,9 @@
   inset: 0;
   clip-path: polygon(
     0 0,
-    calc(80% - var(--copper-edge)) 0,
-    calc(100% - var(--copper-edge)) 47%,
-    calc(84% - var(--copper-edge)) 100%,
+    calc(80% - var(--bronze-edge)) 0,
+    calc(100% - var(--bronze-edge)) 47%,
+    calc(84% - var(--bronze-edge)) 100%,
     0 100%
   );
 }
@@ -60,7 +60,7 @@
   background: repeating-radial-gradient(
     ellipse at 99% -35%,
     transparent 0 6px,
-    color-mix(in srgb, var(--copper) 38%, transparent) 6px 7px
+    color-mix(in srgb, var(--bronze) 38%, transparent) 6px 7px
   );
   mask-image: linear-gradient(34deg, transparent 44%, #000 68%, transparent 100%);
   transform: rotate(24deg);
@@ -74,7 +74,7 @@
   background: repeating-radial-gradient(
     ellipse at 68% 107%,
     transparent 0 4px,
-    color-mix(in srgb, var(--copper) 23%, transparent) 4px 5px
+    color-mix(in srgb, var(--bronze) 23%, transparent) 4px 5px
   );
   mask-image: linear-gradient(151deg, transparent 35%, #000 59%, #000 80%, transparent);
   transform: rotate(-8deg);
@@ -149,11 +149,11 @@
 
 .section .field .control {
   height: clamp(2.75rem, 3.18cqi, 3.57rem);
-  border: 1px solid color-mix(in srgb, var(--midnight-navy) 46%, var(--pearl-white));
+  border: 1px solid color-mix(in srgb, var(--ink) 46%, var(--ivory));
   border-radius: clamp(0.65rem, 0.86cqi, 1rem);
   padding-inline: clamp(0.72rem, 1.4cqi, 1.45rem);
-  background: var(--pearl-white);
-  color: var(--midnight-navy);
+  background: var(--ivory);
+  color: var(--ink);
   font-size: clamp(0.875rem, 1.12cqi, 1.1rem);
   transition:
     border-color 180ms ease,
@@ -168,6 +168,16 @@
   border-color: var(--accent);
   outline: none;
   box-shadow: 0 0 0 1px var(--accent);
+}
+
+.section .field .control[aria-invalid="true"] {
+  border-color: #9b352d;
+}
+
+.error {
+  color: #9b352d;
+  font-size: 0.8rem;
+  line-height: 1.4;
 }
 
 .section .field textarea.control {
@@ -185,8 +195,8 @@
   margin-top: clamp(0.2rem, 0.55cqi, 0.65rem);
   border-radius: clamp(0.65rem, 1.1cqi, 1.25rem);
   padding-inline: clamp(1rem, 2cqi, 2.2rem);
-  background: var(--copper);
-  color: var(--midnight-navy);
+  background: var(--bronze);
+  color: var(--ink);
   font-size: clamp(0.875rem, 1.28cqi, 1.25rem);
   font-weight: 750;
   cursor: pointer;
@@ -196,8 +206,8 @@
 }
 
 .submit:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--copper) 90%, var(--pearl-white));
-  box-shadow: 0 5px 13px color-mix(in srgb, var(--copper) 25%, transparent);
+  background: color-mix(in srgb, var(--bronze) 90%, var(--ivory));
+  box-shadow: 0 5px 13px color-mix(in srgb, var(--bronze) 25%, transparent);
 }
 
 .submit:disabled {
@@ -225,9 +235,9 @@
     clip-path: polygon(
       0 0,
       100% 0,
-      100% calc(92% - var(--copper-edge)),
-      53% calc(100% - var(--copper-edge)),
-      0 calc(92% - var(--copper-edge))
+      100% calc(92% - var(--bronze-edge)),
+      53% calc(100% - var(--bronze-edge)),
+      0 calc(92% - var(--bronze-edge))
     );
   }
 

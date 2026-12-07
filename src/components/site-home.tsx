@@ -2,9 +2,10 @@ import {
   Armchair,
   ArrowRight,
   ArrowUpRight,
+  BriefcaseBusiness,
   Building2,
-  CalendarDays,
   ClipboardList,
+  DraftingCompass,
   Factory,
   HardHat,
   Home,
@@ -14,7 +15,8 @@ import {
   SquarePlay,
   Users,
 } from "lucide-react";
-import { AboutIntro } from "@/components/about-intro";
+import { getImageProps } from "next/image";
+import { HomeAbout } from "@/components/home-about";
 import { ImageShine, ImageShineFrame } from "@/components/image-shine";
 import { ClientMarquee } from "@/components/client-marquee";
 import { ConstructionSectors } from "@/components/construction-sectors";
@@ -26,7 +28,6 @@ import { SiteFrame } from "@/components/site-shell";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { ProjectHighlights } from "@/components/project-highlights";
 import { Photo } from "@/components/project-photo";
-import { ProjectComparison } from "@/components/project-comparison";
 import { SiteImage } from "@/components/site-image";
 import { address, brand, description, leadership, media, services } from "@/lib/client-content";
 
@@ -41,6 +42,21 @@ const serviceExamples = [
   "Libraries and lecture halls",
 ] as const;
 const workHighlights = [services[3], services[1], services[4]];
+const heroImageOptions = { alt: "", loading: "eager", fetchPriority: "high" } as const;
+const { props: desktopHero } = getImageProps({
+  ...heroImageOptions,
+  src: media("work-visuals/warm-beige-entrance-hero.webp"),
+  width: 1881,
+  height: 836,
+  sizes: "max(100vw, min(175svh, 110rem))",
+});
+const { props: mobileHero } = getImageProps({
+  ...heroImageOptions,
+  src: media("work-visuals/warm-beige-entrance-hero-mobile.webp"),
+  width: 1122,
+  height: 1402,
+  sizes: "max(100vw, min(70svh, 40rem))",
+});
 
 function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
   return (
@@ -58,43 +74,39 @@ function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: string; 
   );
 }
 
-const heroServices = [
-  [Home, "Residential", "Construction"],
-  [Building2, "Commercial", "Construction"],
-  [Factory, "Industrial", "Construction"],
-  [Armchair, "Interior", "Design"],
-] as const;
-
 function Hero() {
   return (
     <section
       aria-labelledby="home-hero-title"
       data-shine-trigger
-      className="resort-hero resort-home-hero text-primary-foreground"
+      className="resort-hero resort-home-hero text-primary"
     >
       <div className="resort-hero-backdrop" aria-hidden="true">
-        <SiteImage
-          src={media("work-visuals/commercial-dusk-hero.jpg")}
-          alt=""
-          preload
-          sizes="100vw"
-        />
+        <picture>
+          <source
+            media="(min-width: 54rem) and (min-aspect-ratio: 6/5)"
+            srcSet={desktopHero.srcSet}
+            sizes={desktopHero.sizes}
+          />
+          <img {...mobileHero} />
+        </picture>
         <ImageShine trackAncestor cursorOnly />
       </div>
+
       <div className="resort-hero-layout">
         <div className="resort-hero-intro">
           <div>
-            <p className="mb-5 flex items-center gap-3 text-[0.65rem] font-bold tracking-[0.2em] text-accent-contrast uppercase sm:text-xs">
+            <p className="resort-hero-accent mb-5 flex items-center gap-3 text-[0.65rem] font-bold tracking-[0.2em] uppercase sm:text-xs">
               <span className="h-0.5 w-7 shrink-0 bg-accent sm:w-12" aria-hidden="true" />
               {brand}
             </p>
             <h1
               id="home-hero-title"
-              className="font-serif text-[clamp(3rem,5.4vw,6.15rem)] leading-[0.94] font-semibold tracking-[-0.025em]"
+              className="font-serif text-[clamp(3rem,5vw,5.4rem)] leading-[0.98] font-semibold tracking-[-0.025em]"
             >
               Build your dream{" "}
               <span className="block">
-                with <span className="resort-hero-location text-accent">{brand}</span>
+                with <span className="resort-hero-location resort-hero-accent">{brand}</span>
               </span>
             </h1>
             <p className="mt-5 max-w-[57ch] text-sm leading-relaxed font-medium md:mt-7 md:text-base">
@@ -102,23 +114,6 @@ function Hero() {
               workplaces, institutions and industrial spaces, with a focus on quality and
               sustainability.
             </p>
-            <ul
-              aria-label="Construction and interior design services"
-              className="mt-5 grid max-w-xl grid-cols-2 gap-x-3 gap-y-3 text-xs md:mt-6 min-[1250px]:grid-cols-4"
-            >
-              {heroServices.map(([Icon, title, detail]) => (
-                <li
-                  key={title}
-                  className="flex items-center gap-2 min-[1250px]:border-r min-[1250px]:border-primary-foreground/35 min-[1250px]:last:border-0"
-                >
-                  <Icon size={24} className="shrink-0 text-accent" aria-hidden="true" />
-                  <span>
-                    <strong className="block font-semibold">{title}</strong>
-                    <span>{detail}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href="#enquiry"
@@ -130,14 +125,14 @@ function Hero() {
                 <DialogTrigger asChild>
                   <button
                     type="button"
-                    className="resort-action border border-accent-contrast/75 bg-deep/45 text-primary-foreground hover:bg-deep/70 sm:min-h-12 sm:px-5"
+                    className="resort-action border border-border bg-card text-primary hover:bg-secondary sm:min-h-12 sm:px-5"
                   >
                     <SquarePlay size={19} aria-hidden="true" /> View Project Photos
                   </button>
                 </DialogTrigger>
                 <DialogContent
                   aria-describedby={undefined}
-                  className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-3xl overflow-auto border-secondary/20 bg-deep text-primary-foreground sm:max-w-3xl"
+                  className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-3xl overflow-auto border-border bg-secondary text-primary sm:max-w-3xl"
                 >
                   <DialogTitle className="pr-6">S S INFRA Project Photos</DialogTitle>
                   <div className="grid gap-3 sm:grid-cols-2">
@@ -151,7 +146,7 @@ function Hero() {
                             sizes="(min-width: 1320px) 630px, (min-width: 768px) 50vw, 100vw"
                           />
                         </ImageShineFrame>
-                        <figcaption className="mt-1 text-xs text-primary-foreground/80">
+                        <figcaption className="mt-1 text-xs text-muted-foreground">
                           {name}
                         </figcaption>
                       </figure>
@@ -159,7 +154,7 @@ function Hero() {
                   </div>
                   <a
                     href="/photos"
-                    className="resort-action w-fit border border-secondary/35 text-primary-foreground"
+                    className="resort-action w-fit border border-border text-primary"
                   >
                     Open Gallery <ArrowRight size={16} aria-hidden="true" />
                   </a>
@@ -170,7 +165,7 @@ function Hero() {
         </div>
       </div>
 
-      <div className="resort-hero-links relative z-20 mx-auto max-w-[88rem] pb-4 md:pb-6">
+      <div className="resort-hero-links">
         <nav aria-label="Explore the project" className="resort-hero-actions">
           <a href="/contact#location" className="resort-hero-shortcut">
             <MapPin aria-hidden="true" size={18} />
@@ -207,17 +202,9 @@ export function ServiceDetails() {
         aria-labelledby="construction-heading"
         className="scroll-mt-20 bg-background"
       >
-        <div className="relative isolate overflow-hidden bg-deep text-primary-foreground">
-          <SiteImage
-            src={media("work-visuals/sector-site.webp")}
-            alt=""
-            loading="lazy"
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_32%] saturate-[0.7]"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-deep/95 via-deep/90 to-deep/65 md:via-deep/80 md:to-deep/25" />
-          <div className="mx-auto max-w-[82rem] px-4 py-8 md:px-6 md:py-10">
-            <p className="flex flex-wrap items-center gap-2 text-sm text-primary-foreground/90">
+        <div className="border-b border-border bg-secondary">
+          <div className="mx-auto max-w-[82rem] px-4 py-6 md:px-6 md:py-8">
+            <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <a href="/#top" className="hover:underline">
                 Home
               </a>{" "}
@@ -226,13 +213,13 @@ export function ServiceDetails() {
                 Services
               </a>
             </p>
-            <h2 id="construction-heading" className="mt-2 text-3xl font-semibold md:text-4xl">
-              <span className="text-accent-contrast">Construction</span> Services
+            <h2 id="construction-heading" className="mt-2">
+              <span className="text-accent-ink">Construction</span> Services
             </h2>
           </div>
         </div>
         <ConstructionSectors />
-        <div className="bg-deep text-primary-foreground">
+        <div className="bg-secondary text-primary">
           <dl className="mx-auto grid max-w-[82rem] grid-cols-2 gap-y-3 px-4 py-3 md:grid-cols-4 md:px-6">
             {(
               [
@@ -244,11 +231,11 @@ export function ServiceDetails() {
             ).map(([Icon, value, label]) => (
               <div
                 key={value}
-                className="flex items-center gap-2.5 px-2 md:justify-center md:gap-3 md:border-r md:border-secondary/20 md:last:border-r-0"
+                className="flex items-center gap-2.5 px-2 md:justify-center md:gap-3 md:border-r md:border-border md:last:border-r-0"
               >
-                <Icon className="size-5 shrink-0 text-accent md:size-6" aria-hidden="true" />
+                <Icon className="size-5 shrink-0 text-accent-ink md:size-6" aria-hidden="true" />
                 <div className="flex flex-col-reverse">
-                  <dt className="text-xs text-primary-foreground/80">{label}</dt>
+                  <dt className="text-xs text-muted-foreground">{label}</dt>
                   <dd className="font-serif text-lg font-semibold md:text-xl">{value}</dd>
                 </div>
               </div>
@@ -314,7 +301,7 @@ export function ServiceDetails() {
                     sizes="(min-width: 1320px) 630px, (min-width: 768px) 50vw, 100vw"
                   />
                   <ImageShine />
-                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/85 to-transparent px-4 pt-7 pb-3 text-xs font-medium text-primary-foreground">
+                  <figcaption className="absolute inset-x-3 bottom-3 w-fit rounded-lg border border-border bg-card/95 px-3 py-1.5 text-xs font-medium text-primary">
                     Office interiors example
                   </figcaption>
                 </div>
@@ -416,7 +403,7 @@ export function ServiceDetails() {
               >
                 Meet the Team
               </a>
-              <a href="/projects#clients" className="resort-action bg-deep text-primary-foreground">
+              <a href="/projects#clients" className="resort-action bg-secondary text-primary">
                 View Our Clients <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
@@ -424,102 +411,6 @@ export function ServiceDetails() {
         </div>
       </section>
     </>
-  );
-}
-
-function WhyChooseUs() {
-  const reasons = services.map(({ name, description }, index) => ({
-    icon: serviceIcons[index] ?? HardHat,
-    title: name,
-    copy: description,
-  }));
-
-  return (
-    <section
-      id="why-choose-us"
-      aria-labelledby="why-choose-heading"
-      className="scroll-mt-20 bg-deep text-primary-foreground"
-    >
-      <div className="mx-auto grid max-w-[82rem] gap-8 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
-        <div>
-          <div>
-            <p className="text-xs font-semibold tracking-[0.18em] text-accent-contrast uppercase">
-              Construction &amp; Interiors
-            </p>
-            <h2 id="why-choose-heading" className="mt-2 text-3xl font-semibold md:text-4xl">
-              Why Choose S S INFRA?
-            </h2>
-            <p
-              data-section-copy
-              className="mt-2 max-w-xl text-sm leading-relaxed text-primary-foreground/80"
-            >
-              Explore the construction and interior design services our team offers across seven
-              project categories.
-            </p>
-          </div>
-          <div className="mt-5 flex flex-wrap gap-2.5">
-            <a href="/projects" className="resort-action bg-accent text-accent-foreground">
-              View Completed Projects <ArrowRight size={16} aria-hidden="true" />
-            </a>
-            <a
-              href="/about#leadership"
-              className="resort-action border border-secondary/45 text-primary-foreground"
-            >
-              Meet the Team
-            </a>
-          </div>
-
-          <div className="mt-7 grid gap-x-6 sm:grid-cols-2">
-            {reasons.map(({ icon: Icon, title, copy }) => (
-              <article
-                key={title}
-                className="flex items-start gap-3 border-t border-secondary/15 py-3 sm:last:col-span-2"
-              >
-                <Icon size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
-                <div>
-                  <h3 className="font-sans text-sm font-semibold">{title}</h3>
-                  <p
-                    data-section-copy
-                    className="mt-1 text-sm leading-relaxed text-primary-foreground/75"
-                  >
-                    {copy}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-[1fr_0.52fr] items-end pb-3">
-          <figure className="resort-card-outline col-span-2 col-start-1 row-start-1 mr-[12%] overflow-hidden rounded-2xl border border-secondary/15">
-            <ImageShineFrame>
-              <SiteImage
-                src={media("work-visuals/services-portico.webp")}
-                alt="Commercial building exterior concept"
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover"
-                sizes="(min-width: 1320px) 630px, (min-width: 768px) 50vw, 100vw"
-              />
-            </ImageShineFrame>
-            <figcaption className="bg-background/10 px-4 py-2 text-xs">
-              Commercial construction example
-            </figcaption>
-          </figure>
-          <figure className="resort-card-outline z-10 col-start-2 row-start-1 translate-y-3 overflow-hidden rounded-xl border border-accent/50 bg-deep shadow-xl">
-            <ImageShineFrame>
-              <SiteImage
-                src={media("work-visuals/office-detail.webp")}
-                alt="Office meeting room fit-out concept"
-                loading="lazy"
-                className="aspect-square w-full object-cover"
-                sizes="(min-width: 1320px) 630px, (min-width: 768px) 50vw, 100vw"
-              />
-            </ImageShineFrame>
-            <figcaption className="px-2 py-2 text-xs">Office interiors example</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -575,6 +466,28 @@ export function FeaturedProjects() {
   );
 }
 
+const leadershipIcons = [BriefcaseBusiness, HardHat, DraftingCompass];
+
+function LeadershipWaves() {
+  return (
+    <svg
+      className={teamStyles["waves"]}
+      viewBox="0 0 480 140"
+      preserveAspectRatio="none"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      {Array.from({ length: 18 }, (_, index) => (
+        <path
+          key={index}
+          d={`M-8 ${76 + index * 3} C 138 ${166 + index * 1.1}, 222 ${154 + index * 2.5}, 488 ${-2 + index * 7.7}`}
+        />
+      ))}
+    </svg>
+  );
+}
+
 export function Leadership() {
   return (
     <section id="leadership" aria-labelledby="leadership-heading" className={teamStyles["section"]}>
@@ -582,7 +495,8 @@ export function Leadership() {
         <div className={teamStyles["intro"]}>
           <span className="eyebrow">Our Team</span>
           <h2 id="leadership-heading" className={teamStyles["title"]}>
-            Meet the Visionaries Behind <span className="whitespace-nowrap">S S INFRA</span>
+            <span>Meet the</span> <span>Visionaries</span> <span>Behind</span>{" "}
+            <span className="whitespace-nowrap">S S INFRA</span>
           </h2>
           <p data-section-copy className={teamStyles["introCopy"]}>
             At S S INFRA, our strength lies in the expertise, experience, and leadership of our core
@@ -590,27 +504,30 @@ export function Leadership() {
           </p>
         </div>
         <div className={teamStyles["cards"]}>
-          {leadership.map(({ name, image, role, bioLead, experience, bioDetail }) => (
-            <article key={name} className={teamStyles["card"]}>
-              <div className={`relative ${teamStyles["portrait"]}`}>
-                <SiteImage
-                  src={media(image)}
-                  alt={name}
-                  loading="lazy"
-                  sizes="(min-width: 768px) 31vw, 92vw"
-                />
-                <ImageShine />
-              </div>
-              <div className={teamStyles["caption"]}>
-                <p className={teamStyles["role"]}>{role}</p>
-                <h3 className={teamStyles["name"]}>{name}</h3>
-                <p data-section-copy className={teamStyles["bio"]}>
-                  {bioLead} <strong>{experience}</strong>
-                  {bioDetail}
-                </p>
-              </div>
-            </article>
-          ))}
+          {leadership.map(({ name, role, bioLead, experience, bioDetail }, index) => {
+            const Icon = leadershipIcons[index] ?? BriefcaseBusiness;
+            return (
+              <article key={name} className={teamStyles["card"]}>
+                <div className={teamStyles["medallion"]} aria-hidden="true">
+                  <Icon strokeWidth={1.05} focusable="false" />
+                  <ImageShine />
+                </div>
+                <div className={teamStyles["caption"]}>
+                  <p className={`${teamStyles["role"]} text-xs font-bold tracking-wider uppercase`}>
+                    {role}
+                  </p>
+                  <h3 className={teamStyles["name"]} data-card-heading>
+                    {name}
+                  </h3>
+                  <p data-section-copy className={teamStyles["bio"]}>
+                    {bioLead} <strong>{experience}</strong>
+                    {bioDetail}
+                  </p>
+                </div>
+                <LeadershipWaves />
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -619,7 +536,7 @@ export function Leadership() {
 
 export function Projects({ linkable = false }: { linkable?: boolean }) {
   return (
-    <section id="completed-projects" className="scroll-mt-16 bg-deep text-primary-foreground">
+    <section id="completed-projects" className="scroll-mt-16 bg-secondary text-primary">
       <div className="mx-auto max-w-[82rem] px-4 py-12 md:px-6 md:py-16">
         <span className="eyebrow">Our Work</span>
         <h2 className="mt-2 text-2xl font-semibold md:text-4xl">Completed Projects</h2>
@@ -628,12 +545,12 @@ export function Projects({ linkable = false }: { linkable?: boolean }) {
             <article
               id={linkable ? id : undefined}
               key={id}
-              className="resort-property-card resort-shine-card flex scroll-mt-20 flex-col overflow-hidden rounded-xl border border-secondary/15 bg-background/5"
+              className="resort-property-card resort-shine-card flex scroll-mt-20 flex-col overflow-hidden rounded-xl border border-border bg-card"
             >
               <Photo file={project} caption={name} tile="aspect-[2/1] w-full rounded-b-none" />
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-xl font-semibold">{name}</h3>
-                <p data-section-copy className="mt-2 mb-3 text-sm text-primary-foreground/75">
+                <p data-section-copy className="mt-2 mb-3 text-sm text-muted-foreground">
                   {description}
                 </p>
                 <a
@@ -641,7 +558,7 @@ export function Projects({ linkable = false }: { linkable?: boolean }) {
                   className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
                 >
                   Enquire About {name}{" "}
-                  <ArrowRight size={16} className="shrink-0 text-accent" aria-hidden="true" />
+                  <ArrowRight size={16} className="shrink-0 text-accent-ink" aria-hidden="true" />
                 </a>
               </div>
             </article>
@@ -652,59 +569,44 @@ export function Projects({ linkable = false }: { linkable?: boolean }) {
   );
 }
 
-export function Gallery() {
-  const construction = services.filter(({ category }) => category === "Construction");
-  const interiors = services.filter(({ category }) => category === "Interiors");
-  const additional = [services[3], services[0], services[6], services[5]];
+function Gallery() {
+  const selected = [services[0], services[2], services[3], services[4]];
 
   return (
-    <section id="gallery" className="scroll-mt-16 bg-secondary">
-      <div className="mx-auto max-w-[82rem] px-4 py-12 md:px-6 md:py-16">
+    <section id="gallery" className="scroll-mt-24 border-y border-border bg-secondary/55">
+      <div
+        id="featured-work"
+        className="mx-auto max-w-[82rem] scroll-mt-24 px-4 py-10 md:px-6 md:py-14"
+      >
         <SectionHead
-          eyebrow="Project Gallery"
-          title="Construction & Interior Photos"
-          sub="See the buildings, workspaces and interiors featured in the S S INFRA portfolio."
+          eyebrow="Our Work"
+          title="Construction & Interior Projects"
+          sub="A selection of residential, institutional, industrial and office work from the S S INFRA portfolio."
         />
-        <h3 data-card-heading className="mb-3 text-primary">
-          Construction Projects
-        </h3>
-        <div className="grid grid-cols-2 gap-3 md:auto-rows-[10rem] md:grid-cols-4">
-          {construction.map(({ project, name }, index) => (
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          {selected.map(({ project, name }) => (
             <Photo
               key={project}
               file={project}
               caption={name}
-              tile={
-                index === 0
-                  ? "col-span-2 aspect-video md:row-span-2 md:aspect-auto"
-                  : "aspect-[4/3] md:aspect-auto"
-              }
+              tile="aspect-[5/4] w-full"
+              sizes="(min-width: 1312px) 300px, (min-width: 768px) 25vw, 50vw"
             />
           ))}
-          <Photo
-            file="work-visuals/planning-detail.webp"
-            caption="Site planning illustration"
-            tile="aspect-[4/3] md:aspect-auto"
-          />
         </div>
-        <h3 data-card-heading className="mt-8 text-primary">
-          Interior Projects
-        </h3>
-        <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
-          {interiors.map(({ project, name }) => (
-            <Photo key={project} file={project} caption={name} />
-          ))}
-        </div>
-        <h3 data-card-heading className="mt-8 text-primary">
-          More Service Examples
-        </h3>
-        <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {additional.map(({ name, image }) => (
-            <article key={image}>
-              <Photo file={image} caption={name} tile="aspect-video w-full" />
-              <h4 className="mt-2 text-sm font-semibold">{name}</h4>
-            </article>
-          ))}
+        <div id="project-comparison" className="mt-5 flex scroll-mt-24 flex-wrap gap-2.5">
+          <a href="/projects" className="resort-action bg-accent text-accent-foreground">
+            View Projects <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <a href="/photos" className="resort-action border border-border bg-card text-primary">
+            Open Gallery
+          </a>
+          <a
+            href="/projects#project-comparison"
+            className="resort-action border border-border bg-card text-primary"
+          >
+            Compare Project Types
+          </a>
         </div>
       </div>
     </section>
@@ -756,15 +658,15 @@ export function Clients({ compact = false }: { compact?: boolean }) {
         {compact && (
           <>
             <div className="mt-6 grid gap-4 lg:grid-cols-[1.45fr_1fr]">
-              <article className="resort-card-outline grid min-w-0 gap-4 rounded-2xl border border-accent/60 bg-deep p-5 text-primary-foreground shadow-sm sm:grid-cols-[auto_minmax(0,1fr)] md:p-6">
-                <span className="grid size-14 shrink-0 place-items-center rounded-full border border-accent/50 bg-accent/10 text-accent">
+              <article className="resort-card-outline grid min-w-0 gap-4 rounded-2xl border border-accent/60 bg-secondary p-5 text-primary shadow-sm sm:grid-cols-[auto_minmax(0,1fr)] md:p-6">
+                <span className="grid size-14 shrink-0 place-items-center rounded-full border border-accent/50 bg-accent/10 text-accent-ink">
                   <Building2 size={26} aria-hidden="true" />
                 </span>
                 <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_auto]">
                   <div>
                     <h3
                       data-card-label
-                      className="font-sans text-xs font-bold tracking-wider text-accent-contrast uppercase"
+                      className="font-sans text-xs font-bold tracking-wider text-accent-ink uppercase"
                     >
                       S S INFRA
                     </h3>
@@ -773,19 +675,19 @@ export function Clients({ compact = false }: { compact?: boolean }) {
                     </p>
                     <p
                       data-section-copy
-                      className="mt-2 text-sm leading-relaxed text-primary-foreground/80"
+                      className="mt-2 text-sm leading-relaxed text-muted-foreground"
                     >
                       {description}
                     </p>
                     <a
                       href="/projects#clients"
-                      className="resort-action mt-4 border border-accent/60 text-accent-contrast"
+                      className="resort-action mt-4 border border-accent/60 text-accent-ink"
                     >
                       View All Clients <ArrowRight size={16} aria-hidden="true" />
                     </a>
                   </div>
-                  <div className="border-t border-secondary/20 pt-3 xl:self-center xl:border-t-0 xl:border-l xl:pt-0 xl:pl-4">
-                    <p className="text-xs font-semibold text-accent-contrast">Established</p>
+                  <div className="border-t border-border pt-3 xl:self-center xl:border-t-0 xl:border-l xl:pt-0 xl:pl-4">
+                    <p className="text-xs font-semibold text-accent-ink">Established</p>
                     <p className="mt-1 font-serif text-xl font-semibold">2014</p>
                   </div>
                 </div>
@@ -847,18 +749,14 @@ export function Clients({ compact = false }: { compact?: boolean }) {
 
 export function HomePage({ requestedService }: { requestedService?: string | undefined }) {
   return (
-    <SiteFrame sticky>
+    <SiteFrame sticky hasEnquiry>
       <Hero />
       <ProjectHighlights />
-      <AboutIntro />
-      <ServiceDetails />
-      <WhyChooseUs />
-      <FeaturedServices />
-      <FeaturedProjects />
-      <ProjectComparison />
+      <HomeAbout />
+      <FeaturedServices homepage />
       <Gallery />
-      <Clients compact />
-      <div className="mx-auto max-w-[82rem] px-4 py-10 md:px-6 md:py-14">
+      <Clients />
+      <div className="mx-auto max-w-[82rem] px-4 py-9 md:px-6 md:py-12">
         <EnquiryForm requestedService={requestedService} />
       </div>
     </SiteFrame>

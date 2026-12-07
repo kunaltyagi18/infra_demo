@@ -19,8 +19,9 @@ export default async function ContactPage({ searchParams }: { searchParams: Site
   const { service } = await searchParams;
   return (
     <SitePage
+      hasEnquiry
       title="Contact Us"
-      image={media("work-visuals/consultation-materials.webp")}
+      image={media("client-source/project-planning.webp")}
       intro={intro}
     >
       <div className="mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-12">

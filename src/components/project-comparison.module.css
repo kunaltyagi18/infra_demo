@@ -3,7 +3,7 @@
   container-type: inline-size;
   isolation: isolate;
   overflow: clip;
-  --comparison-rule: color-mix(in srgb, var(--soft-grey) 62%, var(--pearl-white));
+  --comparison-rule: color-mix(in srgb, var(--sand) 62%, var(--ivory));
   --comparison-radius: clamp(0.9rem, 1.35cqi, 1.45rem);
 }
 
@@ -13,7 +13,7 @@
   top: 0;
   left: 0;
   width: clamp(6rem, 17vw, 20rem);
-  color: var(--copper);
+  color: var(--bronze);
   stroke-width: 0.9;
   pointer-events: none;
 }
@@ -53,7 +53,7 @@
 .eyebrow::after {
   width: clamp(1.35rem, 5.8cqi, 6.5rem);
   height: 1px;
-  background: var(--copper);
+  background: var(--bronze);
   content: "";
 }
 
@@ -64,13 +64,13 @@
 }
 
 .heading span {
-  color: var(--copper);
+  color: var(--bronze);
 }
 
 .description {
   max-width: 74ch;
   margin: clamp(0.45rem, 0.46cqi, 0.65rem) auto 0;
-  color: var(--pearl-white);
+  color: var(--ink);
 }
 
 .services {
@@ -81,9 +81,9 @@
   padding: clamp(0.9rem, 1.2cqi, 1.35rem) clamp(1rem, 2.7cqi, 3rem);
   border: 1px solid var(--comparison-rule);
   border-radius: var(--comparison-radius);
-  background: var(--pearl-white);
-  box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--midnight-navy) 42%, transparent);
-  color: var(--midnight-navy);
+  background: var(--ivory);
+  box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--ink) 13%, transparent);
+  color: var(--ink);
 }
 
 .service {
@@ -92,7 +92,7 @@
   align-items: center;
   gap: clamp(0.65rem, 1.65cqi, 1.8rem);
   padding-inline-end: clamp(0.75rem, 2.5cqi, 3rem);
-  border-inline-end: 1px solid color-mix(in srgb, var(--midnight-navy) 23%, var(--soft-grey));
+  border-inline-end: 1px solid color-mix(in srgb, var(--ink) 23%, var(--sand));
 }
 
 .service + .service {
@@ -106,7 +106,7 @@
 .scope svg,
 .note svg {
   flex: none;
-  color: var(--copper);
+  color: var(--bronze);
   stroke-width: 2;
 }
 
@@ -134,8 +134,8 @@
   min-height: clamp(2.75rem, 3.13cqi, 3.5rem);
   margin-inline-start: clamp(0.9rem, 2.9cqi, 3.25rem);
   padding-inline: clamp(0.95rem, 1.6cqi, 1.8rem);
-  background: color-mix(in srgb, var(--copper) 80%, var(--midnight-navy));
-  color: var(--pearl-white);
+  background: var(--accent);
+  color: var(--accent-foreground);
   font-size: clamp(0.84rem, 1.16cqi, 1.3rem);
   white-space: nowrap;
 }
@@ -148,8 +148,8 @@
   overflow-x: auto;
   border: 1px solid var(--comparison-rule);
   border-radius: var(--comparison-radius);
-  background: var(--pearl-white);
-  box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--midnight-navy) 42%, transparent);
+  background: var(--ivory);
+  box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--ink) 13%, transparent);
 }
 
 .table-window:focus-visible {
@@ -163,7 +163,7 @@
   table-layout: fixed;
   border-spacing: 0;
   border-collapse: separate;
-  color: var(--midnight-navy);
+  color: var(--ink);
   font-size: clamp(0.86rem, 1.045cqi, 1.16rem);
   line-height: 1.38;
 }
@@ -188,7 +188,7 @@
   z-index: 2;
   left: 0;
   padding-inline: clamp(0.7rem, 1.8cqi, 2rem);
-  background: var(--pearl-white);
+  background: var(--ivory);
   text-align: left;
 }
 
@@ -230,7 +230,7 @@
   bottom: 0;
   width: clamp(3.5rem, 7cqi, 7.75rem);
   height: clamp(2.65rem, 4.45cqi, 5rem);
-  color: var(--midnight-navy);
+  color: var(--ink);
   opacity: 0.13;
   stroke-width: 0.6;
 }
@@ -268,7 +268,7 @@
   overflow: hidden;
   aspect-ratio: 2.42;
   border-radius: clamp(0.5rem, 0.75cqi, 0.85rem);
-  background: color-mix(in srgb, var(--soft-grey) 85%, var(--pearl-white));
+  background: color-mix(in srgb, var(--sand) 85%, var(--ivory));
 }
 
 .photo img {
@@ -300,11 +300,11 @@
 }
 
 .table tbody tr:first-child > * {
-  background: color-mix(in srgb, var(--copper) 6%, var(--pearl-white));
+  background: color-mix(in srgb, var(--bronze) 6%, var(--ivory));
 }
 
 .table tbody tr:first-child > :first-child {
-  background: color-mix(in srgb, var(--copper) 8%, var(--pearl-white));
+  background: color-mix(in srgb, var(--bronze) 8%, var(--ivory));
 }
 
 .row-label {
@@ -323,7 +323,7 @@
   gap: clamp(0.3rem, 0.54cqi, 0.62rem);
   border-radius: 999px;
   padding: clamp(0.18rem, 0.27cqi, 0.35rem) clamp(0.55rem, 0.86cqi, 0.95rem);
-  background: color-mix(in srgb, var(--copper) 22%, var(--pearl-white));
+  background: color-mix(in srgb, var(--bronze) 22%, var(--ivory));
   font-weight: 750;
   line-height: 1.18;
 }
@@ -333,7 +333,7 @@
   align-items: center;
   gap: clamp(0.6rem, 1cqi, 1.1rem);
   margin-top: clamp(0.8rem, 1.18cqi, 1.35rem);
-  color: var(--pearl-white);
+  color: var(--ink);
   font-size: clamp(0.82rem, 1.08cqi, 1.2rem);
   line-height: 1.4;
 }
@@ -342,7 +342,7 @@
   height: 1px;
   flex: 1;
   margin-inline-start: clamp(0.5rem, 2.7cqi, 3rem);
-  background: var(--copper);
+  background: var(--bronze);
   content: "";
 }
 
@@ -350,7 +350,7 @@
   .scroll-hint {
     display: block;
     margin: 0 0 0.55rem;
-    color: var(--pearl-white);
+    color: var(--ink);
     font-size: 0.8rem;
   }
 }
