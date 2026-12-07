@@ -120,27 +120,27 @@
     display: none;
   }
 
-  .viewport {
-    overflow: visible;
-    mask-image: none;
-  }
-
   .rows {
     grid-auto-rows: auto;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+    gap: var(--client-gap);
   }
 
-  .viewport .track {
-    width: 100%;
+  .viewport,
+  .viewport .track,
+  .list:not([aria-hidden]) {
+    display: contents;
     animation: none;
   }
 
-  .list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    padding-inline-end: 0;
-  }
-
   .card {
-    width: auto;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 75rem) and (prefers-reduced-motion: reduce) {
+  .rows {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }

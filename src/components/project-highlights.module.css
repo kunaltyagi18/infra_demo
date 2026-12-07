@@ -1,0 +1,107 @@
+.section {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.window {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: project-highlights-scroll 34s linear infinite;
+}
+
+.window[data-paused="true"] .track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .window:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+.list {
+  display: flex;
+}
+
+.item {
+  display: flex;
+  width: max(14rem, 25vw);
+  min-height: 2.75rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-inline-end: 1px solid var(--border);
+  padding: 0.35rem 0.85rem;
+}
+
+.item svg {
+  flex: none;
+  color: var(--accent-ink);
+}
+
+.item strong {
+  margin-inline-end: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.item span span {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.toggle {
+  min-width: 4.25rem;
+  flex: none;
+  border-inline-start: 1px solid var(--border);
+  padding-inline: 0.65rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--sand);
+}
+
+.section .toggle:focus-visible {
+  outline-offset: -3px;
+}
+
+@keyframes project-highlights-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: 100%;
+    animation: none;
+  }
+
+  .list {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  }
+
+  .item {
+    width: auto;
+  }
+
+  .list[aria-hidden="true"],
+  .toggle {
+    display: none;
+  }
+}

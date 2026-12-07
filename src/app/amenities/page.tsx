@@ -14,11 +14,7 @@ export const metadata: Metadata = {
 
 export default function CapabilitiesPage() {
   return (
-    <SitePage
-      title="Capabilities"
-      image={media("work-visuals/capabilities-workplace.webp")}
-      intro={intro}
-    >
+    <SitePage title="Capabilities" image={media("client-source/site-survey.webp")} intro={intro}>
       <Capabilities />
     </SitePage>
   );

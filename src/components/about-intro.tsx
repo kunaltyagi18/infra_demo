@@ -22,7 +22,7 @@ const disciplines = [
   },
 ];
 
-export function AboutIntro() {
+export function AboutIntro({ homepage = false }: { homepage?: boolean }) {
   return (
     <section
       id="about"
@@ -34,19 +34,19 @@ export function AboutIntro() {
           <figure className={styles["artwork"]}>
             <ImageShineFrame className={`absolute block overflow-hidden ${styles["facade"]}`}>
               <SiteImage
-                src={media("work-visuals/about-facade-reference.webp")}
-                alt="Concept rendering of a glass and stone commercial building at dusk"
+                src={media("work-visuals/about-blue-glass-towers.webp")}
+                alt="Blue-glass high-rise towers beneath a clear sky"
                 loading="lazy"
-                unoptimized
-                className={styles["image"]}
+                sizes="(min-width: 1312px) 485px, (min-width: 1024px) 38vw, 75vw"
+                className={`${styles["image"]} object-[center_32%]`}
               />
             </ImageShineFrame>
             <ImageShineFrame className={`absolute block overflow-hidden ${styles["interior"]}`}>
               <SiteImage
-                src={media("work-visuals/about-meeting-room-reference.webp")}
-                alt="Concept rendering of a meeting room with warm timber finishes and ring lighting"
+                src={media("work-visuals/office-detail.webp")}
+                alt="Daylit meeting-room concept with timber and glass finishes"
                 loading="lazy"
-                unoptimized
+                sizes="(min-width: 1312px) 230px, 38vw"
                 className={styles["image"]}
               />
             </ImageShineFrame>
@@ -59,7 +59,10 @@ export function AboutIntro() {
             </figcaption>
           </figure>
 
-          <div className={styles["copy"]}>
+          <div
+            id={homepage ? "company-details" : undefined}
+            className={`${styles["copy"]} scroll-mt-24`}
+          >
             <span className="eyebrow">About the Company</span>
             <h2 id="company-about-heading" className={styles["title"]}>
               Building and Designing Since 2014
@@ -69,17 +72,19 @@ export function AboutIntro() {
               craftspeople collaborate to bring each client’s plans to life.
             </p>
 
-            <ul className={styles["disciplines"]}>
-              {disciplines.map(({ icon: Icon, title, description }) => (
-                <li key={title} data-scroll-card>
-                  <Icon aria-hidden="true" />
-                  <div>
-                    <strong>{title}</strong>
-                    <div>{description}</div>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            {!homepage && (
+              <ul className={styles["disciplines"]}>
+                {disciplines.map(({ icon: Icon, title, description }) => (
+                  <li key={title} data-scroll-card>
+                    <Icon aria-hidden="true" />
+                    <div>
+                      <strong>{title}</strong>
+                      <div>{description}</div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <div className={styles["actions"]}>
               <a href="/contact#enquiry" className="resort-action bg-accent text-accent-foreground">

@@ -92,7 +92,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-2xl);
   background: color-mix(in srgb, var(--card) 94%, var(--secondary));
-  box-shadow: 0 6px 14px -7px color-mix(in srgb, var(--midnight-navy) 26%, transparent);
+  box-shadow: 0 6px 14px -7px color-mix(in srgb, var(--ink) 26%, transparent);
   text-align: left;
   transition:
     background-color 220ms ease,
@@ -266,7 +266,7 @@
   width: 100%;
   height: auto;
   border-radius: var(--radius-2xl);
-  box-shadow: 0 15px 28px -20px color-mix(in srgb, var(--midnight-navy) 45%, transparent);
+  box-shadow: 0 15px 28px -20px color-mix(in srgb, var(--ink) 45%, transparent);
 }
 
 .company-detail {
@@ -276,7 +276,7 @@
   border-inline-start-color: color-mix(in srgb, var(--accent) 75%, var(--border));
   border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--card) 90%, var(--secondary));
-  box-shadow: 0 4px 12px -9px color-mix(in srgb, var(--midnight-navy) 32%, transparent);
+  box-shadow: 0 4px 12px -9px color-mix(in srgb, var(--ink) 32%, transparent);
 }
 
 @media (min-width: 56rem) {

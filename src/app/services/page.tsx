@@ -21,7 +21,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sit
   return (
     <SitePage
       title="Construction & Interior Services"
-      image={media("work-visuals/service-site.webp")}
+      image={media("work-visuals/construction-example.webp")}
       intro={intro}
     >
       <FeaturedServices />

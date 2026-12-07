@@ -13,7 +13,7 @@ export function Header({ sticky = false }: { sticky?: boolean }) {
 
   return (
     <header
-      className={`resort-header inset-x-0 top-0 z-50 border-b text-primary-foreground ${sticky ? "sticky" : "fixed"}`}
+      className={`resort-header inset-x-0 top-0 z-50 border-b text-primary ${sticky ? "sticky" : "fixed"}`}
       onKeyDown={(event) => {
         if (open && event.key === "Escape") {
           setOpen(false);
@@ -34,7 +34,7 @@ export function Header({ sticky = false }: { sticky?: boolean }) {
               key={href}
               href={href}
               aria-current={pathname === href.split("#")[0] ? "page" : undefined}
-              className="border-b-2 border-transparent px-2 py-2 text-xs font-bold tracking-wide whitespace-nowrap uppercase transition-colors hover:text-accent aria-[current=page]:border-accent aria-[current=page]:text-accent"
+              className="border-b-2 border-transparent px-2 py-2 text-xs font-bold tracking-wide whitespace-nowrap uppercase transition-colors hover:text-accent-ink aria-[current=page]:border-accent aria-[current=page]:text-accent-ink"
             >
               {label}
             </a>
@@ -42,7 +42,7 @@ export function Header({ sticky = false }: { sticky?: boolean }) {
         </nav>
         <a
           href="/contact#enquiry"
-          className="hidden min-h-11 shrink-0 items-center gap-2 rounded-md border border-accent/70 px-4 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-foreground min-[1100px]:inline-flex"
+          className="hidden min-h-11 shrink-0 items-center gap-2 rounded-md border border-accent/70 px-4 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent hover:text-accent-foreground min-[1100px]:inline-flex"
         >
           Request a Quote <ArrowRight size={16} />
         </a>
@@ -61,7 +61,7 @@ export function Header({ sticky = false }: { sticky?: boolean }) {
         id="mobile-nav"
         aria-label="Mobile navigation"
         hidden={!open}
-        className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-secondary/15 bg-deep px-4 py-3 text-primary-foreground min-[1100px]:hidden"
+        className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-secondary px-4 py-3 text-primary min-[1100px]:hidden"
       >
         {nav.map(([label, href]) => (
           <a
@@ -69,7 +69,7 @@ export function Header({ sticky = false }: { sticky?: boolean }) {
             href={href}
             aria-current={pathname === href.split("#")[0] ? "page" : undefined}
             onClick={() => setOpen(false)}
-            className="block border-b border-secondary/15 px-2 py-3 text-sm font-medium aria-[current=page]:bg-accent/15 aria-[current=page]:text-accent-contrast"
+            className="block border-b border-border px-2 py-3 text-sm font-medium aria-[current=page]:bg-accent/15 aria-[current=page]:text-accent-ink"
           >
             {label}
           </a>

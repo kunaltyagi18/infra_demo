@@ -42,21 +42,17 @@ function ConstructionArtwork() {
           <clipPath id="technical-photo-frame" clipPathUnits="objectBoundingBox">
             <path d={frame} transform="scale(0.001470588235 0.001818181818)" />
           </clipPath>
-          <linearGradient id="technical-backplate" x2="0.85" y2="1">
-            <stop stopColor="#103954" />
-            <stop offset="0.42" stopColor="var(--midnight-navy)" />
-          </linearGradient>
         </defs>
         <path
           d="M18 365 57 51C61 23 84-1 112 2L570 45Q606 50 603 84L536 468Q530 504 490 503L70 475Q13 472 18 365Z"
-          fill="url(#technical-backplate)"
+          fill="var(--sand)"
         />
       </svg>
       <div className={styles["photoShadow"]}>
         <div className={styles["photos"]}>
           <SiteImage
-            src={media("archive/site-technical.webp")}
-            alt="Construction worker overlooking a site at dusk"
+            src={media("work-visuals/about-studio.webp")}
+            alt="Daylight view of a commercial structure and exposed steel framing"
             sizes="(min-width: 1774px) 887px, (min-width: 1024px) 50vw, (min-width: 736px) 680px, 100vw"
             className="absolute inset-0 h-full w-full object-cover object-[12%_center]"
           />
