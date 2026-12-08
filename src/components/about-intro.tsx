@@ -12,13 +12,13 @@ const disciplines = [
   },
   {
     icon: Armchair,
-    title: "Interior Design",
+    title: "Interiors",
     description: "Residential, office and institutional interiors.",
   },
   {
     icon: ShieldCheck,
-    title: "Design and Project Delivery",
-    description: "A team that brings design, engineering and skilled trades together.",
+    title: "Planning and Project Delivery",
+    description: "A team that brings planning, engineering and skilled trades together.",
   },
 ];
 
@@ -65,10 +65,10 @@ export function AboutIntro({ homepage = false }: { homepage?: boolean }) {
           >
             <span className="eyebrow">About the Company</span>
             <h2 id="company-about-heading" className={styles["title"]}>
-              Building and Designing Since 2014
+              Building Since 2014
             </h2>
             <p data-section-copy className={styles["description"]}>
-              {description} Our architects, engineers, interior designers, project managers and
+              {description} Our architects, engineers, interiors specialists, project managers and
               craftspeople collaborate to bring each client’s plans to life.
             </p>
 

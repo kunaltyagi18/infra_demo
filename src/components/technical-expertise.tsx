@@ -53,7 +53,7 @@ function ConstructionArtwork() {
           <SiteImage
             src={media("work-visuals/about-studio.webp")}
             alt="Daylight view of a commercial structure and exposed steel framing"
-            sizes="(min-width: 1774px) 887px, (min-width: 1024px) 50vw, (min-width: 736px) 680px, 100vw"
+            sizes="(min-width: 1024px) max(65vw, 84rem), (min-width: 736px) 1150px, 150vw"
             className="absolute inset-0 h-full w-full object-cover object-[12%_center]"
           />
           <div className={styles["detailPhoto"]}>

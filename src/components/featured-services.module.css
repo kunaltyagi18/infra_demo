@@ -11,13 +11,13 @@
 
 .canvas {
   position: relative;
-  width: min(100%, 82rem);
+  width: min(100%, var(--section-width));
   margin-inline: auto;
   container-type: inline-size;
 }
 
 .layout {
-  padding: 1.75rem 1rem 1.6rem;
+  padding: var(--section-space) var(--section-gutter);
 }
 
 .header {
@@ -29,7 +29,7 @@
 
 .header .eyebrow {
   color: var(--accent-ink);
-  font-size: clamp(0.72rem, 1.18cqi, 1.25rem);
+  font-size: var(--section-eyebrow-size);
   font-weight: 750;
   letter-spacing: 0.105em;
   line-height: 1.15;
@@ -120,7 +120,7 @@
   border: 1px solid var(--border);
   background: var(--ivory);
   color: var(--ink);
-  font-size: clamp(0.66rem, 1.06cqi, 1.16rem);
+  font-size: var(--section-caption-size);
   font-weight: 700;
   line-height: 1.15;
   pointer-events: none;
@@ -144,7 +144,7 @@
   gap: 0.3rem clamp(0.68rem, 2.15cqi, 2.27rem);
   margin-top: clamp(0.45rem, 0.66cqi, 0.73rem);
   margin-bottom: clamp(0.75rem, 1.24cqi, 1.35rem);
-  font-size: clamp(0.82rem, 1.13cqi, 1.2rem);
+  font-size: var(--section-copy-size);
   line-height: 1.36;
 }
 
@@ -227,6 +227,21 @@
   stroke-width: 1.65;
 }
 
+.transparentFeatures,
+.transparentFeatures .featureIcon {
+  background: transparent;
+}
+
+@media (width < 768px) {
+  .transparentFeatures {
+    margin-block-start: clamp(1.65rem, 6vw, 2.2rem);
+  }
+
+  .transparentFeatures li {
+    padding-block: 0.9rem;
+  }
+}
+
 .features strong,
 .featureCopy {
   display: block;
@@ -238,7 +253,7 @@
 
 .featureCopy {
   margin-top: 0.18em;
-  font-size: 0.82em;
+  font-size: var(--section-copy-size);
 }
 
 .architecture,
@@ -257,21 +272,24 @@
 }
 
 .waves {
-  inset: 0;
-  width: 100%;
+  inset-block: 0;
+  width: min(35%, 34rem);
   height: 100%;
   opacity: 0.36;
 }
 
-@media (min-width: 768px) {
-  .layout {
-    padding: 1.6cqi 5.6cqi 2.05cqi;
-  }
+.waves[data-services-wave="left"] {
+  left: 0;
+}
 
+.waves[data-services-wave="right"] {
+  right: 0;
+}
+
+@media (min-width: 768px) {
   .header {
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 1.9cqi;
-    margin-inline: -0.96cqi;
   }
 
   .cards {

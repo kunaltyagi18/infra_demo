@@ -3,7 +3,7 @@
 }
 
 .canvas {
-  width: min(100%, 82rem);
+  width: min(100%, var(--section-width));
   margin-inline: auto;
   container-type: inline-size;
 }
@@ -14,7 +14,7 @@
   gap: 1.9rem;
   max-width: 50rem;
   margin-inline: auto;
-  padding: 2rem 1rem 2.5rem;
+  padding: var(--section-space) var(--section-gutter);
 }
 
 .artwork {
@@ -150,7 +150,6 @@
     grid-template-columns: 44cqi minmax(0, 1fr);
     column-gap: 4.05cqi;
     max-width: none;
-    padding: 3.36cqi 2.8cqi 1.73cqi 5.04cqi;
   }
 
   .copy {

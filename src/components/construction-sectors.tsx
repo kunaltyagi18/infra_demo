@@ -20,25 +20,29 @@ const sectors = [
     service: services[0],
     icon: Home,
     example: "Homes and apartments",
-    alt: "Residential building exterior",
+    preview: "service-residential.jpg",
+    alt: "Residential construction with scaffolding",
   },
   {
     service: services[1],
     icon: Building2,
     example: "Offices, malls and retail",
-    alt: "Commercial office building exterior",
+    preview: "service-commercial.jpg",
+    alt: "Commercial tower construction with cranes",
   },
   {
     service: services[2],
     icon: Landmark,
     example: "Schools and hospitals",
-    alt: "Institutional building and grounds",
+    preview: "archive/institutional-frame.webp",
+    alt: "Exposed concrete frame on an institutional building site",
   },
   {
     service: services[3],
     icon: Factory,
     example: "Factories and warehouses",
-    alt: "Interior of an industrial warehouse",
+    preview: "service-industrial.jpg",
+    alt: "Steel roof framing inside an industrial building",
   },
 ] as const;
 
@@ -70,9 +74,9 @@ export function ConstructionSectors() {
       <div className={styles["construction-layout"]}>
         <div className={styles["construction-intro"]}>
           <p className={`eyebrow ${styles["section-kicker"]}`}>What We Build</p>
-          <h3 data-section-heading className={styles["construction-title"]}>
+          <h2 id="construction-heading" className={styles["construction-title"]}>
             Construction Across <span>Four Sectors</span>
-          </h3>
+          </h2>
           <p data-section-copy className={styles["construction-description"]}>
             S S INFRA builds residential, commercial, institutional and industrial spaces.
           </p>
@@ -128,14 +132,14 @@ export function ConstructionSectors() {
           className={`${styles["photo-frame"]} ${styles["construction-preview"]}`}
         >
           <div className={styles["preview-images"]}>
-            {sectors.map(({ service: { id, project }, alt }) => (
+            {sectors.map(({ service: { id }, preview, alt }) => (
               <SiteImage
                 key={id}
-                src={media(project)}
+                src={media(preview)}
                 alt={alt}
                 aria-hidden={id !== visible}
                 data-visible={id === visible}
-                className={id === sectors[0].service.id ? styles["portrait-project"] : undefined}
+                className={id === sectors[1].service.id ? styles["portrait-project"] : undefined}
                 loading="lazy"
                 sizes="(min-width: 112rem) 43rem, (min-width: 56rem) 39vw, (min-width: 46rem) 42rem, 93vw"
                 onLoad={() => {

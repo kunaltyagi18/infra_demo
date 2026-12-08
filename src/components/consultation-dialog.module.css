@@ -1,0 +1,245 @@
+.overlay {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  background: rgb(39 30 21 / 56%);
+  backdrop-filter: blur(3px);
+}
+
+.dialog {
+  position: fixed;
+  z-index: 71;
+  inset: 50% auto auto 50%;
+  width: min(32rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(1rem, 4vw, 1.7rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  translate: -50% -50%;
+  border: 1px solid var(--border);
+  border-radius: 1.15rem;
+  background: var(--ivory);
+  box-shadow: 0 1.25rem 3rem rgb(39 30 21 / 24%);
+  color: var(--ink);
+}
+
+.close {
+  position: absolute;
+  inset: 0.7rem 0.7rem auto auto;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.header {
+  display: grid;
+  gap: 0.55rem;
+  margin-block-end: 1rem;
+}
+
+.eyebrow {
+  margin-inline-end: 2.55rem;
+  color: var(--accent-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-inline-end: 2.55rem;
+  font: 700 clamp(1.65rem, 4.8vw, 2.35rem) / 1.05 var(--font-serif);
+  outline: none;
+}
+
+.progress {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--accent-ink);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.progressTrack {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.34rem;
+}
+
+.progressTrack span {
+  height: 0.22rem;
+  border-radius: 99px;
+  background: var(--border);
+}
+
+.progressTrack [data-complete="true"] {
+  background: var(--bronze);
+}
+
+.step,
+.options {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.option {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--cream);
+  color: var(--ink);
+  text-align: start;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.option svg {
+  flex: none;
+  color: var(--accent-ink);
+}
+
+.option svg:last-child {
+  margin-inline-start: auto;
+}
+
+.option:hover,
+.close:hover,
+.back:hover {
+  border-color: var(--bronze);
+  background: var(--cream);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.field :is(input, textarea) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 450;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+  border-color: #963c2a;
+}
+
+.dialog :is(button, input, textarea):focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+.selection {
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+}
+
+.error {
+  color: #963c2a;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-start: 0.25rem;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.primary,
+.back {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--accent-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary {
+  border-color: var(--accent-ink);
+  background: var(--accent-ink);
+  color: var(--ivory);
+}
+
+@media (max-width: 29rem) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .overlay[data-state="open"] {
+    animation: consultation-fade 200ms ease both;
+  }
+
+  .dialog[data-state="open"],
+  .step {
+    animation: consultation-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .option,
+  .progressTrack span,
+  .close,
+  .back {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+}
+
+@keyframes consultation-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes consultation-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

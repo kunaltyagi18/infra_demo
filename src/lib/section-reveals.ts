@@ -121,7 +121,6 @@ export function startSectionReveals(
       }
 
       const aboutPosition = element.dataset["aboutReveal"];
-      const isAboutImage = isImage && aboutPosition !== undefined;
       if (aboutPosition !== undefined) {
         x = 0;
         y = isImage ? 0 : distance === 44 ? 14 : 20;
@@ -132,6 +131,18 @@ export function startSectionReveals(
         delay = Number(aboutPosition) * 0.06;
       }
 
+      const homePosition = element.dataset["homeReveal"];
+      if (homePosition !== undefined) {
+        x = 0;
+        y = isImage ? 0 : distance === 44 ? 14 : 20;
+        scale = 1;
+        opacity = isImage ? 1 : 0;
+        duration = isImage ? 0.85 : 0.66;
+        ease = featuredEase;
+        delay = Number(homePosition) * 0.07;
+      }
+      const useSideMask = isImage && (aboutPosition !== undefined || homePosition !== undefined);
+
       element.dataset["scrollReveal"] = "entering";
       const tween = gsap.fromTo(
         element,
@@ -140,7 +151,7 @@ export function startSectionReveals(
           "--reveal-x": x + "px",
           "--reveal-y": y + "px",
           "--reveal-scale": scale,
-          "--reveal-inset": isAboutImage ? "100%" : isGalleryImage ? "75%" : "0%",
+          "--reveal-inset": useSideMask ? "100%" : isGalleryImage ? "75%" : "0%",
         },
         {
           "--reveal-opacity": 1,

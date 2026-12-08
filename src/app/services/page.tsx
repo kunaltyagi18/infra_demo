@@ -8,7 +8,7 @@ import { ServiceDetails } from "@/components/site-home";
 import { brand, media } from "@/lib/client-content";
 
 const intro =
-  "Explore residential, commercial, institutional and industrial construction, plus interior design for offices, homes and institutions.";
+  "Explore residential, commercial, institutional and industrial construction, plus interior work for offices, homes and institutions.";
 
 export const metadata: Metadata = {
   title: "Services | " + brand,

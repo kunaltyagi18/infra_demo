@@ -6,8 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ContactDetails, SitePage } from "@/components/site-shell";
 import { address, brand, directions, media } from "@/lib/client-content";
 
-const intro =
-  "Contact S S INFRA in Faridabad to discuss your construction or interior design project.";
+const intro = "Contact S S INFRA in Faridabad to discuss your construction or interior project.";
 
 export const metadata: Metadata = {
   title: "Contact Us | " + brand,
@@ -21,16 +20,18 @@ export default async function ContactPage({ searchParams }: { searchParams: Site
     <SitePage
       hasEnquiry
       title="Contact Us"
-      image={media("client-source/project-planning.webp")}
+      image={media("work-visuals/capabilities-workplace.webp")}
       intro={intro}
     >
-      <div className="mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-12">
+      <div className="site-section-shell site-section-space">
         <EnquiryForm requestedService={firstQueryValue(service)} />
       </div>
       <ContactDetails />
-      <section id="location" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-12 md:px-6 md:pb-16">
+      <section id="location" className="site-section-shell scroll-mt-20 pb-[var(--section-space)]">
         <h2 className="text-2xl font-semibold text-primary">Location</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{address}</p>
+        <p data-section-copy className="mt-2 text-muted-foreground">
+          {address}
+        </p>
         <iframe
           data-scroll-image
           title="Map of Faridabad, Haryana"

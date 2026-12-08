@@ -1,0 +1,378 @@
+.showcase {
+  margin-block-start: clamp(1.15rem, 2.4cqi, 2.35rem);
+}
+
+.tabList {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+}
+
+.tabList::after {
+  position: absolute;
+  inset: auto auto -1px 0;
+  width: 50%;
+  height: 2px;
+  background: var(--accent-ink);
+  content: "";
+  pointer-events: none;
+}
+
+.tabList[data-active-index="1"]::after {
+  transform: translateX(100%);
+}
+
+.tab {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.3rem, 1.05cqi, 0.9rem);
+  padding: 0.4rem 0.3rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font-size: var(--section-copy-size);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.tab svg {
+  width: clamp(1rem, 2.1cqi, 1.55rem);
+  flex: none;
+  color: var(--accent-ink);
+}
+
+.tab[data-state="active"] {
+  color: var(--accent-ink);
+}
+
+.tabList .tab:focus-visible {
+  color: var(--accent-ink);
+  outline: none;
+}
+
+.tab:focus-visible svg {
+  border-radius: 50%;
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 3px;
+}
+
+.presentation {
+  display: grid;
+  align-items: center;
+  gap: clamp(0.8rem, 1.35cqi, 1.5rem);
+  margin-block-start: clamp(1.15rem, 1.5cqi, 1.65rem);
+}
+
+.panels {
+  display: grid;
+  min-width: 0;
+}
+
+.panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.panel[data-state="active"] {
+  z-index: 1;
+  visibility: visible;
+  opacity: 1;
+}
+
+.panel:focus-visible {
+  outline-offset: 0.3rem;
+}
+
+.panel p {
+  max-width: 46ch;
+  margin-block-start: clamp(0.5rem, 0.85cqi, 0.9rem);
+  color: var(--muted-foreground);
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.54rem 0.75rem;
+  margin-block: clamp(0.75rem, 1.5cqi, 1.3rem);
+  padding-block-start: clamp(0.65rem, 1.15cqi, 1rem);
+  border-top: 1px solid var(--border);
+  font-size: var(--section-copy-size);
+}
+
+.categories li {
+  display: flex;
+  align-items: center;
+  gap: 0.52rem;
+}
+
+.categories svg,
+.explore svg {
+  flex: none;
+  color: var(--accent-ink);
+}
+
+.panel .explore {
+  gap: 0.55rem;
+  border: 1px solid var(--bronze);
+  color: var(--accent-ink);
+  font-size: var(--section-copy-size);
+}
+
+.panel .explore:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.explore:hover svg {
+  color: inherit;
+}
+
+.frame {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  aspect-ratio: 1000 / 552;
+  margin: 0;
+  perspective: 1100px;
+}
+
+.outlines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.visualLink {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.mainReveal,
+.detailReveal {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.mainReveal {
+  inset: 2% 3.5% 6.2% 19.5%;
+}
+
+.mainArch,
+.mainPhoto,
+.detailArch,
+.detailPhoto {
+  position: absolute;
+  display: block;
+}
+
+.mainArch {
+  inset: 0;
+  background: var(--ivory);
+}
+
+.mainPhoto,
+.detailPhoto {
+  inset: clamp(2px, 0.44cqi, 6px);
+  isolation: isolate;
+  overflow: clip;
+  background: color-mix(in srgb, var(--ivory) 88%, var(--border));
+  pointer-events: auto;
+}
+
+.mainPhoto::after,
+.detailPhoto::after {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  border: 2px solid var(--bronze);
+  border-radius: inherit;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mainPhoto::after {
+  border-radius: 56% 43% 0 0 / 74% 51% 0 0;
+}
+
+.detailReveal {
+  z-index: 2;
+  inset: 51.5% auto 2.6% 9%;
+  width: 34%;
+}
+
+.detailArch {
+  inset: 0;
+  border-radius: 50% 50% 0.35rem 0.35rem / 65% 65% 0.35rem 0.35rem;
+  background: var(--ivory);
+  box-shadow: 0 0.7rem 1.8rem -0.8rem color-mix(in srgb, var(--accent-ink) 41%, transparent);
+}
+
+.detailPhoto {
+  border-radius: inherit;
+}
+
+.imageLayer {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0;
+}
+
+.imageLayer[data-visible="true"] {
+  z-index: 1;
+  opacity: 1;
+}
+
+.imageLayer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mainPhoto img {
+  object-position: 51% 52%;
+}
+
+.detailPhoto img {
+  object-position: 50% 64%;
+}
+
+.caption {
+  position: absolute;
+  right: clamp(0.32rem, 0.9cqi, 0.9rem);
+  bottom: clamp(0.32rem, 1.12cqi, 1.15rem);
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  max-width: 62%;
+  padding: 0.32em 0.62em;
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: var(--section-caption-size);
+  font-weight: 700;
+  line-height: 1.18;
+  pointer-events: none;
+}
+
+.caption svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  color: var(--accent-ink);
+}
+
+.frame:has(.visualLink:focus-visible) .outlines {
+  filter: drop-shadow(0 0 1px var(--accent-ink));
+}
+
+.visualLink:focus-visible :is(.mainPhoto, .detailPhoto)::after {
+  opacity: 1;
+}
+
+.visualLink:focus-visible :is(.mainReveal, .detailReveal) {
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 29rem) {
+  .caption {
+    font-size: clamp(0.59rem, 2.5vw, 0.75rem);
+  }
+}
+
+@media (min-width: 48rem) {
+  .presentation {
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  }
+
+  .panels {
+    padding-inline-start: clamp(0.25rem, 0.42cqi, 0.5rem);
+  }
+
+  .detailReveal {
+    inset-inline-start: 5.5%;
+    width: 35%;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .visualLink :is(.mainPhoto, .detailPhoto):hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tabList::after {
+    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .panel[data-state="active"] > * {
+    animation: service-rise 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .panel[data-state="active"] > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .panel[data-state="active"] > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .panel[data-state="active"] > :nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  .panel[data-state="active"] > :focus-visible {
+    animation: none;
+  }
+
+  /* The outgoing photos stay behind the curved wipe until the new pair has covered them. */
+  .imageLayer {
+    clip-path: ellipse(160% 160% at 88% 91%);
+    transition:
+      opacity 0s linear 620ms,
+      clip-path 0s linear 620ms;
+  }
+
+  .imageLayer[data-visible="true"] {
+    animation: curved-switch 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: none;
+  }
+
+  .mainPhoto::after,
+  .detailPhoto::after {
+    transition: opacity 280ms ease;
+  }
+}
+
+@keyframes curved-switch {
+  from {
+    clip-path: ellipse(0% 0% at 88% 91%);
+  }
+
+  to {
+    clip-path: ellipse(160% 160% at 88% 91%);
+  }
+}
+
+@keyframes service-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

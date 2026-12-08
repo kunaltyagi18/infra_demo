@@ -33,7 +33,7 @@
   align-items: center;
   gap: 0.35em;
   color: var(--accent-ink);
-  font-size: 0.8125rem;
+  font-size: var(--section-eyebrow-size);
   font-weight: 750;
   letter-spacing: 0.025em;
   line-height: 1.2;
@@ -203,9 +203,6 @@
     padding-inline-start: 0.73cqi;
   }
 
-  .kicker {
-    font-size: max(0.8125rem, 1.27cqi);
-  }
 
   .section .heading .title {
     letter-spacing: 0.006em;

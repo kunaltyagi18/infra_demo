@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
+  Clock3,
   Facebook,
   Instagram,
   Linkedin,
@@ -20,6 +21,7 @@ import {
   hours,
   media,
   phone,
+  whatsapp,
 } from "@/lib/client-content";
 import { nav } from "@/lib/site-navigation";
 import { Header } from "@/components/site-header";
@@ -27,15 +29,14 @@ import { SiteImage } from "@/components/site-image";
 import { ImageShineFrame } from "@/components/image-shine";
 import { SiteLogo } from "@/components/site-logo";
 import { SiteMotion } from "@/components/site-motion";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
+import { ConsultationLink } from "@/components/consultation-dialog";
 
 const socials = [
-  [Facebook, "Facebook", "https://www.facebook.com/sumanassociatesrealestate"],
+  [Facebook, "Facebook", "https://www.facebook.com/ssiinfra"],
   [Linkedin, "LinkedIn", "https://www.linkedin.com/company/s-s-iinfra/"],
-  [
-    Instagram,
-    "Instagram",
-    "https://www.instagram.com/s.s.infra/profilecard/?igsh=anNsOWc2NWpucG8y",
-  ],
+  [Instagram, "Instagram", "https://www.instagram.com/s.s.infra/"],
+  [WhatsAppIcon, "WhatsApp", whatsapp],
 ] as const;
 
 export function ContactDetails({ enquiryHref }: { enquiryHref?: string } = {}) {
@@ -60,12 +61,15 @@ export function ContactDetails({ enquiryHref }: { enquiryHref?: string } = {}) {
             <span className="eyebrow">Talk to Our Team</span>
             <h2 className="mt-2 text-2xl font-semibold md:text-3xl">Discuss Your Project</h2>
             <p data-section-copy className="mt-3 max-w-sm">
-              Speak with us about construction and interior design for your space.
+              Speak with us about construction and interiors for your space.
             </p>
             {enquiryHref && (
-              <a href={enquiryHref} className="resort-action mt-5 bg-accent text-accent-foreground">
+              <ConsultationLink
+                href={enquiryHref}
+                className="resort-action mt-5 bg-accent text-accent-foreground"
+              >
                 Request a Quote <ArrowRight size={16} aria-hidden="true" />
-              </a>
+              </ConsultationLink>
             )}
           </div>
         </div>
@@ -122,17 +126,16 @@ export function Footer({ showQuote = true }: { showQuote?: boolean }) {
                 Planning a Construction or Interiors Project?
               </h2>
               <p data-footer-reveal className="mt-2 text-sm text-muted-foreground">
-                Share your requirements with our construction and interior design team.
+                Share your requirements with our construction and interiors team.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a
+              <ConsultationLink
                 data-footer-reveal
-                href="/contact#enquiry"
                 className="resort-action bg-accent text-accent-foreground"
               >
                 Request a Quote <ArrowRight size={16} aria-hidden="true" />
-              </a>
+              </ConsultationLink>
               <a
                 data-footer-reveal
                 href={call}
@@ -184,7 +187,7 @@ export function Footer({ showQuote = true }: { showQuote?: boolean }) {
           <ul className="space-y-1 text-sm text-muted-foreground">
             {[
               ["Construction Services", "/services#construction-services"],
-              ["Interior Design", "/services#interior-design"],
+              ["Interiors", "/services#interior-design"],
               ["Project Comparison", "/projects#project-comparison"],
               ["Our Clients", "/projects#clients"],
               ["Meet the Team", "/about#leadership"],
@@ -217,6 +220,10 @@ export function Footer({ showQuote = true }: { showQuote?: boolean }) {
               <Mail size={16} className="mt-0.5 shrink-0 text-accent-ink" aria-hidden="true" />
               <span className="[overflow-wrap:anywhere]">{email}</span>
             </a>
+            <p className="flex items-start gap-2">
+              <Clock3 size={16} className="mt-0.5 shrink-0 text-accent-ink" aria-hidden="true" />
+              {hours}
+            </p>
           </address>
           <a
             href={directions}
@@ -231,7 +238,7 @@ export function Footer({ showQuote = true }: { showQuote?: boolean }) {
       <div className="overflow-clip border-t border-primary-foreground/15">
         <div
           data-footer-reveal
-          className="mx-auto flex max-w-[82rem] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4 text-xs text-muted-foreground md:px-6"
+          className="mx-auto flex max-w-[82rem] flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4 pr-20 pl-4 text-xs text-muted-foreground md:pl-6 min-[1560px]:pr-6"
         >
           <p>
             © {new Date().getFullYear()} {brand}
@@ -278,12 +285,12 @@ export function SitePage({
     <SiteFrame hasEnquiry={hasEnquiry}>
       <section data-shine-trigger className="resort-hero resort-page-hero text-primary-foreground">
         <ImageShineFrame trackAncestor cursorOnly className="resort-page-hero-photo">
-          <SiteImage src={image} alt="" sizes="100vw" preload />
+          <SiteImage src={image} alt="" mobileCoverHeight={300} preload />
         </ImageShineFrame>
         <div className="resort-page-hero-layout">
           <div className="resort-hero-copy">
             <span className="eyebrow resort-hero-accent">{brand} · Faridabad</span>
-            <h1 className="mt-2 text-[clamp(2.35rem,4.15vw,4.1rem)] leading-none font-semibold">
+            <h1 className="mt-2 text-[clamp(2.35rem,calc(4.15*var(--site-vw)),4.1rem)] leading-none font-semibold">
               {title}
             </h1>
             <p data-section-copy className="mt-3 max-w-xl">
