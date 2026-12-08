@@ -95,7 +95,7 @@ export function Header({ sticky = false }: { sticky?: boolean }) {
         ref={mobileNavigation}
         aria-label="Mobile navigation"
         hidden={!open}
-        className="absolute top-[calc(100%-1px)] right-[clamp(1rem,calc(5.8*var(--site-vw)),2rem)] max-h-[calc(100*var(--site-dvh)-5rem)] w-[clamp(13rem,calc(58*var(--site-vw)),19rem)] max-w-[calc(100%-2rem)] origin-top-right overflow-y-auto overscroll-contain rounded-md border border-border bg-card p-2 text-primary shadow-lg motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 motion-safe:duration-150 @min-[1100px]/header:hidden"
+        className="absolute top-[calc(100%-1px)] right-[clamp(1rem,calc(5.8*var(--site-vw)),2rem)] max-h-[calc(100*var(--site-dvh)-var(--site-header-height)-0.5rem)] w-[clamp(13rem,calc(58*var(--site-vw)),19rem)] max-w-[calc(100%-2rem)] origin-top-right overflow-y-auto overscroll-contain rounded-md border border-border bg-card p-2 text-primary shadow-lg motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 motion-safe:duration-150 @min-[1100px]/header:hidden"
       >
         {nav.map(([label, href]) => (
           <a

@@ -10,36 +10,6 @@ export function HomeArchitectureMotion() {
     const motion = gsap.matchMedia();
 
     motion.add("(prefers-reduced-motion: no-preference)", () => {
-      const counters = [...document.querySelectorAll<HTMLElement>("[data-home-count]")];
-
-      for (const counter of counters) {
-        const value = Number(counter.dataset["homeCount"]);
-        const count = { value: value >= 1000 ? value - 20 : 0 };
-
-        gsap.to(count, {
-          value,
-          duration: 1.25,
-          ease: "power2.out",
-          scrollTrigger: { trigger: counter, start: "top 87%", once: true },
-          onUpdate: () => {
-            counter.textContent = String(Math.round(count.value));
-          },
-        });
-      }
-
-      for (const line of document.querySelectorAll<HTMLElement>("[data-home-track]")) {
-        gsap.fromTo(
-          line,
-          { "--track-progress": 0 },
-          {
-            "--track-progress": 1,
-            duration: 0.85,
-            ease: "power2.inOut",
-            scrollTrigger: { trigger: line.parentElement, start: "top 87%", once: true },
-          },
-        );
-      }
-
       const faqArtwork = document.querySelector("[data-faq-visual]");
       const faqImage = faqArtwork?.querySelector("[data-faq-image]");
       if (faqArtwork && faqImage) {
@@ -71,10 +41,6 @@ export function HomeArchitectureMotion() {
           0.12,
         );
       }
-
-      return () => {
-        for (const counter of counters) counter.textContent = counter.dataset["homeCount"] ?? "";
-      };
     });
 
     motion.add(

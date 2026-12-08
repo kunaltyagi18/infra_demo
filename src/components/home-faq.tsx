@@ -17,14 +17,14 @@ export function HomeFaq() {
         <Question number="01">What types of projects do you take on?</Question>
         <Answer>
           S S INFRA provides construction for residential, commercial, institutional and industrial
-          projects, and interior design for homes, offices and institutions.
+          projects, and interior work for homes, offices and institutions.
         </Answer>
       </Item>
       <Item value="interiors" className={styles["faqItem"]} data-scroll-card data-home-reveal="2">
-        <Question number="02">Can I enquire about interior design only?</Question>
+        <Question number="02">Can I enquire about interior work only?</Question>
         <Answer>
-          Yes. You can enquire about interior design for an existing space. Share the rooms in
-          scope, how you use them and any finishes or layouts you have in mind.
+          Yes. You can enquire about interior work for an existing space. Share the rooms in scope,
+          how you use them and any finishes or layouts you have in mind.
         </Answer>
       </Item>
       <Item value="timelines" className={styles["faqItem"]} data-scroll-card data-home-reveal="3">

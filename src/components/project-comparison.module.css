@@ -26,9 +26,9 @@
 }
 
 .layout {
-  width: min(100%, 112rem);
+  width: min(100%, var(--section-width));
   margin-inline: auto;
-  padding: clamp(1.15rem, 1.1cqi, 1.35rem) clamp(1rem, 4.5cqi, 5rem) clamp(1.4rem, 1.65cqi, 1.85rem);
+  padding: var(--section-space) var(--section-gutter);
 }
 
 .heading-block {

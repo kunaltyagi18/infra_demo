@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { ImageShine } from "@/components/image-shine";
-import { SiteImage } from "@/components/site-image";
-import { media, services } from "@/lib/client-content";
+import { Armchair, ArrowUpRight, HardHat } from "lucide-react";
+import { services } from "@/lib/client-content";
 
 export function Services({ category }: { category?: string | undefined }) {
   const [filter, setFilter] = useState<(typeof filters)[number]>(
@@ -38,9 +36,9 @@ export function Services({ category }: { category?: string | undefined }) {
     >
       <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full border border-accent/20" />
       <div className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full border border-accent/20" />
-      <div className="relative mx-auto max-w-[82rem] px-4 py-12 md:px-6 md:py-16">
-        <span className="eyebrow">Our Services</span>
-        <h2 className="mt-2 text-2xl font-semibold md:text-4xl">Construction &amp; Interiors</h2>
+      <div className="site-section-shell site-section-space relative">
+        <span className="eyebrow">Service Catalogue</span>
+        <h2 className="mt-2">Explore Our Services</h2>
         <div role="group" aria-label="Filter services" className="mt-5 flex flex-wrap gap-2">
           {filters.map((category) => (
             <button
@@ -71,23 +69,17 @@ export function Services({ category }: { category?: string | undefined }) {
               <article
                 id={service.id}
                 key={service.id}
-                className="resort-property-card resort-shine-card group flex scroll-mt-20 flex-col overflow-hidden rounded-xl border border-border bg-card"
+                className="resort-card-outline flex scroll-mt-20 flex-col rounded-xl border border-border bg-card p-4 sm:p-5"
               >
-                <a
-                  href={`/projects#${service.id}`}
-                  aria-label={`View projects for ${service.name}`}
-                  className="resort-shine-surface relative block overflow-hidden"
-                >
-                  <SiteImage
-                    src={media(service.image)}
-                    alt=""
-                    sizes="(min-width: 1024px) 410px, (min-width: 640px) 48vw, 96vw"
-                    loading="lazy"
-                    className="aspect-[2/1] w-full object-cover"
-                  />
-                  <ImageShine label="View Projects" />
-                </a>
-                <div className="flex flex-1 flex-col p-4">
+                <div className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-accent-ink">
+                  {service.category === "Construction" ? (
+                    <HardHat size={22} aria-hidden="true" />
+                  ) : (
+                    <Armchair size={22} aria-hidden="true" />
+                  )}
+                  {service.category}
+                </div>
+                <div className="flex flex-1 flex-col">
                   <h3 className="text-xl font-semibold">{service.name}</h3>
                   <p data-section-copy className="mt-2 mb-3 text-sm text-muted-foreground">
                     {service.description}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { brand, description } from "@/lib/client-content";
+import { WhatsAppChat } from "@/components/whatsapp-chat";
 import "lenis/dist/lenis.css";
 import "../styles.css";
 
@@ -32,7 +33,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={dmSans.variable + " " + cormorant.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <WhatsAppChat />
+      </body>
     </html>
   );
 }

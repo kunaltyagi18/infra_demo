@@ -4,7 +4,7 @@ import { brand, description, media } from "@/lib/client-content";
 import { firstQueryValue, type SiteSearchParams } from "@/lib/site-navigation";
 import { canonicalPath, siteOrigin } from "@/lib/site-metadata";
 
-const title = brand + " | Construction & Interior Design in Faridabad";
+const title = brand + " | Construction & Interiors in Faridabad";
 
 export async function generateMetadata(): Promise<Metadata> {
   const origin = await siteOrigin();

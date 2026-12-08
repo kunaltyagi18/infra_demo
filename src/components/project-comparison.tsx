@@ -11,33 +11,30 @@ import {
 } from "lucide-react";
 import { ImageShineFrame } from "@/components/image-shine";
 import { SiteImage } from "@/components/site-image";
-import { media, services } from "@/lib/client-content";
+import { media } from "@/lib/client-content";
 import styles from "./project-comparison.module.css";
 
 const columns = [
   {
     name: "Residential",
-    image: services[0].project,
+    image: "work-visuals/comparison-residential.webp",
     icon: House,
-    portrait: true,
     scope: "Residential construction",
     construction: "Homes, villas and apartment complexes",
     interiors: "Living spaces, bedrooms and practical storage",
   },
   {
     name: "Commercial",
-    image: services[1].project,
+    image: "client-source/project-exterior.webp",
     icon: Building2,
-    portrait: false,
     scope: "Commercial construction",
     construction: "Shopping centres, office buildings and retail outlets",
     interiors: "Open workplaces and executive offices",
   },
   {
     name: "Institutional",
-    image: services[2].project,
+    image: "work-visuals/comparison-campus.webp",
     icon: Landmark,
-    portrait: false,
     scope: "Institutional construction",
     construction: "Schools, hospitals and institutional facilities",
     interiors: "Learning spaces, libraries and lecture halls",
@@ -47,7 +44,7 @@ const columns = [
 const rows = [
   [Layers, "Project category", "scope"],
   [CraneIcon, "Construction", "construction"],
-  [Armchair, "Interior design", "interiors"],
+  [Armchair, "Interiors", "interiors"],
 ] as const;
 
 function CraneIcon() {
@@ -102,8 +99,8 @@ export function ProjectComparison() {
             Compare the <span>Project Types</span>
           </h2>
           <p data-section-copy className={styles["description"]}>
-            Compare construction and interior design across residential, commercial and
-            institutional projects.
+            Compare construction and interior work across residential, commercial and institutional
+            projects.
           </p>
         </header>
 
@@ -118,7 +115,7 @@ export function ProjectComparison() {
           <div data-scroll-card className={styles["service"]}>
             <Armchair aria-hidden="true" />
             <div>
-              <strong>Interior Design</strong>
+              <strong>Interiors</strong>
               <span>Office, residential and institutional interiors</span>
             </div>
           </div>
@@ -146,7 +143,7 @@ export function ProjectComparison() {
                   <div className={styles["views-label"]} data-scroll-card>
                     <ImageIcon aria-hidden="true" />
                     <strong>Project views</strong>
-                    <span>Selected portfolio images</span>
+                    <span>Project type examples</span>
                     <svg
                       className={styles["building-mark"]}
                       viewBox="0 0 160 88"
@@ -159,7 +156,7 @@ export function ProjectComparison() {
                     </svg>
                   </div>
                 </th>
-                {columns.map(({ name, image, portrait }, index) => (
+                {columns.map(({ name, image }, index) => (
                   <th key={name} scope="col">
                     <div data-scroll-card className={styles["column-heading"]}>
                       <span className={styles["number"]}>
@@ -171,8 +168,7 @@ export function ProjectComparison() {
                           src={media(image)}
                           alt=""
                           loading="lazy"
-                          data-portrait={portrait || undefined}
-                          sizes="(min-width: 1800px) 405px, (min-width: 900px) 24vw, 210px"
+                          sizes="(min-width: 1440px) 360px, (min-width: 900px) 24vw, 210px"
                         />
                       </ImageShineFrame>
                     </div>

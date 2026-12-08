@@ -16,7 +16,7 @@ const disciplines = [
     items: services.filter(({ category }) => category === "Construction").map(({ name }) => name),
   },
   {
-    title: "Interior Design",
+    title: "Interiors",
     icon: Armchair,
     items: services.filter(({ category }) => category === "Interiors").map(({ name }) => name),
   },
@@ -25,7 +25,7 @@ const disciplines = [
     icon: UsersRound,
     items: [
       "Architecture and engineering",
-      "Interior design",
+      "Interior finishes and fit-out",
       "Project management and skilled trades",
     ],
   },
@@ -43,7 +43,7 @@ const process = [
     icon: DraftingCompass,
     title: "Coordinate the design",
     description:
-      "Architects, engineers and interior designers develop practical layouts and select suitable materials.",
+      "Architects, engineers and interiors specialists coordinate layouts and materials before work begins.",
   },
   {
     icon: HardHat,
@@ -67,19 +67,19 @@ export function Capabilities() {
         aria-labelledby="capabilities-heading"
         className="scroll-mt-20 bg-background text-primary"
       >
-        <div className="mx-auto max-w-[82rem] px-4 py-10 md:px-6 md:py-14">
+        <div className="site-section-shell site-section-space">
           <span className="eyebrow">Capabilities</span>
           <h2
             id="capabilities-heading"
             className="mt-2 max-w-4xl text-3xl font-semibold md:text-5xl"
           >
-            Construction &amp; Interior Design Capabilities
+            Construction &amp; Interiors Capabilities
           </h2>
           <p
             data-section-copy
             className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base"
           >
-            Explore the types of spaces S S INFRA builds and designs.
+            Explore the types of spaces S S INFRA builds and finishes.
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {disciplines.map(({ title, icon: Icon, items }) => (
@@ -107,7 +107,7 @@ export function Capabilities() {
         aria-labelledby="construction-process-heading"
         className="scroll-mt-20 border-y border-border bg-secondary/35 text-primary"
       >
-        <div className="mx-auto max-w-[82rem] px-4 py-10 md:px-6 md:py-14">
+        <div className="site-section-shell site-section-space">
           <h2 id="construction-process-heading" className="text-3xl font-semibold md:text-5xl">
             Our Construction Process
           </h2>

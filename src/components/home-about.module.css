@@ -1,18 +1,18 @@
 .section {
   --photo-radius: 0.85rem;
   scroll-margin-top: 5rem;
-  padding-block: clamp(2.4rem, calc(4.8 * var(--site-vw)), 4.25rem);
+  padding-block: var(--section-space);
   background: var(--ivory);
   color: var(--ink);
 }
 
 .layout {
   display: grid;
-  width: min(100%, 82rem);
+  width: min(100%, var(--section-width));
   align-items: center;
   gap: clamp(1.65rem, calc(4 * var(--site-vw)), 3.7rem);
   margin-inline: auto;
-  padding-inline: clamp(1rem, calc(3 * var(--site-vw)), 2rem);
+  padding-inline: var(--section-gutter);
 }
 
 .artwork {

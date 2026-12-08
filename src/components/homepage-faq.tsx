@@ -151,8 +151,7 @@ export function HomepageFaq() {
               Frequently Asked <span>Questions</span>
             </h2>
             <p className={styles["intro"]} data-section-copy data-home-reveal="2">
-              Find quick answers to common questions about our construction and interior design
-              services.
+              Find quick answers to common questions about our construction and interiors services.
             </p>
           </div>
           <HomeFaq />

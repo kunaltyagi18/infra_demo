@@ -90,9 +90,9 @@
 
 .layout {
   position: relative;
-  width: min(100%, 82rem);
+  width: min(100%, var(--section-width));
   margin-inline: auto;
-  padding: 0.2rem 1rem clamp(2.45rem, calc(4.2 * var(--site-vw)), 4.05rem);
+  padding: 0.2rem var(--section-gutter) var(--section-space);
 }
 
 .content {
@@ -191,7 +191,7 @@
 .faqNumber {
   padding-inline-start: var(--inset);
   color: var(--accent-ink);
-  font-size: clamp(1.02rem, calc(1.8 * var(--site-vw)), 1.5rem);
+  font-size: var(--section-card-title-size);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
@@ -288,9 +288,7 @@
   .layout {
     display: flex;
     justify-content: flex-end;
-    padding: clamp(2.55rem, calc(4.1 * var(--site-vw)), 4.25rem)
-      clamp(1.2rem, calc(5.2 * var(--site-vw)), 5rem)
-      clamp(2.95rem, calc(5.2 * var(--site-vw)), 5.1rem) 0;
+    padding: var(--section-space) var(--section-gutter);
     pointer-events: none;
   }
 

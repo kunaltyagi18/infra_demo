@@ -12,7 +12,7 @@ const strengths = [
   },
   {
     icon: Armchair,
-    title: "Interior Design",
+    title: "Interiors",
     copy: "Functional and aesthetically refined interior spaces.",
   },
   {
@@ -63,10 +63,10 @@ export function HomeAbout() {
             About Us
           </span>
           <h2 id="company-about-heading" className={styles["title"]} data-about-reveal="1">
-            Building and Designing <span>Since 2014</span>
+            Building <span>Since 2014</span>
           </h2>
           <p className={styles["description"]} data-section-copy data-about-reveal="2">
-            {description} Our team brings together architects, engineers, interior designers,
+            {description} Our team brings together architects, engineers, interiors specialists,
             project managers and skilled trades.
           </p>
 

@@ -2,16 +2,17 @@ export const brand = "S S INFRA";
 export const media = (file: string) => "/ss-infra/" + file;
 export const phone = "+91 8796913228";
 export const call = "tel:+918796913228";
+export const whatsapp = `https://wa.me/${phone.replace(/\D/g, "")}`;
 export const email = "contact@ssiinfra.com";
 export const address = "Faridabad, Haryana – 121009";
-export const hours = "Monday to Saturday, 9:00 AM – 6:00 PM";
+export const hours = "Mon – Sat 09:00 – 18:00 hrs, Sunday – CLOSED";
 export const directions =
   "https://www.google.com/maps/dir/?api=1&destination=" +
   encodeURIComponent("Faridabad, Haryana 121009");
 export const enquiryEndpoint = "https://email-58kr.onrender.com/mail/ssinfra";
 
 export const description =
-  "S S INFRA is a construction and interior design firm based in Faridabad, Haryana, established in 2014.";
+  "S S INFRA is a construction and interiors firm based in Faridabad, Haryana, established in 2014.";
 
 export const services = [
   {
@@ -82,30 +83,42 @@ export const services = [
 export const clients = [
   [
     "Godrej & Boyce",
-    "godrej.jpg",
+    "client-logos/godrej.webp",
     "Appliances, furniture, industrial products and security systems.",
   ],
   [
     "Birla Vidya Niketan School",
-    "birla.jpg",
+    "client-logos/birla.webp",
     "School education with a focus on holistic development.",
   ],
   [
     "Doon Bharti Public School",
-    "doon.jpg",
+    "client-logos/doon.webp",
     "School education with an emphasis on modern teaching methods.",
   ],
-  ["Jaypee Knit Fab", "jaypee.jpg", "Knit fabric manufacturing."],
+  ["Jaypee Knit Fab", "client-logos/jaypee.webp", "Knit fabric manufacturing."],
   ["Akemi MFC Pvt Ltd", "akemi.jpg", "Furniture and construction solutions."],
-  ["Lohum Cleantech", "lohum.jpg", "Battery material recycling, repurposing and refining."],
-  ["MAX Healthcare", "max-healthcare.jpg", "Hospitals, diagnostics and home healthcare."],
-  ["Reliance Retail", "reliance.jpg", "Retail operations across India."],
-  ["Kewaunee", "kewaunee.jpg", "Laboratory furniture and modular scientific workspaces."],
+  [
+    "Lohum Cleantech",
+    "client-logos/lohum.webp",
+    "Battery material recycling, repurposing and refining.",
+  ],
+  [
+    "MAX Healthcare",
+    "client-logos/max-healthcare.webp",
+    "Hospitals, diagnostics and home healthcare.",
+  ],
+  ["Reliance Retail", "client-logos/reliance.webp", "Retail operations across India."],
+  [
+    "Kewaunee",
+    "client-logos/kewaunee.webp",
+    "Laboratory furniture and modular scientific workspaces.",
+  ],
 ] as const;
 
 export const leadership = [
   {
-    name: "Sameer Sher",
+    name: "Sameer K Sher",
     role: "Chief Executive Officer",
     bioLead: "With a Commerce background and",
     experience: "over 20 years of expertise in Business Development",
@@ -122,7 +135,7 @@ export const leadership = [
     name: "Saleem Khan",
     role: "Head of Interiors",
     bioLead: "A Delhi University graduate with",
-    experience: "12+ years of experience in the interior design industry",
-    bioDetail: ", he leads the design of functional interiors.",
+    experience: "12+ years of experience in interiors",
+    bioDetail: ", he leads the interiors team.",
   },
 ];

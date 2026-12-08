@@ -2,49 +2,65 @@
 
 import { useState } from "react";
 import { Photo } from "@/components/project-photo";
-import { services } from "@/lib/client-content";
 import styles from "./portfolio-gallery.module.css";
 
 const filters = ["All Photos", "Construction", "Interiors", "Client Archive"] as const;
 type Filter = (typeof filters)[number];
 
-const photos = [
-  ...services.map(({ name, project, category }) => ({ caption: name, file: project, category })),
-  {
-    caption: "Residential construction in progress",
-    file: "archive/residential-frame.webp",
-    category: "Client Archive",
-  },
+const photos: ReadonlyArray<{
+  caption: string;
+  file: string;
+  category: "Construction" | "Interiors";
+  archive?: boolean;
+}> = [
   {
     caption: "Commercial building frame",
     file: "archive/commercial-frame.webp",
-    category: "Client Archive",
+    category: "Construction",
+    archive: true,
   },
   {
-    caption: "Institutional building frame",
-    file: "archive/institutional-frame.webp",
-    category: "Client Archive",
+    caption: "Construction site with cranes",
+    file: "client-source/construction-skyline.webp",
+    category: "Construction",
+    archive: true,
   },
   {
-    caption: "Industrial construction in progress",
-    file: "archive/industrial-frame.webp",
-    category: "Client Archive",
+    caption: "Site inspection beside exposed steelwork",
+    file: "archive/site-technical.webp",
+    category: "Construction",
+    archive: true,
+  },
+  {
+    caption: "Residential living room finishes",
+    file: "service-residential-interiors.png",
+    category: "Interiors",
   },
   {
     caption: "Interior fit-out in progress",
     file: "archive/interior-fitout.webp",
-    category: "Client Archive",
+    category: "Interiors",
+    archive: true,
+  },
+  {
+    caption: "Daylit institutional interiors",
+    file: "service-institutional-interiors.jpg",
+    category: "Interiors",
   },
   {
     caption: "Residential interior reference",
     file: "archive/residential-interior.webp",
-    category: "Client Archive",
+    category: "Interiors",
+    archive: true,
   },
-] as const;
+];
 
 export function PortfolioGallery() {
   const [filter, setFilter] = useState<Filter>("All Photos");
-  const visible = photos.filter(({ category }) => filter === "All Photos" || category === filter);
+  const visible = photos.filter(
+    ({ category, archive }) =>
+      filter === "All Photos" || category === filter || (filter === "Client Archive" && archive),
+  );
 
   return (
     <section
@@ -52,7 +68,7 @@ export function PortfolioGallery() {
       aria-labelledby="gallery-heading"
       className="scroll-mt-20 bg-background text-primary"
     >
-      <div className="mx-auto max-w-[82rem] px-4 py-10 md:px-6 md:py-14">
+      <div className="site-section-shell site-section-space">
         <header className="mb-6 max-w-2xl md:mb-8">
           <span className="eyebrow">Project Gallery</span>
           <h2 id="gallery-heading" className="mt-2 text-3xl font-semibold md:text-5xl">
@@ -62,8 +78,8 @@ export function PortfolioGallery() {
             data-section-copy
             className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base"
           >
-            Explore the project portfolio alongside site progress and reference images from the S S
-            INFRA archive.
+            Browse construction progress, interior finishes and reference images from the S S INFRA
+            archive.
           </p>
         </header>
 
@@ -93,7 +109,7 @@ export function PortfolioGallery() {
               file={file}
               caption={caption}
               natural
-              sizes="(min-width: 1312px) 413px, (min-width: 1024px) 33vw, (min-width: 600px) 48vw, 94vw"
+              sizes="(min-width: 1440px) 435px, (min-width: 1024px) 33vw, (min-width: 600px) 48vw, 94vw"
             />
           ))}
         </div>

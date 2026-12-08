@@ -1,26 +1,73 @@
-.marquee {
-  --client-gap: clamp(0.65rem, calc(1.3 * var(--site-vw)), 1.1rem);
-  --client-width: clamp(12rem, calc(22 * var(--site-vw)), 16.5rem);
+.marquee,
+.grid {
+  --client-gap: clamp(0.65rem, 1.25vw, 1.15rem);
+}
+
+.tile {
   display: grid;
   min-width: 0;
+  min-height: clamp(5.3rem, 9vw, 8.25rem);
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(0.72rem, 1.5vw, 1.2rem);
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: white;
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  max-width: 9.5rem;
+  height: clamp(3.2rem, 5.45vw, 4.95rem);
+  object-fit: contain;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--client-gap);
+}
+
+.grid > li {
+  grid-column: span 2;
+}
+
+.grid > li:last-child:nth-child(odd) {
+  grid-column: 2 / span 2;
+}
+
+.marquee {
+  /* The four-logo row spans the viewport even before its duplicate is appended. */
+  --client-width: max(9.75rem, calc(25cqi - var(--client-gap) + 0.25rem));
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.stillLogos {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .rows {
   display: grid;
-  grid-auto-rows: 1fr;
-  gap: 0.35rem;
+  gap: calc(var(--client-gap) * 0.7);
   min-width: 0;
 }
 
 .viewport {
+  --fade: clamp(0.75rem, 3.1vw, 2.85rem);
   min-width: 0;
   overflow: hidden;
-  padding-block: 0.25rem 0.65rem;
+  padding-block: 0.13rem;
   mask-image: linear-gradient(
     to right,
     transparent,
-    black 1rem,
-    black calc(100% - 1rem),
+    black var(--fade),
+    black calc(100% - var(--fade)),
     transparent
   );
 }
@@ -28,73 +75,40 @@
 .track {
   display: flex;
   width: max-content;
-  height: 100%;
-  animation: client-scroll 44s linear infinite;
+  animation: client-scroll 60s linear infinite;
 }
 
 .viewport[data-direction="right"] .track {
-  animation-duration: 36s;
+  animation-duration: 48s;
   animation-direction: reverse;
 }
 
 .list {
   display: flex;
-  align-items: stretch;
+  flex: none;
   gap: var(--client-gap);
   padding-inline-end: var(--client-gap);
 }
 
-.card {
-  display: flex;
+.list .tile {
   width: var(--client-width);
   flex: none;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) + 0.15rem);
-  padding: 0.85rem 0.9rem 1rem;
-  background: var(--card);
-  box-shadow: 0 8px 16px -12px color-mix(in oklab, var(--primary) 32%, transparent);
-  text-align: center;
-}
-
-.logo {
-  position: relative;
-  flex: none;
-  width: min(100%, 9rem);
-  height: 5rem;
-  margin-bottom: 0.15rem;
-  border-radius: 0.5rem;
-  background: var(--background);
-}
-
-.logo img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.name {
-  color: var(--primary);
-  font-family: var(--font-serif);
-  font-size: 1.23rem;
-  font-weight: 700;
-  line-height: 1.12;
-}
-
-.description {
-  color: var(--muted-foreground);
-  font-size: 0.78rem;
-  line-height: 1.45;
 }
 
 @keyframes client-scroll {
   to {
-    transform: translateX(-33.3333333333%);
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 38rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid > li,
+  .grid > li:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 }
 
@@ -103,44 +117,30 @@
     animation-play-state: paused;
   }
 
-  .card {
-    transition:
-      border-color 200ms ease,
-      box-shadow 200ms ease;
+  .tile:hover {
+    border-color: var(--bronze);
+    box-shadow: 0 5px 14px -10px color-mix(in srgb, var(--ink) 38%, transparent);
   }
+}
 
-  .card:hover {
-    border-color: var(--accent);
-    box-shadow: 0 8px 18px -10px color-mix(in oklab, var(--primary) 35%, transparent);
+@media (prefers-reduced-motion: no-preference) {
+  .tile {
+    transition:
+      border-color 260ms ease,
+      box-shadow 260ms ease;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .list[aria-hidden="true"] {
+  .rows {
     display: none;
   }
 
-  .rows {
-    grid-auto-rows: auto;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
-    gap: var(--client-gap);
-  }
-
-  .viewport,
-  .viewport .track,
-  .list:not([aria-hidden]) {
-    display: contents;
-    animation: none;
-  }
-
-  .card {
-    width: 100%;
-    min-width: 0;
-  }
-}
-
-@media (min-width: 75rem) and (prefers-reduced-motion: reduce) {
-  .rows {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+  .stillLogos {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
   }
 }

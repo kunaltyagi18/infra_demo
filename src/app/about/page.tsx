@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { canonicalPath } from "@/lib/site-metadata";
 import { AboutIntro } from "@/components/about-intro";
+import { ClientGrid } from "@/components/client-marquee";
 import { SitePage } from "@/components/site-shell";
-import { Clients, FeaturedProjects, Leadership } from "@/components/site-home";
+import { FeaturedProjects, Leadership } from "@/components/site-home";
 import { brand, description, media } from "@/lib/client-content";
 
 export const metadata: Metadata = {
@@ -13,11 +14,15 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <SitePage title="About Us" image={media("work-visuals/about-studio.webp")} intro={description}>
+    <SitePage
+      title="About Us"
+      image={media("work-visuals/commercial-facade-hero.webp")}
+      intro={description}
+    >
       <AboutIntro />
-      <FeaturedProjects />
       <Leadership />
-      <Clients compact />
+      <FeaturedProjects />
+      <ClientGrid />
     </SitePage>
   );
 }

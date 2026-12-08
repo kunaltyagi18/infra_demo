@@ -66,7 +66,10 @@ function EnquiryField({
   );
 }
 
-export function EnquiryForm({ requestedService }: { requestedService?: string | undefined } = {}) {
+export function EnquiryForm({
+  requestedService,
+  contactPage = false,
+}: { requestedService?: string | undefined; contactPage?: boolean } = {}) {
   const defaultSubject = services.find(({ id }) => id === requestedService)?.name;
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [errors, setErrors] = useState<EnquiryErrors>({});
@@ -130,14 +133,21 @@ export function EnquiryForm({ requestedService }: { requestedService?: string | 
       <figure className={styles["figure"]}>
         <div className={styles["photo"]}>
           <SiteImage
-            src={media("work-visuals/enquiry-dining-room.webp")}
-            alt="Dining room concept with a marble table and copper pendant lights"
+            src={media(
+              contactPage
+                ? "work-visuals/consultation-materials.webp"
+                : "work-visuals/enquiry-dining-room.webp",
+            )}
+            alt={
+              contactPage
+                ? "Architectural drawings and finish samples"
+                : "Dining room concept with a marble table and copper pendant lights"
+            }
             sizes="(min-width: 1320px) 565px, (min-width: 768px) 42vw, 94vw"
             loading="lazy"
           />
           <ImageShine />
         </div>
-        <figcaption className="sr-only">Residential interiors example</figcaption>
       </figure>
       <div className={styles["content"]}>
         <header>

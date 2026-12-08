@@ -3,13 +3,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   BriefcaseBusiness,
-  Building2,
   ClipboardList,
   DraftingCompass,
-  Factory,
   HardHat,
   Home,
-  Landmark,
   MapPin,
   Phone,
   SquarePlay,
@@ -17,7 +14,8 @@ import {
 } from "lucide-react";
 import { getImageProps } from "next/image";
 import { HomeAbout } from "@/components/home-about";
-import { BuildingNumbers, WhyChooseUs, WorkingProcess } from "@/components/home-architecture";
+import { HomeProjectGallery } from "@/components/home-project-gallery";
+import { WhyChooseUs } from "@/components/home-architecture";
 import { HomepageFaq } from "@/components/homepage-faq";
 import { ImageShine, ImageShineFrame } from "@/components/image-shine";
 import { ClientMarquee } from "@/components/client-marquee";
@@ -28,22 +26,32 @@ import teamStyles from "./leadership.module.css";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { SiteFrame } from "@/components/site-shell";
 import { EnquiryForm } from "@/components/enquiry-form";
-import { ProjectHighlights } from "@/components/project-highlights";
-import { Photo } from "@/components/project-photo";
 import { SiteImage } from "@/components/site-image";
 import { address, brand, description, leadership, media, services } from "@/lib/client-content";
 
-const serviceIcons = [Home, Building2, Landmark, Factory, ClipboardList, Armchair, Users] as const;
-const serviceExamples = [
-  "Homes and apartments",
-  "Offices, malls and retail",
-  "Schools and hospitals",
-  "Factories and warehouses",
-  "Workspaces and executive offices",
-  "Living rooms and bedrooms",
-  "Libraries and lecture halls",
+const interiorIcons = [ClipboardList, Armchair, Users] as const;
+const workHighlights = [
+  {
+    service: services[3],
+    file: "work-visuals/service-site.webp",
+    alt: "Steel structural frame on an industrial site",
+  },
+  {
+    service: services[1],
+    file: "work-visuals/daylight-commercial-hero.webp",
+    alt: "Modern stone and glass commercial building",
+  },
+  {
+    service: services[4],
+    file: "work-visuals/office-fitout.webp",
+    alt: "Contemporary office interiors concept",
+  },
 ] as const;
-const workHighlights = [services[3], services[1], services[4]];
+const heroPhotos = [
+  { file: "work-visuals/commercial-portico.webp", name: "Commercial architecture example" },
+  { file: "client-source/home-construction.webp", name: "Crane and structural framing" },
+  { file: "work-visuals/residential-fitout.webp", name: "Residential kitchen interiors example" },
+] as const;
 const heroImageOptions = { alt: "", loading: "eager", fetchPriority: "high", quality: 85 } as const;
 const { props: desktopHero } = getImageProps({
   ...heroImageOptions,
@@ -112,7 +120,7 @@ function Hero() {
               </span>
             </h1>
             <p data-section-copy className="mt-5 max-w-[57ch] font-medium md:mt-7">
-              From our base in Faridabad, we deliver construction and interior design for homes,
+              From our base in Faridabad, we provide construction and interior work for homes,
               workplaces, institutions and industrial spaces, with a focus on quality and
               sustainability.
             </p>
@@ -136,14 +144,14 @@ function Hero() {
                   aria-describedby={undefined}
                   className="max-h-[calc(90*var(--site-dvh))] w-[calc(100%-2rem)] max-w-3xl overflow-auto border-border bg-secondary text-primary sm:max-w-3xl"
                 >
-                  <DialogTitle className="pr-6">S S INFRA Project Photos</DialogTitle>
+                  <DialogTitle className="pr-6">Construction &amp; Interiors Photos</DialogTitle>
                   <div className="grid gap-3 sm:grid-cols-2">
-                    {workHighlights.map(({ name, project }) => (
-                      <figure key={project}>
+                    {heroPhotos.map(({ name, file }) => (
+                      <figure key={file}>
                         <ImageShineFrame className="relative block rounded-lg">
                           <SiteImage
                             className="aspect-video w-full rounded-lg object-cover"
-                            src={media(project)}
+                            src={media(file)}
                             alt={name}
                             sizes="(min-width: 1320px) 630px, (min-width: 768px) 50vw, 100vw"
                           />
@@ -180,7 +188,7 @@ function Hero() {
             <Home aria-hidden="true" size={18} />
             <span>
               <strong>Services</strong>
-              <small>Build &amp; design</small>
+              <small>Build &amp; finish</small>
             </span>
           </a>
           <a href="/projects" className="resort-hero-shortcut">
@@ -204,171 +212,88 @@ export function ServiceDetails() {
         aria-labelledby="construction-heading"
         className="scroll-mt-20 bg-background"
       >
-        <div className="border-b border-border bg-secondary">
-          <div className="mx-auto max-w-[82rem] px-4 py-6 md:px-6 md:py-8">
-            <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              <a href="/#top" className="hover:underline">
-                Home
-              </a>{" "}
-              /{" "}
-              <a href="/services" className="hover:underline">
-                Services
-              </a>
-            </p>
-            <h2 id="construction-heading" className="mt-2">
-              <span className="text-accent-ink">Construction</span> Services
-            </h2>
-          </div>
-        </div>
         <ConstructionSectors />
-        <div className="bg-secondary text-primary">
-          <dl className="mx-auto grid max-w-[82rem] grid-cols-2 gap-y-3 px-4 py-3 md:grid-cols-4 md:px-6">
-            {(
-              [
-                [Home, "Residential", "Homes and apartments"],
-                [Building2, "Commercial", "Offices and retail"],
-                [Landmark, "Institutional", "Schools and hospitals"],
-                [Factory, "Industrial", "Factories and warehouses"],
-              ] as const
-            ).map(([Icon, value, label]) => (
-              <div
-                key={value}
-                className="flex items-center gap-2.5 px-2 md:justify-center md:gap-3 md:border-r md:border-border md:last:border-r-0"
-              >
-                <Icon className="size-5 shrink-0 text-accent-ink md:size-6" aria-hidden="true" />
-                <div className="flex flex-col-reverse">
-                  <dt className="text-xs text-muted-foreground">{label}</dt>
-                  <dd className="font-serif text-lg font-semibold md:text-xl">{value}</dd>
-                </div>
-              </div>
-            ))}
-          </dl>
-        </div>
       </section>
-      <section className="bg-secondary">
-        <div className="mx-auto max-w-[82rem] px-4 py-9 md:px-6 md:py-12">
-          <h3 className="text-xl font-semibold text-primary">Construction Project Examples</h3>
-          <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {services.slice(0, 4).map(({ project, name, id }, index) => (
-              <article
-                key={id}
-                className="resort-shine-card overflow-hidden rounded-xl border border-border bg-card"
-              >
-                <a href={`/projects#${id}`} className="block">
-                  <span className="resort-shine-surface relative block overflow-hidden">
-                    <SiteImage
-                      src={media(project)}
-                      alt=""
-                      loading="lazy"
-                      className="aspect-[16/10] w-full object-cover"
-                      sizes="(min-width: 1024px) 420px, 50vw"
-                    />
-                    <ImageShine label="View Project" />
-                  </span>
-                  <div className="p-3">
-                    <h4 className="text-sm font-semibold text-primary">{name}</h4>
-                    <p className="mt-1 text-xs text-muted-foreground">{serviceExamples[index]}</p>
-                  </div>
-                </a>
-              </article>
-            ))}
+      <section
+        id="interior-design"
+        aria-labelledby="interiors-heading"
+        className="scroll-mt-24 border-y border-border bg-secondary"
+      >
+        <div className="site-section-shell site-section-space">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Interiors</p>
+            <h2 id="interiors-heading" className="mt-2 text-primary">
+              Interiors for <span className="text-accent-ink">Everyday Use</span>
+            </h2>
+            <p data-section-copy className="mt-2 text-sm text-muted-foreground md:text-base">
+              Office, residential and institutional spaces planned around how people use them.
+            </p>
           </div>
-          <section
-            id="interior-design"
-            className="mt-10 scroll-mt-24 border-t border-border pt-8 md:mt-12 md:pt-10"
-          >
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="inline-flex items-center justify-center gap-3 text-xs font-bold tracking-[0.16em] text-accent-ink uppercase before:h-px before:w-6 before:bg-accent after:h-px after:w-6 after:bg-accent sm:before:w-12 sm:after:w-12">
-                Interior Design
-              </p>
-              <h3
-                data-section-heading
-                className="mt-2 text-3xl font-semibold text-primary md:text-4xl"
+          <div className="mt-7 grid gap-5 lg:grid-cols-[0.86fr_1.14fr]">
+            <figure data-scroll-image className="relative isolate min-h-0 pt-2 pl-2">
+              <span className="absolute top-0 left-0 -z-10 size-24 rounded-xl bg-accent" />
+              <div className="relative aspect-[16/10] h-full overflow-hidden rounded-xl border border-border lg:aspect-auto">
+                <SiteImage
+                  src={media("work-visuals/interior-services.webp")}
+                  alt="Office interiors example with open workstations"
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover"
+                  sizes="(min-width: 1320px) 630px, (min-width: 768px) 50vw, 100vw"
+                />
+                <ImageShine />
+                <figcaption className="absolute inset-x-3 bottom-3 w-fit rounded-lg border border-border bg-card/95 px-3 py-1.5 text-xs font-medium text-primary">
+                  Office interiors example
+                </figcaption>
+              </div>
+            </figure>
+            <dl className="grid gap-3 sm:grid-cols-2">
+              {services.slice(4).map(({ name, description, id }, index) => {
+                const Icon = interiorIcons[index] ?? Armchair;
+                return (
+                  <div
+                    data-scroll-card
+                    className="resort-card-outline rounded-xl border border-border bg-card p-4 sm:p-5"
+                    key={id}
+                  >
+                    <Icon size={21} className="mb-1.5 text-accent-ink" aria-hidden="true" />
+                    <dt data-card-heading className="text-primary">
+                      {name}
+                    </dt>
+                    <dd data-section-copy className="mt-1 text-muted-foreground">
+                      {description}
+                    </dd>
+                  </div>
+                );
+              })}
+              <div
+                data-scroll-card
+                className="resort-card-outline flex flex-col justify-center rounded-xl border border-border/80 bg-card p-4 shadow-sm"
               >
-                Interiors for <span className="text-accent-ink">Everyday Use</span>
-              </h3>
-              <p data-section-copy className="mt-2 text-sm text-muted-foreground md:text-base">
-                Office, residential and institutional spaces planned around how people use them.
-              </p>
-            </div>
-            <div className="mt-7 grid gap-5 lg:grid-cols-[0.86fr_1.14fr]">
-              <figure data-scroll-image className="relative isolate min-h-0 pt-2 pl-2">
-                <span className="absolute top-0 left-0 -z-10 size-24 rounded-xl bg-accent" />
-                <div className="relative aspect-[16/10] h-full overflow-hidden rounded-xl border border-border lg:aspect-auto">
-                  <SiteImage
-                    src={media("work-visuals/interior-services.webp")}
-                    alt="Office workstation design concept"
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover"
-                    sizes="(min-width: 1320px) 630px, (min-width: 768px) 50vw, 100vw"
-                  />
-                  <ImageShine />
-                  <figcaption className="absolute inset-x-3 bottom-3 w-fit rounded-lg border border-border bg-card/95 px-3 py-1.5 text-xs font-medium text-primary">
-                    Office interiors example
-                  </figcaption>
-                </div>
-              </figure>
-              <dl className="grid gap-3 sm:grid-cols-2">
-                {services.slice(4).map(({ name, image, description, id }, index) => {
-                  const Icon = serviceIcons[index + 4] ?? Armchair;
-                  return (
-                    <div
-                      data-scroll-card
-                      className="resort-card-outline grid min-h-28 grid-cols-[0.7fr_1.3fr] overflow-hidden rounded-xl border border-border/80 bg-card shadow-sm"
-                      key={id}
-                    >
-                      <div className="relative">
-                        <SiteImage
-                          src={media(image)}
-                          alt=""
-                          loading="lazy"
-                          className="absolute inset-0 h-full w-full object-cover"
-                          sizes="(min-width: 1320px) 630px, (min-width: 768px) 50vw, 100vw"
-                        />
-                        <ImageShine />
-                      </div>
-                      <div className="min-w-0 px-3 py-3">
-                        <Icon size={21} className="mb-1.5 text-accent-ink" aria-hidden="true" />
-                        <dt className="font-serif text-lg leading-tight font-semibold text-primary">
-                          {name}
-                        </dt>
-                        <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                          {description}
-                        </dd>
-                      </div>
-                    </div>
-                  );
-                })}
-                <div
-                  data-scroll-card
-                  className="resort-card-outline flex flex-col justify-center rounded-xl border border-border/80 bg-card p-4 shadow-sm"
-                >
-                  <dt className="font-serif text-lg font-semibold text-primary">
-                    Explore completed interiors
-                  </dt>
-                  <dd>
-                    <a
-                      href="/photos"
-                      className="resort-action mt-2 border border-border text-primary"
-                    >
-                      Open Gallery <ArrowRight size={16} aria-hidden="true" />
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </section>
+                <dt data-card-heading className="text-primary">
+                  Explore completed interiors
+                </dt>
+                <dd>
+                  <a
+                    href="/photos"
+                    className="resort-action mt-2 border border-border text-primary"
+                  >
+                    Open Gallery <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
       <section id="company-details" className="scroll-mt-24 border-y border-border bg-background">
-        <div className="mx-auto grid max-w-[82rem] items-center gap-7 px-5 py-9 md:grid-cols-[minmax(0,1.07fr)_minmax(0,0.93fr)] md:gap-8 md:px-7 md:py-12 lg:gap-12">
+        <div className="site-section-shell site-section-space grid items-center gap-7 md:grid-cols-[minmax(0,1.07fr)_minmax(0,0.93fr)] md:gap-8 lg:gap-12">
           <figure
             className={`${editorialStyles["photo-frame"]} ${editorialStyles["company-photo"]}`}
           >
             <ImageShineFrame className="relative block rounded-2xl">
               <SiteImage
-                src={media("work-visuals/company-planning.webp")}
-                alt="Illustration of construction planning and material samples"
+                src={media("client-source/project-planning.webp")}
+                alt="Hands reviewing architectural plans at a table"
                 loading="lazy"
                 sizes="(min-width: 1320px) 646px, (min-width: 768px) 50vw, 93vw"
               />
@@ -390,7 +315,7 @@ export function ServiceDetails() {
                 ["Based in", address],
                 ["Established", "2014"],
                 ["Construction", "Four sectors"],
-                ["Interior design", "Three specialities"],
+                ["Interiors", "Three specialities"],
               ].map(([label, value]) => (
                 <div key={label} className={editorialStyles["company-detail"]}>
                   <dt className="text-xs font-medium text-accent-ink">{label}</dt>
@@ -418,35 +343,39 @@ export function ServiceDetails() {
 
 export function FeaturedProjects() {
   const insights = workHighlights.map(
-    ({ id, project, name, description }) =>
-      [project, name, name, description, "/projects#" + id, "View Project Category"] as const,
+    ({ file, alt, service: { id, name, description } }) =>
+      [file, alt, name, description, "/projects#" + id] as const,
   );
 
   return (
     <section id="featured-work" className="border-t border-border bg-secondary/60">
-      <div className="mx-auto max-w-[82rem] px-4 py-10 md:px-6 md:py-14">
-        <SectionHead eyebrow="Completed Projects" title="Explore Our Work" />
-        <div className="grid gap-4 md:grid-cols-2 md:grid-rows-2">
-          {insights.map(([file, alt, title, description, href, action], index) => (
+      <div className="site-section-shell site-section-space">
+        <SectionHead
+          eyebrow="Project Categories"
+          title="Explore Our Work"
+          sub="Browse the portfolio by construction sector or interior speciality."
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {insights.map(([file, alt, title, description, href]) => (
             <article
               key={title}
-              className={`resort-shine-card overflow-hidden rounded-xl border border-border bg-card ${index === 0 ? "flex flex-col md:row-span-2" : "grid grid-cols-[0.8fr_1.2fr] sm:grid-cols-[1fr_1.5fr]"}`}
+              className="resort-shine-card flex flex-col overflow-hidden rounded-xl border border-border bg-card"
             >
               <a
                 href={href}
                 aria-label={"View " + title}
-                className={`resort-shine-surface relative block w-full overflow-hidden ${index === 0 ? "aspect-[16/8] md:flex-1" : "min-h-36"}`}
+                className="resort-shine-surface relative block aspect-[16/10] w-full overflow-hidden"
               >
                 <SiteImage
                   src={media(file)}
                   alt={alt}
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover"
-                  sizes="(min-width: 1320px) 630px, (min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 1440px) 430px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 94vw"
                 />
                 <ImageShine label="View Project" />
               </a>
-              <div className="flex min-w-0 flex-col items-start p-3 sm:p-5">
+              <div className="flex min-w-0 flex-1 flex-col items-start p-4 sm:p-5">
                 <h3 className="text-xl font-semibold text-primary">{title}</h3>
                 <p data-section-copy className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {description}
@@ -456,7 +385,7 @@ export function FeaturedProjects() {
                     href={href}
                     className="resort-action border border-border bg-background text-primary"
                   >
-                    {action} <ArrowRight size={15} aria-hidden="true" />
+                    View Project Category <ArrowRight size={15} aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -536,89 +465,11 @@ export function Leadership() {
   );
 }
 
-export function Projects({ linkable = false }: { linkable?: boolean }) {
-  return (
-    <section id="completed-projects" className="scroll-mt-16 bg-secondary text-primary">
-      <div className="mx-auto max-w-[82rem] px-4 py-12 md:px-6 md:py-16">
-        <span className="eyebrow">Our Work</span>
-        <h2 className="mt-2 text-2xl font-semibold md:text-4xl">Completed Projects</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map(({ id, name, project, description }) => (
-            <article
-              id={linkable ? id : undefined}
-              key={id}
-              className="resort-property-card resort-shine-card flex scroll-mt-20 flex-col overflow-hidden rounded-xl border border-border bg-card"
-            >
-              <Photo file={project} caption={name} tile="aspect-[2/1] w-full rounded-b-none" />
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="text-xl font-semibold">{name}</h3>
-                <p data-section-copy className="mt-2 mb-3 text-sm text-muted-foreground">
-                  {description}
-                </p>
-                <a
-                  href={`/contact?service=${id}#enquiry`}
-                  className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
-                >
-                  Enquire About {name}{" "}
-                  <ArrowRight size={16} className="shrink-0 text-accent-ink" aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Gallery() {
-  const selected = [services[0], services[2], services[3], services[4]];
-
-  return (
-    <section id="gallery" className="scroll-mt-24 border-y border-border bg-secondary/55">
-      <div
-        id="featured-work"
-        className="mx-auto max-w-[82rem] scroll-mt-24 px-4 py-10 md:px-6 md:py-14"
-      >
-        <SectionHead
-          eyebrow="Our Work"
-          title="Construction & Interior Projects"
-          sub="A selection of residential, institutional, industrial and office work from the S S INFRA portfolio."
-        />
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
-          {selected.map(({ project, name }) => (
-            <Photo
-              key={project}
-              file={project}
-              caption={name}
-              tile="aspect-[5/4] w-full"
-              sizes="(min-width: 1312px) 480px, (min-width: 768px) 35vw, 70vw"
-            />
-          ))}
-        </div>
-        <div id="project-comparison" className="mt-5 flex scroll-mt-24 flex-wrap gap-2.5">
-          <a href="/projects" className="resort-action bg-accent text-accent-foreground">
-            View Projects <ArrowRight size={16} aria-hidden="true" />
-          </a>
-          <a href="/photos" className="resort-action border border-border bg-card text-primary">
-            Open Gallery
-          </a>
-          <a
-            href="/projects#project-comparison"
-            className="resort-action border border-border bg-card text-primary"
-          >
-            Compare Project Types
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Clients({ compact = false }: { compact?: boolean }) {
+function HomeClients() {
   return (
     <section
       id="clients"
+      aria-labelledby="clients-heading"
       data-shine-trigger
       className="relative isolate scroll-mt-24 overflow-hidden border-y border-border bg-background"
     >
@@ -640,10 +491,12 @@ export function Clients({ compact = false }: { compact?: boolean }) {
         </ImageShineFrame>
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
       </div>
-      <div className="mx-auto max-w-[82rem] px-4 py-12 md:px-6 md:py-16">
+      <div className="site-section-shell site-section-space">
         <div className="mb-6 max-w-xl md:mb-8 md:max-w-[48%]">
           <p className="eyebrow">S S INFRA</p>
-          <h2 className="mt-2 text-3xl font-semibold text-primary md:text-4xl">Our Clients</h2>
+          <h2 id="clients-heading" className="mt-2 text-3xl font-semibold text-primary md:text-4xl">
+            Our Clients
+          </h2>
           <p
             data-section-copy
             className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base"
@@ -657,93 +510,6 @@ export function Clients({ compact = false }: { compact?: boolean }) {
           />
         </div>
         <ClientMarquee />
-        {compact && (
-          <>
-            <div className="mt-6 grid gap-4 lg:grid-cols-[1.45fr_1fr]">
-              <article className="resort-card-outline grid min-w-0 gap-4 rounded-2xl border border-accent/60 bg-secondary p-5 text-primary shadow-sm sm:grid-cols-[auto_minmax(0,1fr)] md:p-6">
-                <span className="grid size-14 shrink-0 place-items-center rounded-full border border-accent/50 bg-accent/10 text-accent-ink">
-                  <Building2 size={26} aria-hidden="true" />
-                </span>
-                <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_auto]">
-                  <div>
-                    <h3
-                      data-card-label
-                      className="font-sans text-xs font-bold tracking-wider text-accent-ink uppercase"
-                    >
-                      S S INFRA
-                    </h3>
-                    <p className="mt-1 font-serif text-xl leading-tight font-semibold sm:text-2xl">
-                      Construction &amp; Interior Design
-                    </p>
-                    <p
-                      data-section-copy
-                      className="mt-2 text-sm leading-relaxed text-muted-foreground"
-                    >
-                      {description}
-                    </p>
-                    <a
-                      href="/projects#clients"
-                      className="resort-action mt-4 border border-accent/60 text-accent-ink"
-                    >
-                      View All Clients <ArrowRight size={16} aria-hidden="true" />
-                    </a>
-                  </div>
-                  <div className="border-t border-border pt-3 xl:self-center xl:border-t-0 xl:border-l xl:pt-0 xl:pl-4">
-                    <p className="text-xs font-semibold text-accent-ink">Established</p>
-                    <p className="mt-1 font-serif text-xl font-semibold">2014</p>
-                  </div>
-                </div>
-              </article>
-              <article className="resort-card-outline flex min-w-0 flex-col justify-center rounded-2xl border border-accent/30 bg-card p-5 shadow-sm md:p-6">
-                <h3 className="flex items-center gap-3 text-2xl font-semibold text-primary">
-                  <MapPin size={30} className="shrink-0 text-accent-ink" aria-hidden="true" /> Based
-                  in Faridabad
-                </h3>
-                <p data-section-copy className="mt-2 text-sm text-muted-foreground">
-                  {address}
-                </p>
-                <a
-                  href="/contact#location"
-                  className="resort-action mt-4 self-start border border-border bg-secondary text-primary"
-                >
-                  View Location <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </article>
-            </div>
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
-              {(
-                [
-                  [
-                    HardHat,
-                    "Civil Projects",
-                    "Led by civil engineer Sushil Sher, who brings over 40 years of construction experience.",
-                  ],
-                  [
-                    Armchair,
-                    "Interior Design",
-                    "Led by Saleem Khan, with more than 12 years in interior design.",
-                  ],
-                ] as const
-              ).map(([Icon, title, text]) => (
-                <article
-                  className="resort-card-outline flex gap-3 rounded-2xl border border-accent/30 bg-secondary/50 p-5 md:p-6"
-                  key={title}
-                >
-                  <Icon size={26} className="shrink-0 text-accent-ink" aria-hidden="true" />
-                  <div>
-                    <h3 className="text-xl font-semibold text-primary">{title}</h3>
-                    <p
-                      data-section-copy
-                      className="mt-2 text-sm leading-relaxed text-muted-foreground"
-                    >
-                      {text}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </>
-        )}
       </div>
     </section>
   );
@@ -753,16 +519,13 @@ export function HomePage({ requestedService }: { requestedService?: string | und
   return (
     <SiteFrame sticky hasEnquiry>
       <Hero />
-      <ProjectHighlights />
       <HomeAbout />
       <FeaturedServices homepage />
       <WhyChooseUs />
-      <Gallery />
-      <BuildingNumbers />
-      <WorkingProcess />
-      <Clients />
+      <HomeProjectGallery />
+      <HomeClients />
       <HomepageFaq />
-      <div className="mx-auto max-w-[82rem] px-4 py-9 md:px-6 md:py-12">
+      <div className="site-section-shell site-section-space">
         <EnquiryForm requestedService={requestedService} />
       </div>
     </SiteFrame>

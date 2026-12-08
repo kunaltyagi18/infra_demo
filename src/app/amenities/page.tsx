@@ -4,7 +4,7 @@ import { Capabilities } from "@/components/capabilities";
 import { SitePage } from "@/components/site-shell";
 import { brand, media } from "@/lib/client-content";
 
-const intro = "Explore the construction sectors and interior design disciplines of S S INFRA.";
+const intro = "Explore S S INFRA’s construction and interiors capabilities.";
 
 export const metadata: Metadata = {
   title: "Capabilities | " + brand,

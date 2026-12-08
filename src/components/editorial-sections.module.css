@@ -9,29 +9,15 @@
   );
 }
 
-.construction::before {
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0 auto;
-  width: min(34%, 36rem);
-  aspect-ratio: 1.35;
-  background: url("/ss-infra/client-source/commercial-construction.webp") center / cover;
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
-  mask-image: linear-gradient(145deg, transparent 25%, black);
-  opacity: 0.09;
-  filter: grayscale(1);
-  pointer-events: none;
-  content: "";
-}
-
 .construction-layout {
   display: grid;
   grid-template-areas: "intro" "preview" "details";
   align-items: center;
-  gap: clamp(1.15rem, calc(2.5 * var(--site-vw)), 1.75rem) clamp(1.35rem, calc(3 * var(--site-vw)), 2rem);
-  max-width: 112rem;
+  gap: clamp(1.15rem, calc(2.5 * var(--site-vw)), 1.75rem)
+    clamp(1.35rem, calc(3 * var(--site-vw)), 2rem);
+  max-width: var(--section-width);
   margin-inline: auto;
-  padding: clamp(1.75rem, calc(3.15 * var(--site-vw)), 3.55rem) clamp(1rem, calc(5.3 * var(--site-vw)), 6rem);
+  padding: var(--section-space) var(--section-gutter);
 }
 
 .construction-intro {

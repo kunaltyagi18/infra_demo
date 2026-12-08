@@ -11,17 +11,13 @@
 
 .canvas {
   position: relative;
-  width: min(100%, 82rem);
+  width: min(100%, var(--section-width));
   margin-inline: auto;
   container-type: inline-size;
 }
 
-.homepage .canvas {
-  width: min(100%, 97.5rem);
-}
-
 .layout {
-  padding: 1.75rem 1rem 1.6rem;
+  padding: var(--section-space) var(--section-gutter);
 }
 
 .header {
@@ -266,25 +262,24 @@
 }
 
 .waves {
-  inset: 0;
-  width: 100%;
+  inset-block: 0;
+  width: min(35%, 34rem);
   height: 100%;
   opacity: 0.36;
 }
 
+.waves[data-services-wave="left"] {
+  left: 0;
+}
+
+.waves[data-services-wave="right"] {
+  right: 0;
+}
+
 @media (min-width: 768px) {
-  .layout {
-    padding: 1.6cqi 5.6cqi 2.05cqi;
-  }
-
-  .homepage .layout {
-    padding-inline: clamp(1rem, 3.25cqi, 3.55rem);
-  }
-
   .header {
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 1.9cqi;
-    margin-inline: -0.96cqi;
   }
 
   .cards {

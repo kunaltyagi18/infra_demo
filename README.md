@@ -1,6 +1,6 @@
 # S S INFRA
 
-The S S INFRA website presents the Faridabad firm's construction services, interior design work, technical capabilities and portfolio. It uses Next.js App Router, React, TypeScript and Tailwind CSS.
+The S S INFRA website presents the Faridabad firm's construction services, interior work, technical capabilities and portfolio. It uses Next.js App Router, React, TypeScript and Tailwind CSS.
 
 ## Run locally
 
@@ -24,7 +24,7 @@ npm start
 | ------------ | -------------------------------------------------------------------- |
 | `/`          | Company overview, service showcase, selected work and enquiry form   |
 | `/about`     | Company background, leadership and clients                           |
-| `/services`  | Construction and interior design details with a filterable catalogue |
+| `/services`  | Construction and interiors catalogue with category filters |
 | `/amenities` | Capabilities, construction process and technical standards           |
 | `/projects`  | Project comparison and completed-work portfolio                      |
 | `/photos`    | Filterable image gallery and photo viewer                            |

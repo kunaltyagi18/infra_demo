@@ -61,10 +61,10 @@
 }
 
 :root {
-  --site-zoom: 1;
-  --site-vw: calc(1vw / var(--site-zoom));
-  --site-svh: calc(1svh / var(--site-zoom));
-  --site-dvh: calc(1dvh / var(--site-zoom));
+  --site-vw: 1vw;
+  --site-svh: 1svh;
+  --site-dvh: 1dvh;
+  --site-header-height: 65px;
   --radius: 0.75rem;
   --ink: #302820;
   --ivory: #fffdf8;
@@ -73,9 +73,12 @@
   --bronze: #bb9361;
   --bronze-ink: #775128;
   --warm-border: #ded0bc;
-  --section-heading-size: clamp(1.75rem, calc(2.7 * var(--site-vw)), 2.625rem);
-  --section-card-title-size: clamp(1.15rem, calc(1.55 * var(--site-vw)), 1.45rem);
-  --section-copy-size: clamp(0.9375rem, calc(1.15 * var(--site-vw)), 1.0625rem);
+  --section-width: 90rem;
+  --section-gutter: clamp(1rem, 3.4vw, 3.25rem);
+  --section-space: clamp(2.65rem, 4.2vw, 4.5rem);
+  --section-heading-size: clamp(1.85rem, 2.9vw, 2.85rem);
+  --section-card-title-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  --section-copy-size: clamp(0.9375rem, 1.22vw, 1.125rem);
   --section-eyebrow-size: clamp(0.75rem, calc(0.95 * var(--site-vw)), 0.875rem);
   --section-label-size: clamp(0.875rem, calc(1.1 * var(--site-vw)), 1rem);
   --section-caption-size: 0.8125rem;
@@ -119,14 +122,14 @@
   --shadow-soft: 0 20px 50px -20px color-mix(in srgb, var(--ink) 24%, transparent);
 }
 
-/* Compensated viewport units keep fluid sizes in step with the desktop scale. */
-@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
-  @supports (zoom: 1.1) {
-    :root {
-      --site-zoom: 1.1;
-      zoom: var(--site-zoom);
-    }
-  }
+.site-section-shell {
+  width: min(100%, var(--section-width));
+  margin-inline: auto;
+  padding-inline: var(--section-gutter);
+}
+
+.site-section-space {
+  padding-block: var(--section-space);
 }
 
 .resort-content section h2,
@@ -309,7 +312,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: clamp(34.5rem, calc(86 * var(--site-svh) - 65px), 49rem);
+  min-height: clamp(34.5rem, calc(86 * var(--site-svh) - var(--site-header-height)), 49rem);
   grid-template-rows: 1fr auto;
   background: var(--ivory);
 }
@@ -325,9 +328,9 @@
 .resort-hero-layout,
 .resort-hero-links,
 .resort-page-hero-layout {
-  max-width: 82rem;
+  max-width: var(--section-width);
   margin-inline: auto;
-  padding-inline: clamp(1rem, calc(3.8 * var(--site-vw)), 3.75rem);
+  padding-inline: var(--section-gutter);
 }
 
 .resort-hero-layout {
@@ -421,6 +424,9 @@
 
 .resort-hero-shortcut:is(:hover, :focus-visible) strong {
   color: var(--accent-ink);
+}
+
+.resort-hero-shortcut:focus-visible strong {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -447,7 +453,8 @@
 }
 
 .resort-page-hero-layout {
-  padding-block: calc(65px + clamp(2rem, calc(4 * var(--site-vw)), 4rem)) clamp(2rem, calc(4 * var(--site-vw)), 4rem);
+  padding-block: calc(var(--site-header-height) + clamp(2rem, calc(4 * var(--site-vw)), 4rem))
+    clamp(2rem, calc(4 * var(--site-vw)), 4rem);
 }
 
 .resort-page-hero-photo::after {
