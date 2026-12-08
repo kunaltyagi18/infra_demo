@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { getImageProps } from "next/image";
 import { HomeAbout } from "@/components/home-about";
+import { BuildingNumbers, WhyChooseUs, WorkingProcess } from "@/components/home-architecture";
+import { HomepageFaq } from "@/components/homepage-faq";
 import { ImageShine, ImageShineFrame } from "@/components/image-shine";
 import { ClientMarquee } from "@/components/client-marquee";
 import { ConstructionSectors } from "@/components/construction-sectors";
@@ -42,7 +44,7 @@ const serviceExamples = [
   "Libraries and lecture halls",
 ] as const;
 const workHighlights = [services[3], services[1], services[4]];
-const heroImageOptions = { alt: "", loading: "eager", fetchPriority: "high" } as const;
+const heroImageOptions = { alt: "", loading: "eager", fetchPriority: "high", quality: 85 } as const;
 const { props: desktopHero } = getImageProps({
   ...heroImageOptions,
   src: media("work-visuals/warm-beige-entrance-hero.webp"),
@@ -102,14 +104,14 @@ function Hero() {
             </p>
             <h1
               id="home-hero-title"
-              className="font-serif text-[clamp(3rem,5vw,5.4rem)] leading-[0.98] font-semibold tracking-[-0.025em]"
+              className="font-serif text-[clamp(3rem,calc(5*var(--site-vw)),5.4rem)] leading-[0.98] font-semibold tracking-[-0.025em]"
             >
               Build your dream{" "}
               <span className="block">
                 with <span className="resort-hero-location resort-hero-accent">{brand}</span>
               </span>
             </h1>
-            <p className="mt-5 max-w-[57ch] text-sm leading-relaxed font-medium md:mt-7 md:text-base">
+            <p data-section-copy className="mt-5 max-w-[57ch] font-medium md:mt-7">
               From our base in Faridabad, we deliver construction and interior design for homes,
               workplaces, institutions and industrial spaces, with a focus on quality and
               sustainability.
@@ -132,7 +134,7 @@ function Hero() {
                 </DialogTrigger>
                 <DialogContent
                   aria-describedby={undefined}
-                  className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-3xl overflow-auto border-border bg-secondary text-primary sm:max-w-3xl"
+                  className="max-h-[calc(90*var(--site-dvh))] w-[calc(100%-2rem)] max-w-3xl overflow-auto border-border bg-secondary text-primary sm:max-w-3xl"
                 >
                   <DialogTitle className="pr-6">S S INFRA Project Photos</DialogTitle>
                   <div className="grid gap-3 sm:grid-cols-2">
@@ -590,7 +592,7 @@ function Gallery() {
               file={project}
               caption={name}
               tile="aspect-[5/4] w-full"
-              sizes="(min-width: 1312px) 300px, (min-width: 768px) 25vw, 50vw"
+              sizes="(min-width: 1312px) 480px, (min-width: 768px) 35vw, 70vw"
             />
           ))}
         </div>
@@ -754,8 +756,12 @@ export function HomePage({ requestedService }: { requestedService?: string | und
       <ProjectHighlights />
       <HomeAbout />
       <FeaturedServices homepage />
+      <WhyChooseUs />
       <Gallery />
+      <BuildingNumbers />
+      <WorkingProcess />
       <Clients />
+      <HomepageFaq />
       <div className="mx-auto max-w-[82rem] px-4 py-9 md:px-6 md:py-12">
         <EnquiryForm requestedService={requestedService} />
       </div>

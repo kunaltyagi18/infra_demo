@@ -35,7 +35,7 @@ export function Photo({
             }
             sizes={sizes}
           />
-          <span className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-1.5 rounded-lg border border-border bg-card/95 px-2.5 py-1.5 text-left text-xs font-semibold leading-tight text-primary sm:inset-x-3 sm:bottom-3">
+          <span className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-1.5 rounded-lg border border-border bg-card/95 px-2.5 py-1.5 text-left text-[length:var(--section-caption-size)] font-semibold leading-tight text-primary sm:inset-x-3 sm:bottom-3">
             {caption} <Maximize size={14} className="shrink-0" aria-hidden="true" />
           </span>
           <ImageShine label="View Photo" />
@@ -43,12 +43,12 @@ export function Photo({
       </DialogTrigger>
       <DialogContent
         aria-describedby={undefined}
-        className="max-h-[95dvh] w-[min(94vw,60rem)] max-w-none overflow-auto border border-border bg-card p-5 text-primary sm:max-w-none"
+        className="max-h-[calc(95*var(--site-dvh))] w-[min(calc(94*var(--site-vw)),60rem)] max-w-none overflow-auto border border-border bg-card p-5 text-primary sm:max-w-none"
       >
         <DialogTitle className="pr-8 text-base font-sans">{caption}</DialogTitle>
         <ImageShineFrame className="relative mx-auto block max-w-full rounded-sm">
           <SiteImage
-            className="mx-auto max-h-[78dvh] w-auto object-contain"
+            className="mx-auto max-h-[calc(78*var(--site-dvh))] w-auto object-contain"
             src={media(file)}
             alt={caption}
             sizes="(min-width: 1024px) 960px, 90vw"

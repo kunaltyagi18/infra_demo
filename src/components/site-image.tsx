@@ -64,6 +64,7 @@ const imageDimensions: Record<string, readonly [number, number]> = {
   "work-visuals/daylight-commercial-hero.webp": [1448, 1086],
   "work-visuals/contact-entrance.webp": [2172, 724],
   "work-visuals/enquiry-dining-room.webp": [1122, 1402],
+  "work-visuals/faq-limestone-architecture.webp": [1122, 1402],
   "work-visuals/gallery-colonnade.webp": [2172, 724],
   "work-visuals/home-lobby.webp": [1672, 941],
   "work-visuals/interior-example.webp": [1774, 887],
@@ -80,12 +81,33 @@ const imageDimensions: Record<string, readonly [number, number]> = {
   "work-visuals/services-portico.webp": [2172, 724],
 };
 
-type SiteImageProps = Omit<ImageProps, "src" | "width" | "height" | "fill"> & { src: string };
+type SiteImageProps = Omit<ImageProps, "src" | "width" | "height" | "fill"> & {
+  src: string;
+  mobileCoverHeight?: number;
+};
 
-export function SiteImage({ src, ...props }: SiteImageProps) {
+export function SiteImage({
+  src,
+  quality = 85,
+  sizes,
+  mobileCoverHeight,
+  ...props
+}: SiteImageProps) {
   const dimensions = imageDimensions[src.replace("/ss-infra/", "")];
   if (!dimensions) throw new Error("Missing image dimensions for " + src);
   const [width, height] = dimensions;
+  const responsiveSizes = mobileCoverHeight
+    ? `(max-width: 767px) max(100vw, ${Math.ceil((width / height) * mobileCoverHeight)}px), ${sizes ?? "100vw"}`
+    : sizes;
 
-  return <Image {...props} src={src} width={width} height={height} />;
+  return (
+    <Image
+      {...props}
+      {...(responsiveSizes ? { sizes: responsiveSizes } : {})}
+      src={src}
+      width={width}
+      height={height}
+      quality={quality}
+    />
+  );
 }

@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Check, HardHat, Layers, UsersRound } from "lucide-react";
+import { FeaturedServicesShowcase } from "@/components/featured-services-showcase";
 import { ImageShine } from "@/components/image-shine";
 import { SiteImage } from "@/components/site-image";
 import { media } from "@/lib/client-content";
@@ -6,22 +7,30 @@ import styles from "./featured-services.module.css";
 
 const featuredServices = [
   {
+    id: "construction-services",
     photo: "work-visuals/sector-site.webp",
     alt: "Commercial building under construction in daylight",
     caption: "Commercial construction",
     title: "Construction",
+    label: "Civil Construction",
+    description:
+      "Construction across four sectors, with practical layouts and attention to materials and finishes.",
     items: ["Residential", "Commercial", "Industrial", "Institutional"],
     href: "/services?category=construction#service-catalogue",
   },
   {
+    id: "interior-design",
     photo: "work-visuals/interior-example.webp",
     alt: "Residential living and dining room design concept",
     caption: "Residential interiors",
     title: "Interior Design",
+    label: "Interior Design",
+    description:
+      "Interior design for homes, offices and institutions, with layouts and finishes tailored to how each space is used.",
     items: ["Offices", "Homes", "Institutions"],
     href: "/services?category=interiors#service-catalogue",
   },
-];
+] as const;
 
 const features = [
   [HardHat, "End-to-End Execution", "From planning to handover"],
@@ -67,7 +76,7 @@ export function FeaturedServices({ homepage = false }: { homepage?: boolean }) {
     <section
       id="residence"
       aria-labelledby="featured-services-heading"
-      className={`${styles["section"]} scroll-mt-20 bg-background text-primary`}
+      className={`${styles["section"]} ${homepage ? styles["homepage"] : ""} scroll-mt-20 bg-background text-primary`}
     >
       <div className={styles["canvas"]}>
         <ServicesDecoration />
@@ -88,50 +97,50 @@ export function FeaturedServices({ homepage = false }: { homepage?: boolean }) {
             </a>
           </header>
 
-          <div className={styles["cards"]}>
-            {featuredServices.map(({ photo, alt, caption, title, items, href }, index) => (
-              <article
-                id={
-                  homepage ? (index === 0 ? "construction-services" : "interior-design") : undefined
-                }
-                key={title}
-                className={`resort-shine-card scroll-mt-24 ${styles["card"]}`}
-              >
-                <figure className={styles["media"]}>
-                  <a
-                    href={href}
-                    aria-label={"Explore " + title}
-                    className={`resort-shine-surface ${styles["photo"]}`}
-                  >
-                    <SiteImage
-                      src={media(photo)}
-                      alt={alt}
-                      loading="lazy"
-                      sizes="(min-width: 1312px) 620px, (min-width: 768px) 47vw, 94vw"
-                    />
-                    <ImageShine label="Explore" />
-                  </a>
-                  <figcaption className={styles["caption"]}>{caption}</figcaption>
-                </figure>
-                <div className={styles["cardBody"]}>
-                  <h3>{title}</h3>
-                  <ul className={styles["categories"]} aria-label={title + " categories"}>
-                    {items.map((item) => (
-                      <li key={item}>
-                        <Check aria-hidden="true" /> {item}
-                      </li>
-                    ))}
-                  </ul>
-                  <a href={href} className={styles["explore"]}>
-                    Explore {title} <ArrowUpRight aria-hidden="true" />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
+          {homepage ? (
+            <FeaturedServicesShowcase services={featuredServices} />
+          ) : (
+            <div className={styles["cards"]}>
+              {featuredServices.map(({ photo, alt, caption, title, items, href }) => (
+                <article key={title} className={`resort-shine-card scroll-mt-24 ${styles["card"]}`}>
+                  <figure className={styles["media"]}>
+                    <a
+                      href={href}
+                      aria-label={"Explore " + title}
+                      className={`resort-shine-surface ${styles["photo"]}`}
+                    >
+                      <SiteImage
+                        src={media(photo)}
+                        alt={alt}
+                        loading="lazy"
+                        sizes="(min-width: 1312px) 620px, (min-width: 768px) 47vw, 94vw"
+                      />
+                      <ImageShine label="Explore" />
+                    </a>
+                    <figcaption className={styles["caption"]}>{caption}</figcaption>
+                  </figure>
+                  <div className={styles["cardBody"]}>
+                    <h3>{title}</h3>
+                    <ul className={styles["categories"]} aria-label={title + " categories"}>
+                      {items.map((item) => (
+                        <li key={item}>
+                          <Check aria-hidden="true" /> {item}
+                        </li>
+                      ))}
+                    </ul>
+                    <a href={href} className={styles["explore"]}>
+                      Explore {title} <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
 
-          {homepage && <div id="why-choose-us" className="scroll-mt-24" />}
-          <ul className={styles["features"]} aria-label="Service strengths">
+          <ul
+            className={`${styles["features"]}${homepage ? ` ${styles["transparentFeatures"]}` : ""}`}
+            aria-label="Service strengths"
+          >
             {features.map(([Icon, title, description]) => (
               <li key={title} data-scroll-card>
                 <span className={styles["featureIcon"]}>

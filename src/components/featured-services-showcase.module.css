@@ -1,0 +1,263 @@
+.showcase {
+  margin-block-start: clamp(1.15rem, 2.4cqi, 2.35rem);
+}
+
+.tabList {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+}
+
+.tabList::after {
+  position: absolute;
+  inset: auto auto -1px 0;
+  width: 50%;
+  height: 2px;
+  background: var(--accent-ink);
+  content: "";
+  pointer-events: none;
+}
+
+.tabList[data-active-index="1"]::after {
+  transform: translateX(100%);
+}
+
+.tab {
+  display: flex;
+  min-height: 3.1rem;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.3rem, 1.05cqi, 0.75rem);
+  padding: 0.4rem 0.3rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font-size: var(--section-copy-size);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.tab svg {
+  width: clamp(1rem, 2.1cqi, 1.4rem);
+  flex: none;
+  color: var(--accent-ink);
+}
+
+.tab[data-state="active"] {
+  color: var(--accent-ink);
+}
+
+.tabList .tab:focus-visible {
+  color: var(--accent-ink);
+  outline: none;
+}
+
+.tab:focus-visible svg {
+  border-radius: 50%;
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 3px;
+}
+
+.panels {
+  --panel-gap: clamp(0.9rem, 4cqi, 3.65rem);
+  display: grid;
+  grid-template-rows: auto auto;
+  row-gap: var(--panel-gap);
+  margin-block-start: clamp(1.15rem, 2.7cqi, 2.65rem);
+}
+
+/* Reserve space for the larger panel so a switch never pushes page content down. */
+.panel {
+  display: grid;
+  min-width: 0;
+  grid-area: 1 / 1 / span 2;
+  grid-template-rows: subgrid;
+  align-items: center;
+  gap: var(--panel-gap);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.panel[data-state="active"] {
+  z-index: 1;
+  visibility: visible;
+  opacity: 1;
+}
+
+.copy p {
+  max-width: 50ch;
+  margin-block-start: 0.65rem;
+  color: var(--muted-foreground);
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.46rem 0.75rem;
+  margin-block: clamp(0.75rem, 1.5cqi, 1.3rem);
+  padding-block-start: clamp(0.6rem, 1.13cqi, 1rem);
+  border-top: 1px solid var(--border);
+  font-size: var(--section-copy-size);
+}
+
+.categories li {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.categories svg,
+.explore svg {
+  flex: none;
+  color: var(--accent-ink);
+}
+
+.copy .explore {
+  gap: 0.5rem;
+  border: 1px solid var(--bronze);
+  color: var(--accent-ink);
+  font-size: var(--section-copy-size);
+}
+
+.copy .explore:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.explore:hover svg {
+  color: inherit;
+}
+
+.frame {
+  --image-offset: clamp(0.55rem, 1.75cqi, 1.7rem);
+  position: relative;
+  isolation: isolate;
+  align-self: start;
+  padding-block-start: var(--image-offset);
+  padding-inline-end: var(--image-offset);
+}
+
+.frame::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 var(--image-offset) var(--image-offset);
+  background: var(--bronze);
+  content: "";
+}
+
+.photo {
+  position: relative;
+  display: block;
+  overflow: clip;
+  aspect-ratio: 16 / 10;
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.photo img[data-visible="true"] {
+  opacity: 1;
+}
+
+.photo:focus-visible {
+  outline-offset: -4px;
+}
+
+.caption {
+  position: absolute;
+  right: calc(var(--image-offset) + 0.55rem);
+  bottom: 0.55rem;
+  padding: 0.3rem 0.55rem;
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: var(--section-caption-size);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+@media (min-width: 60rem) {
+  .panels {
+    grid-template-rows: auto;
+  }
+
+  .panel {
+    grid-area: 1 / 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-rows: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tabList::after {
+    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .panel {
+    transition:
+      opacity 280ms ease,
+      visibility 0s linear 280ms;
+  }
+
+  .panel[data-state="active"] {
+    transition-delay: 0s;
+  }
+
+  .panel[data-state="active"] .photo {
+    animation: expose 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .photo img {
+    transition: opacity 350ms ease;
+  }
+
+  .panel[data-state="active"] .copy > * {
+    animation: service-rise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .panel[data-state="active"] .copy > :nth-child(2) {
+    animation-delay: 65ms;
+  }
+
+  .panel[data-state="active"] .copy > :nth-child(3) {
+    animation-delay: 130ms;
+  }
+
+  .panel[data-state="active"] .copy > :nth-child(4) {
+    animation-delay: 195ms;
+  }
+
+  .panel .copy > :focus-visible {
+    animation: none;
+  }
+}
+
+@keyframes expose {
+  from {
+    clip-path: inset(0 9% 0 0);
+    opacity: 0.35;
+  }
+
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+
+@keyframes service-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

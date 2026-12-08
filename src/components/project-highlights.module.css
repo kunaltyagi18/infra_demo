@@ -34,7 +34,7 @@
 
 .item {
   display: flex;
-  width: max(14rem, 25vw);
+  width: max(14rem, calc(25 * var(--site-vw)));
   min-height: 2.75rem;
   flex: none;
   align-items: center;

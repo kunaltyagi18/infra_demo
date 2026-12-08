@@ -3,7 +3,11 @@ const config = {
   poweredByHeader: false,
   devIndicators: false,
   skipTrailingSlashRedirect: true,
-  images: { localPatterns: [{ pathname: "/ss-infra/**", search: "" }] },
+  images: {
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 480],
+    qualities: [75, 85],
+    localPatterns: [{ pathname: "/ss-infra/**", search: "" }],
+  },
   async headers() {
     return [
       {

@@ -12,7 +12,7 @@
   z-index: -1;
   top: 0;
   left: 0;
-  width: clamp(6rem, 17vw, 20rem);
+  width: clamp(6rem, calc(17 * var(--site-vw)), 20rem);
   color: var(--bronze);
   stroke-width: 0.9;
   pointer-events: none;
@@ -42,7 +42,7 @@
   justify-content: center;
   gap: clamp(0.5rem, 0.9cqi, 1rem);
   color: var(--accent-contrast);
-  font-size: clamp(0.68rem, 1.08cqi, 1.15rem);
+  font-size: var(--section-eyebrow-size);
   font-weight: 750;
   letter-spacing: 0.17em;
   line-height: 1.15;

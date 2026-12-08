@@ -274,12 +274,12 @@ export function SitePage({
     <SiteFrame hasEnquiry={hasEnquiry}>
       <section data-shine-trigger className="resort-hero resort-page-hero text-primary-foreground">
         <ImageShineFrame trackAncestor cursorOnly className="resort-page-hero-photo">
-          <SiteImage src={image} alt="" sizes="100vw" preload />
+          <SiteImage src={image} alt="" mobileCoverHeight={300} preload />
         </ImageShineFrame>
         <div className="resort-page-hero-layout">
           <div className="resort-hero-copy">
             <span className="eyebrow resort-hero-accent">{brand} · Faridabad</span>
-            <h1 className="mt-2 text-[clamp(2.35rem,4.15vw,4.1rem)] leading-none font-semibold">
+            <h1 className="mt-2 text-[clamp(2.35rem,calc(4.15*var(--site-vw)),4.1rem)] leading-none font-semibold">
               {title}
             </h1>
             <p data-section-copy className="mt-3 max-w-xl">

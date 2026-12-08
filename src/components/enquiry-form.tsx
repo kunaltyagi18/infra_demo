@@ -132,7 +132,7 @@ export function EnquiryForm({ requestedService }: { requestedService?: string | 
           <SiteImage
             src={media("work-visuals/enquiry-dining-room.webp")}
             alt="Dining room concept with a marble table and copper pendant lights"
-            sizes="(min-width: 1320px) 480px, (min-width: 768px) 38vw, 94vw"
+            sizes="(min-width: 1320px) 565px, (min-width: 768px) 42vw, 94vw"
             loading="lazy"
           />
           <ImageShine />

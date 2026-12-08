@@ -2,17 +2,17 @@
   --team-gold: #754710;
   --team-line: #e2bf94;
   scroll-margin-top: 5rem;
-  padding-block: clamp(2.2rem, 2.8vw, 3.65rem) clamp(2.65rem, 3.55vw, 4.65rem);
+  padding-block: clamp(2.2rem, calc(2.8 * var(--site-vw)), 3.65rem) clamp(2.65rem, calc(3.55 * var(--site-vw)), 4.65rem);
   background: radial-gradient(ellipse at 48% 50%, #fffdf8, #faf6ee);
   color: #16110e;
 }
 
 .layout {
   display: grid;
-  gap: clamp(1.6rem, 2.45vw, 3.2rem);
+  gap: clamp(1.6rem, calc(2.45 * var(--site-vw)), 3.2rem);
   width: min(100%, 129rem);
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3.45vw, 4.5rem) clamp(1rem, 1.85vw, 2.5rem);
+  padding-inline: clamp(1rem, calc(3.45 * var(--site-vw)), 4.5rem) clamp(1rem, calc(1.85 * var(--site-vw)), 2.5rem);
 }
 
 .intro {
@@ -24,27 +24,27 @@
 }
 
 .intro :global(.eyebrow)::before {
-  width: clamp(1.5rem, 2vw, 2.6rem);
+  width: clamp(1.5rem, calc(2 * var(--site-vw)), 2.6rem);
   background: var(--team-gold);
 }
 
 .intro::after {
   display: block;
-  width: clamp(2.6rem, 3.2vw, 4.15rem);
+  width: clamp(2.6rem, calc(3.2 * var(--site-vw)), 4.15rem);
   height: 2px;
-  margin-top: clamp(1.2rem, 1.7vw, 2.25rem);
+  margin-top: clamp(1.2rem, calc(1.7 * var(--site-vw)), 2.25rem);
   background: var(--team-gold);
   content: "";
 }
 
 .section .title {
-  margin-top: clamp(0.9rem, 1.2vw, 1.65rem);
+  margin-top: clamp(0.9rem, calc(1.2 * var(--site-vw)), 1.65rem);
   color: inherit;
   text-wrap: balance;
 }
 
 .section .introCopy {
-  margin-top: clamp(0.9rem, 1.35vw, 1.85rem);
+  margin-top: clamp(0.9rem, calc(1.35 * var(--site-vw)), 1.85rem);
   color: #56493d;
 }
 
@@ -52,7 +52,7 @@
   display: grid;
   grid-auto-rows: 1fr;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(0.95rem, 1.15vw, 1.5rem);
+  gap: clamp(0.95rem, calc(1.15 * var(--site-vw)), 1.5rem);
 }
 
 .card {
@@ -64,17 +64,17 @@
   align-items: center;
   overflow: hidden;
   border: 1px solid var(--team-line);
-  border-radius: clamp(0.9rem, 1.22vw, 1.6rem);
-  padding: clamp(1.8rem, 2.23vw, 2.9rem) clamp(1.1rem, 3vw, 3.9rem) clamp(3.25rem, 4.4vw, 5.7rem);
+  border-radius: clamp(0.9rem, calc(1.22 * var(--site-vw)), 1.6rem);
+  padding: clamp(1.8rem, calc(2.23 * var(--site-vw)), 2.9rem) clamp(1.1rem, calc(3 * var(--site-vw)), 3.9rem) clamp(3.25rem, calc(4.4 * var(--site-vw)), 5.7rem);
   background: radial-gradient(ellipse at 53% 65%, #fdf8ef 32%, #faf2e7 74%, #f6ead9);
-  box-shadow: 0 clamp(8px, 1vw, 20px) 24px -15px rgb(122 76 27 / 48%);
+  box-shadow: 0 clamp(8px, var(--site-vw), 20px) 24px -15px rgb(122 76 27 / 48%);
   text-align: center;
 }
 
 .medallion {
   position: relative;
   display: grid;
-  width: clamp(4.8rem, 7.6vw, 9.85rem);
+  width: clamp(4.8rem, calc(7.6 * var(--site-vw)), 9.85rem);
   aspect-ratio: 1;
   flex: none;
   place-items: center;
@@ -83,7 +83,7 @@
   background: rgb(255 250 241 / 38%);
   color: var(--team-gold);
   outline: 1px solid rgb(226 191 148 / 38%);
-  outline-offset: clamp(4px, 0.43vw, 9px);
+  outline-offset: clamp(4px, calc(0.43 * var(--site-vw)), 9px);
   box-shadow: 0 3px 4px -2px rgb(150 98 47 / 29%);
 }
 
@@ -94,7 +94,7 @@
 
 .caption {
   width: 100%;
-  margin-top: clamp(1.4rem, 1.65vw, 2.2rem);
+  margin-top: clamp(1.4rem, calc(1.65 * var(--site-vw)), 2.2rem);
 }
 
 .role {
@@ -108,15 +108,15 @@
 
 .name::after {
   display: block;
-  width: clamp(2.35rem, 3.5vw, 4.55rem);
+  width: clamp(2.35rem, calc(3.5 * var(--site-vw)), 4.55rem);
   height: 2px;
-  margin: clamp(0.85rem, 1.24vw, 1.62rem) auto 0;
+  margin: clamp(0.85rem, calc(1.24 * var(--site-vw)), 1.62rem) auto 0;
   background: var(--team-gold);
   content: "";
 }
 
 .section .bio {
-  margin-top: clamp(0.82rem, 1.15vw, 1.6rem);
+  margin-top: clamp(0.82rem, calc(1.15 * var(--site-vw)), 1.6rem);
   color: #3e3228;
 }
 
@@ -156,7 +156,7 @@
 
   .intro {
     padding-block: 0.75rem;
-    padding-inline-end: clamp(1rem, 1.25vw, 1.7rem);
+    padding-inline-end: clamp(1rem, calc(1.25 * var(--site-vw)), 1.7rem);
     border-inline-end: 1px solid #cba26f;
   }
 
@@ -165,7 +165,7 @@
   }
 
   .card {
-    min-block-size: min(30.5vw, 39.4rem);
+    min-block-size: min(calc(30.5 * var(--site-vw)), 39.4rem);
   }
 }
 

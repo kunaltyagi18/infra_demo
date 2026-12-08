@@ -130,7 +130,7 @@ export function Capabilities() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="font-sans text-base font-semibold">{title}</h3>
+                <h3 data-card-heading>{title}</h3>
                 <p data-section-copy className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {description}
                 </p>

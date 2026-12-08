@@ -1,4 +1,4 @@
-import { Armchair, ArrowUpRight, Check, HardHat, House } from "lucide-react";
+import { Armchair, ArrowUpRight, Check, DraftingCompass, HardHat, House } from "lucide-react";
 import { ImageShineFrame } from "@/components/image-shine";
 import { SiteImage } from "@/components/site-image";
 import { brand, description, media } from "@/lib/client-content";
@@ -8,12 +8,17 @@ const strengths = [
   {
     icon: HardHat,
     title: "Civil Construction",
-    copy: "Construction across residential, commercial, institutional and industrial sectors.",
+    copy: "Quality construction across residential, commercial and industrial sectors.",
   },
   {
     icon: Armchair,
     title: "Interior Design",
-    copy: "Practical layouts, carefully chosen materials and finishes suited to each space.",
+    copy: "Functional and aesthetically refined interior spaces.",
+  },
+  {
+    icon: DraftingCompass,
+    title: "Architectural Planning",
+    copy: "Thoughtful planning and innovative architectural design.",
   },
 ];
 
@@ -33,7 +38,7 @@ export function HomeAbout() {
               <SiteImage
                 src={media("work-visuals/about-blue-glass-towers.webp")}
                 alt="Blue-glass high-rise towers beneath a clear sky"
-                sizes="(min-width: 1280px) 410px, (min-width: 960px) 32vw, 78vw"
+                sizes="(min-width: 1280px) 560px, (min-width: 960px) 35vw, 78vw"
               />
             </ImageShineFrame>
           </figure>
@@ -42,7 +47,7 @@ export function HomeAbout() {
               <SiteImage
                 src={media("work-visuals/company-planning.webp")}
                 alt="Architectural drawings and material samples overlooking a construction site"
-                sizes="(min-width: 1280px) 275px, (min-width: 960px) 22vw, 53vw"
+                sizes="(min-width: 1280px) 495px, (min-width: 960px) 34vw, 72vw"
               />
             </ImageShineFrame>
           </figure>
@@ -67,45 +72,37 @@ export function HomeAbout() {
 
           <ul className={styles["strengths"]}>
             {strengths.map(({ icon: Icon, title, copy }, index) => (
-              <li key={title} data-scroll-card data-about-reveal={3 + index}>
-                <span className={styles["icon"]}>
-                  <Icon size={21} aria-hidden="true" />
+              <li
+                key={title}
+                className={`${styles["strength"]} bg-transparent`}
+                data-scroll-card
+                data-about-reveal={3 + index}
+              >
+                <span className={`${styles["icon"]} bg-transparent`} aria-hidden="true">
+                  <Icon size={21} strokeWidth={1.5} />
                 </span>
-                <div>
-                  <h3 className={styles["strengthTitle"]}>{title}</h3>
-                  <p>{copy}</p>
-                </div>
+                <h3 className={styles["strengthTitle"]}>{title}</h3>
+                <p data-section-copy>{copy}</p>
               </li>
             ))}
           </ul>
 
           <div className={styles["bottom"]}>
-            <div>
-              <ul className={styles["checklist"]}>
-                {highlights.map((highlight, index) => (
-                  <li key={highlight} data-scroll-card data-about-reveal={4 + index}>
-                    <Check size={15} aria-hidden="true" />
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="/about"
-                className={`${styles["action"]} resort-action bg-accent text-accent-foreground`}
-                data-about-reveal="7"
-              >
-                More About Us <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-            </div>
-            <figure className={`${styles["photo"]} ${styles["interior"]}`} data-about-reveal="5">
-              <ImageShineFrame className={styles["surface"] ?? "relative block"}>
-                <SiteImage
-                  src={media("work-visuals/office-detail.webp")}
-                  alt="Daylit meeting-room concept with glass and timber finishes"
-                  sizes="(min-width: 1280px) 255px, (min-width: 960px) 22vw, 44vw"
-                />
-              </ImageShineFrame>
-            </figure>
+            <ul className={styles["checklist"]}>
+              {highlights.map((highlight, index) => (
+                <li key={highlight} data-scroll-card data-about-reveal={6 + index}>
+                  <Check size={15} aria-hidden="true" />
+                  {highlight}
+                </li>
+              ))}
+            </ul>
+            <a
+              href="/about"
+              className={`${styles["action"]} resort-action bg-accent text-accent-foreground`}
+              data-about-reveal="9"
+            >
+              More About Us <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>

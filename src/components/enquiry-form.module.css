@@ -4,7 +4,7 @@
   grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--sand) 58%, var(--ivory));
-  border-radius: clamp(1rem, 2vw, 1.65rem);
+  border-radius: clamp(1rem, calc(2 * var(--site-vw)), 1.65rem);
   background: var(--ivory);
   color: var(--ink);
   box-shadow: 0 6px 22px color-mix(in srgb, var(--bronze) 8%, transparent);
@@ -82,7 +82,7 @@
 
 .section .eyebrow {
   gap: clamp(0.65rem, 1.15cqi, 1.3rem);
-  font-size: clamp(0.7rem, 1.28cqi, 1.12rem);
+  font-size: var(--section-eyebrow-size);
   font-weight: 750;
   letter-spacing: 0.12em;
 }

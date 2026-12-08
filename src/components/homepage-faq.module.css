@@ -1,0 +1,394 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  scroll-margin-top: 5.5rem;
+  border-block: 1px solid var(--border);
+  background: linear-gradient(137deg, var(--ivory) 5%, var(--cream) 92%);
+  color: var(--ink);
+}
+
+.artwork {
+  position: relative;
+  width: 100%;
+  height: clamp(12rem, 55vw, 20rem);
+}
+
+.definitions {
+  position: absolute;
+  pointer-events: none;
+}
+
+.aperture,
+.photo,
+.uprightCurves,
+.horizontalCurves {
+  position: absolute;
+  inset: 0;
+}
+
+.aperture {
+  overflow: clip;
+  clip-path: url("#faq-horizontal-photo");
+}
+
+.photo {
+  display: block;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: calc(100% + 14px);
+  margin-top: -7px;
+  object-fit: cover;
+  object-position: 57% 48%;
+}
+
+.uprightCurves,
+.horizontalCurves {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.uprightCurves {
+  display: none;
+}
+
+.innerStroke,
+.outerStroke,
+.sweep {
+  fill: none;
+}
+
+.innerStroke {
+  stroke: var(--ivory);
+  stroke-width: 2.6px;
+}
+
+.outerStroke {
+  stroke: var(--bronze);
+  stroke-width: 1px;
+}
+
+.blueprint {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0 auto;
+  width: min(60%, 44rem);
+  height: clamp(11rem, calc(23 * var(--site-vw)), 20rem);
+  color: var(--bronze);
+  pointer-events: none;
+}
+
+.sweep {
+  stroke: var(--bronze);
+  stroke-width: 2.5px;
+}
+
+.layout {
+  position: relative;
+  width: min(100%, 82rem);
+  margin-inline: auto;
+  padding: 0.2rem 1rem clamp(2.45rem, calc(4.2 * var(--site-vw)), 4.05rem);
+}
+
+.content {
+  min-width: 0;
+}
+
+.heading {
+  margin-block-end: clamp(1rem, calc(2.65 * var(--site-vw)), 2rem);
+  text-align: center;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 0.45rem;
+  color: var(--accent-ink);
+  font-family: var(--font-serif);
+  font-size: var(--section-eyebrow-size);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.label::before,
+.label::after {
+  width: clamp(1.2rem, calc(3.4 * var(--site-vw)), 2.65rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bronze));
+  content: "";
+}
+
+.label::after {
+  transform: rotate(180deg);
+}
+
+.heading h2 {
+  text-wrap: balance;
+}
+
+.heading h2 span {
+  color: var(--accent-ink);
+}
+
+.intro {
+  max-width: 53ch;
+  margin: 0.62rem auto 0;
+  color: var(--muted-foreground);
+}
+
+.faq {
+  --number-column: clamp(2.25rem, calc(7.75 * var(--site-vw)), 6rem);
+  --inset: clamp(0.65rem, calc(1.65 * var(--site-vw)), 1.4rem);
+  display: grid;
+  gap: clamp(0.53rem, calc(0.95 * var(--site-vw)), 0.85rem);
+}
+
+.faqItem {
+  position: relative;
+  overflow: clip;
+  border: 1px solid transparent;
+  border-radius: clamp(1.05rem, calc(2.6 * var(--site-vw)), 2.05rem);
+  background: color-mix(in srgb, var(--ivory) 82%, var(--cream));
+  box-shadow: 0 8px 19px -17px color-mix(in srgb, var(--accent-ink) 64%, transparent);
+}
+
+.faqItem[data-state="open"] {
+  border-color: color-mix(in srgb, var(--bronze) 36%, var(--border));
+  border-end-start-radius: 0.15rem;
+  background: color-mix(in srgb, var(--ivory) 57%, var(--cream));
+  box-shadow: 0 11px 19px -17px color-mix(in srgb, var(--accent-ink) 64%, transparent);
+}
+
+.faqTrigger {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: clamp(3.15rem, calc(4.55 * var(--site-vw)), 3.75rem);
+  grid-template-columns: var(--number-column) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.32rem, calc(0.65 * var(--site-vw)), 0.62rem);
+  padding: 0.62rem var(--inset) 0.62rem 0;
+  border-radius: inherit;
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: var(--section-card-title-size);
+  font-weight: 700;
+  line-height: 1.17;
+  text-align: start;
+}
+
+.faqItem .faqTrigger:focus-visible {
+  outline-offset: -4px;
+}
+
+.faqNumber {
+  padding-inline-start: var(--inset);
+  color: var(--accent-ink);
+  font-size: clamp(1.02rem, calc(1.8 * var(--site-vw)), 1.5rem);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.faqNumber span {
+  position: relative;
+}
+
+.faqNumber svg {
+  position: absolute;
+  inset: -1px auto auto 0;
+  width: calc(var(--number-column) + 0.5rem);
+  height: calc(100% + 0.85rem);
+  fill: var(--accent-ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.faqTrigger[data-state="open"] .faqNumber {
+  color: var(--ivory);
+}
+
+.faqTrigger[data-state="open"] .faqNumber svg {
+  opacity: 1;
+}
+
+.faqIcon {
+  position: relative;
+  width: clamp(1.4rem, calc(2.35 * var(--site-vw)), 1.85rem);
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--accent-ink);
+}
+
+.faqTrigger[data-state="open"] .faqIcon {
+  border-color: var(--accent-ink);
+  background: var(--accent-ink);
+  color: var(--ivory);
+}
+
+.faqIcon::before,
+.faqIcon::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48%;
+  height: 1px;
+  transform: translate(-50%, -50%);
+  background: currentColor;
+  content: "";
+}
+
+.faqIcon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faqTrigger[data-state="open"] .faqIcon::after {
+  transform: translate(-50%, -50%) rotate(0);
+}
+
+.faqAnswer {
+  overflow: hidden;
+}
+
+.faqAnswer p {
+  max-width: 62ch;
+  margin: 0.25rem var(--inset) clamp(0.92rem, calc(1.8 * var(--site-vw)), 1.5rem)
+    calc(var(--number-column) + clamp(0.32rem, calc(0.65 * var(--site-vw)), 0.62rem));
+  padding-inline-start: clamp(0.56rem, calc(1.55 * var(--site-vw)), 1.12rem);
+  border-inline-start: 2px solid var(--bronze);
+  color: var(--muted-foreground);
+}
+
+@media (min-width: 48rem) {
+  .artwork {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 43%;
+    height: auto;
+  }
+
+  .aperture {
+    clip-path: url("#faq-upright-photo");
+  }
+
+  .uprightCurves {
+    display: block;
+  }
+
+  .horizontalCurves {
+    display: none;
+  }
+
+  .layout {
+    display: flex;
+    justify-content: flex-end;
+    padding: clamp(2.55rem, calc(4.1 * var(--site-vw)), 4.25rem)
+      clamp(1.2rem, calc(5.2 * var(--site-vw)), 5rem)
+      clamp(2.95rem, calc(5.2 * var(--site-vw)), 5.1rem) 0;
+    pointer-events: none;
+  }
+
+  .content {
+    width: min(62%, 47.7rem);
+    pointer-events: auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faqItem::before,
+  .faqItem::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    border-radius: inherit;
+    content: "";
+    pointer-events: none;
+  }
+
+  .faqItem::before {
+    background: linear-gradient(112deg, transparent 40%, #ffffff55 50%, transparent 60%) 100% / 250%
+      100%;
+    opacity: 0;
+  }
+
+  .faqItem::after {
+    border: 1px solid var(--bronze);
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .faqItem:hover::after {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faqItem::after {
+    transition: clip-path 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .faqItem:hover::before {
+    animation: faq-sheen 790ms ease-out;
+  }
+
+  .faqIcon,
+  .faqNumber svg {
+    transition:
+      color 240ms ease,
+      background-color 240ms ease,
+      opacity 240ms ease;
+  }
+
+  .faqIcon::after {
+    transition: transform 300ms ease;
+  }
+
+  .faqAnswer[data-state="open"] {
+    animation: faq-expand 330ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .faqAnswer[data-state="closed"] {
+    animation: faq-collapse 280ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+}
+
+@keyframes faq-expand {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes faq-collapse {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes faq-sheen {
+  from {
+    background-position: 100%;
+    opacity: 0;
+  }
+  36% {
+    opacity: 1;
+  }
+  to {
+    background-position: 0;
+    opacity: 0;
+  }
+}

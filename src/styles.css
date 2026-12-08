@@ -61,6 +61,10 @@
 }
 
 :root {
+  --site-zoom: 1;
+  --site-vw: calc(1vw / var(--site-zoom));
+  --site-svh: calc(1svh / var(--site-zoom));
+  --site-dvh: calc(1dvh / var(--site-zoom));
   --radius: 0.75rem;
   --ink: #302820;
   --ivory: #fffdf8;
@@ -69,9 +73,12 @@
   --bronze: #bb9361;
   --bronze-ink: #775128;
   --warm-border: #ded0bc;
-  --section-heading-size: clamp(1.75rem, 2.7vw, 2.625rem);
-  --section-card-title-size: clamp(1.15rem, 1.55vw, 1.45rem);
-  --section-copy-size: clamp(0.9rem, 1.1vw, 1rem);
+  --section-heading-size: clamp(1.75rem, calc(2.7 * var(--site-vw)), 2.625rem);
+  --section-card-title-size: clamp(1.15rem, calc(1.55 * var(--site-vw)), 1.45rem);
+  --section-copy-size: clamp(0.9375rem, calc(1.15 * var(--site-vw)), 1.0625rem);
+  --section-eyebrow-size: clamp(0.75rem, calc(0.95 * var(--site-vw)), 0.875rem);
+  --section-label-size: clamp(0.875rem, calc(1.1 * var(--site-vw)), 1rem);
+  --section-caption-size: 0.8125rem;
 
   /* Use the deeper bronze tone for text and icons on light surfaces. */
   --background: var(--ivory);
@@ -110,6 +117,16 @@
   --sidebar-border: var(--sand);
   --sidebar-ring: var(--accent-ink);
   --shadow-soft: 0 20px 50px -20px color-mix(in srgb, var(--ink) 24%, transparent);
+}
+
+/* Compensated viewport units keep fluid sizes in step with the desktop scale. */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  @supports (zoom: 1.1) {
+    :root {
+      --site-zoom: 1.1;
+      zoom: var(--site-zoom);
+    }
+  }
 }
 
 .resort-content section h2,
@@ -169,7 +186,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.72rem;
+  font-size: var(--section-eyebrow-size);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   font-weight: 600;
@@ -292,7 +309,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: clamp(34.5rem, calc(86svh - 65px), 49rem);
+  min-height: clamp(34.5rem, calc(86 * var(--site-svh) - 65px), 49rem);
   grid-template-rows: 1fr auto;
   background: var(--ivory);
 }
@@ -310,7 +327,7 @@
 .resort-page-hero-layout {
   max-width: 82rem;
   margin-inline: auto;
-  padding-inline: clamp(1rem, 3.8vw, 3.75rem);
+  padding-inline: clamp(1rem, calc(3.8 * var(--site-vw)), 3.75rem);
 }
 
 .resort-hero-layout {
@@ -318,7 +335,7 @@
   display: grid;
   width: 100%;
   align-items: start;
-  padding-block: clamp(1.65rem, 3.35vw, 3.75rem) 1.25rem;
+  padding-block: clamp(1.65rem, calc(3.35 * var(--site-vw)), 3.75rem) 1.25rem;
 }
 
 .resort-hero-intro {
@@ -356,7 +373,10 @@
     color-mix(in srgb, var(--ivory) 87%, transparent),
     color-mix(in srgb, var(--ivory) 74%, transparent) 30%,
     color-mix(in srgb, var(--ivory) 28%, transparent) 48%,
-    transparent 65%
+    transparent 65%,
+    transparent 74%,
+    color-mix(in srgb, var(--ivory) 48%, transparent) 90%,
+    color-mix(in srgb, var(--ivory) 65%, transparent)
   );
   content: "";
 }
@@ -364,40 +384,48 @@
 .resort-hero-links {
   position: relative;
   width: 100%;
-  padding-bottom: clamp(1.25rem, 3vw, 2rem);
+  padding-bottom: clamp(1.25rem, calc(3 * var(--site-vw)), 2rem);
 }
 
 .resort-hero-actions {
   display: grid;
-  width: fit-content;
-  max-width: 100%;
+  width: min(100%, 28.5rem);
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 0.85rem;
-  background: var(--ivory);
 }
 
 .resort-hero-shortcut {
-  display: flex;
+  position: relative;
+  display: grid;
   min-width: 0;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.55rem 0.85rem;
+  min-height: 44px;
+  align-content: start;
+  justify-items: start;
+  gap: 0.35rem;
+  padding: 0.25rem clamp(0.65rem, calc(1.15 * var(--site-vw)), 1.1rem);
   color: var(--ink);
-  transition: background-color 180ms ease;
+  text-shadow: 0 1px 3px var(--ivory);
 }
 
-.resort-hero-shortcut + .resort-hero-shortcut {
-  border-inline-start: 1px solid var(--border);
+.resort-hero-shortcut:first-child {
+  padding-inline-start: 0;
 }
 
-.resort-hero-shortcut:hover {
-  background: var(--sand);
+.resort-hero-shortcut + .resort-hero-shortcut::before {
+  position: absolute;
+  inset-block: 0.15rem;
+  inset-inline-start: 0;
+  border-inline-start: 1px solid color-mix(in srgb, var(--bronze) 70%, var(--ivory));
+  content: "";
+  pointer-events: none;
+}
+
+.resort-hero-shortcut:is(:hover, :focus-visible) strong {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .resort-hero-shortcut svg {
-  flex: none;
   color: var(--accent-ink);
 }
 
@@ -412,10 +440,6 @@
   font-size: 0.75rem;
 }
 
-.resort-hero-actions a:focus-visible {
-  outline-offset: -3px;
-}
-
 .resort-page-hero {
   position: relative;
   isolation: isolate;
@@ -423,7 +447,7 @@
 }
 
 .resort-page-hero-layout {
-  padding-block: calc(65px + clamp(2rem, 4vw, 4rem)) clamp(2rem, 4vw, 4rem);
+  padding-block: calc(65px + clamp(2rem, calc(4 * var(--site-vw)), 4rem)) clamp(2rem, calc(4 * var(--site-vw)), 4rem);
 }
 
 .resort-page-hero-photo::after {
@@ -439,7 +463,7 @@
   }
 
   .resort-hero-intro {
-    max-width: min(41vw, 37rem);
+    max-width: min(calc(41 * var(--site-vw)), 37rem);
   }
 
   .resort-hero-backdrop img {
@@ -531,7 +555,7 @@
 @keyframes resort-reveal {
   from {
     opacity: 0;
-    transform: translateX(clamp(-32px, -5vw, -16px));
+    transform: translateX(clamp(-32px, calc(-5 * var(--site-vw)), -16px));
   }
   to {
     opacity: 1;
@@ -568,41 +592,37 @@
   }
 
   .resort-hero-actions {
-    display: grid;
-    width: 100%;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
+    width: min(100%, 21rem);
   }
 
   .resort-hero-shortcut {
-    min-width: 0;
-    min-height: 44px;
-    gap: 0.3rem;
-    padding: 0.25rem 0.3rem;
+    gap: 0.25rem;
+    padding-inline: 0.55rem;
   }
 
   .resort-hero-shortcut svg {
-    width: 0.875rem;
-    height: 0.875rem;
+    width: 1rem;
+    height: 1rem;
   }
 
   .resort-hero-shortcut strong {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     line-height: 1.2;
   }
 
   .resort-hero-shortcut small {
     margin-top: 0.15rem;
-    font-size: 0.625rem;
+    color: var(--ink);
+    font-size: 0.6875rem;
     line-height: 1.2;
   }
 
   .resort-content .resort-hero-intro h1 {
-    font-size: clamp(2.35rem, 8.4vw, 3.55rem);
+    font-size: clamp(2.35rem, calc(8.4 * var(--site-vw)), 3.55rem);
   }
 
   .resort-content .resort-page-hero h1 {
-    font-size: clamp(2.1rem, 6.25vw, 2.85rem);
+    font-size: clamp(2.1rem, calc(6.25 * var(--site-vw)), 2.85rem);
   }
 
   .resort-content section h3:where(:not([data-section-heading], [data-card-heading])) {
