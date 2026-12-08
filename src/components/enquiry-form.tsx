@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Mail,
@@ -68,12 +68,16 @@ function EnquiryField({
 
 export function EnquiryForm({
   requestedService,
-  contactPage = false,
-}: { requestedService?: string | undefined; contactPage?: boolean } = {}) {
+}: { requestedService?: string | undefined } = {}) {
   const defaultSubject = services.find(({ id }) => id === requestedService)?.name;
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [errors, setErrors] = useState<EnquiryErrors>({});
+  const formRef = useRef<HTMLFormElement>(null);
   const sending = useRef(false);
+
+  useEffect(() => {
+    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [errors]);
 
   function fieldProps(name: EnquiryFieldName) {
     return {
@@ -87,11 +91,6 @@ export function EnquiryForm({
     };
   }
 
-  function showErrors(form: HTMLFormElement, feedback: EnquiryErrors) {
-    setErrors(feedback);
-    requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
-  }
-
   async function sendEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending.current) return;
@@ -101,7 +100,7 @@ export function EnquiryForm({
     setState("idle");
     const validation = validateEnquiry(data);
     if (!validation.ok) {
-      showErrors(form, validation.errors);
+      setErrors(validation.errors);
       return;
     }
     setErrors({});
@@ -112,7 +111,7 @@ export function EnquiryForm({
       const result = await submitEnquiry(data);
       if (result.status === "invalid") {
         setState("idle");
-        showErrors(form, result.errors);
+        setErrors(result.errors);
         return;
       }
       if (result.status === "sent") form.reset();
@@ -133,16 +132,8 @@ export function EnquiryForm({
       <figure className={styles["figure"]}>
         <div className={styles["photo"]}>
           <SiteImage
-            src={media(
-              contactPage
-                ? "work-visuals/consultation-materials.webp"
-                : "work-visuals/enquiry-dining-room.webp",
-            )}
-            alt={
-              contactPage
-                ? "Architectural drawings and finish samples"
-                : "Dining room concept with a marble table and copper pendant lights"
-            }
+            src={media("work-visuals/enquiry-dining-room.webp")}
+            alt="Dining room concept with a marble table and copper pendant lights"
             sizes="(min-width: 1320px) 565px, (min-width: 768px) 42vw, 94vw"
             loading="lazy"
           />
@@ -160,6 +151,7 @@ export function EnquiryForm({
           </p>
         </header>
         <form
+          ref={formRef}
           method="post"
           onSubmit={sendEnquiry}
           noValidate

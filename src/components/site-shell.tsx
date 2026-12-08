@@ -30,6 +30,7 @@ import { ImageShineFrame } from "@/components/image-shine";
 import { SiteLogo } from "@/components/site-logo";
 import { SiteMotion } from "@/components/site-motion";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
+import { ConsultationLink } from "@/components/consultation-dialog";
 
 const socials = [
   [Facebook, "Facebook", "https://www.facebook.com/ssiinfra"],
@@ -63,9 +64,12 @@ export function ContactDetails({ enquiryHref }: { enquiryHref?: string } = {}) {
               Speak with us about construction and interiors for your space.
             </p>
             {enquiryHref && (
-              <a href={enquiryHref} className="resort-action mt-5 bg-accent text-accent-foreground">
+              <ConsultationLink
+                href={enquiryHref}
+                className="resort-action mt-5 bg-accent text-accent-foreground"
+              >
                 Request a Quote <ArrowRight size={16} aria-hidden="true" />
-              </a>
+              </ConsultationLink>
             )}
           </div>
         </div>
@@ -126,13 +130,12 @@ export function Footer({ showQuote = true }: { showQuote?: boolean }) {
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a
+              <ConsultationLink
                 data-footer-reveal
-                href="/contact#enquiry"
                 className="resort-action bg-accent text-accent-foreground"
               >
                 Request a Quote <ArrowRight size={16} aria-hidden="true" />
-              </a>
+              </ConsultationLink>
               <a
                 data-footer-reveal
                 href={call}

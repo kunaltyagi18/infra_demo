@@ -35,79 +35,204 @@
   color: var(--muted-foreground);
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.55rem, 1.12cqi, 1.2rem);
+.showcase {
+  --collapsed-width: clamp(2.75rem, calc(24% - 2.9rem), 18%);
+  --panel-gap: clamp(0.35rem, 0.72cqi, 0.75rem);
+  position: relative;
+  display: flex;
+  height: clamp(16.75rem, 25.5cqi, 24rem);
+  gap: var(--panel-gap);
 }
 
-.cards > button {
+.panel {
+  position: relative;
   isolation: isolate;
-  aspect-ratio: 20 / 21;
-  border-radius: clamp(0.75rem, 1.52cqi, 1.6rem);
+  flex: 0 0 var(--collapsed-width);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--bronze) 40%, var(--border));
+  border-radius: clamp(0.7rem, 1.15cqi, 1.2rem);
+  background: color-mix(in srgb, var(--cream) 84%, var(--ivory));
+  transition:
+    flex-grow 820ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms ease,
+    background-color 360ms ease;
+}
+
+.activePanel {
+  flex-grow: 1;
+  border-color: color-mix(in srgb, var(--bronze) 82%, var(--border));
   background: var(--cream);
+}
+
+.activeMedia {
+  position: absolute;
+  inset: 0;
+  opacity: 0.88;
+  transition: opacity 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.activePanel .activeMedia {
+  opacity: 1;
+}
+
+.activePhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit !important;
+  background: var(--cream);
+}
+
+.activePhoto img {
+  object-position: center;
+}
+
+.activeMedia .activePhoto {
+  cursor: default;
+}
+
+.activePhoto:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: -4px;
+}
+
+.categoryTab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.3rem;
+  padding: clamp(0.45rem, 0.72cqi, 0.75rem);
+  background: linear-gradient(90deg, rgb(30 22 12 / 66%), rgb(30 22 12 / 12%));
+  color: var(--ivory);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 65%);
   cursor: pointer;
 }
 
-.cards > button:first-child img {
-  object-position: center top;
+.categoryTab:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: -4px;
 }
 
-.cards > button:nth-child(2) img {
-  object-position: 58% center;
+.tabNumber {
+  font-size: clamp(0.69rem, 0.95cqi, 0.9rem);
+  font-variant-numeric: tabular-nums;
 }
 
-.cards > button:nth-child(4) img {
-  object-position: 60% center;
+.tabLabel {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: clamp(0.68rem, 1.06cqi, 0.94rem);
+  font-weight: 650;
+  line-height: 1.1;
 }
 
-.caption {
+.activeCaption {
   position: absolute;
   z-index: 3;
   inset: auto 0 0;
-  display: grid;
-  min-height: clamp(2.95rem, 5.42cqi, 5.6rem);
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  min-height: clamp(3.25rem, 5cqi, 4.9rem);
   align-items: center;
-  gap: clamp(0.3rem, 1.02cqi, 1rem);
-  padding: clamp(0.42rem, 0.8cqi, 0.85rem) clamp(0.38rem, 1.55cqi, 1.65rem);
-  border-radius: clamp(0.55rem, 1.25cqi, 1.35rem) clamp(0.55rem, 1.25cqi, 1.35rem) 0 0;
-  background: linear-gradient(
-    118deg,
-    color-mix(in srgb, #34230e 86%, transparent),
-    color-mix(in srgb, #594020 87%, transparent)
-  );
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.55rem, 0.9cqi, 0.9rem) clamp(0.9rem, 1.75cqi, 1.8rem);
+  background: linear-gradient(0deg, color-mix(in srgb, #34230e 80%, transparent), transparent);
   color: var(--ivory);
-  backdrop-filter: blur(9px);
   text-align: start;
   pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.activePanel .activeCaption {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.activeTitle {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: clamp(0.6rem, 1.15cqi, 1.2rem);
 }
 
 .kindIcon {
-  display: none;
-  width: clamp(1rem, 2.55cqi, 2.6rem);
+  width: clamp(1.4rem, 2.25cqi, 2.35rem);
   height: auto;
+  flex: 0 0 auto;
 }
 
-.projectName {
+.activeTitle > span {
   display: grid;
-  font-size: var(--section-caption-size);
+  min-width: 0;
+  gap: 0.3rem;
+}
+
+.activeEyebrow {
+  font-size: var(--section-label-size);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  opacity: 0.84;
+}
+
+.activeTitle strong {
+  font-size: clamp(1.05rem, 2.28cqi, 2.3rem);
   font-weight: 650;
-  line-height: 1.19;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
 }
 
 .photoArrow {
   display: grid;
   width: clamp(1.5rem, 2.47cqi, 2.56rem);
   aspect-ratio: 1;
+  flex: 0 0 auto;
   place-items: center;
   border: 1.4px solid currentColor;
   border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
 }
 
 .photoArrow svg {
   width: 59%;
   height: auto;
+}
+
+.cursorDot {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  translate: -50% -50%;
+  border: 1px solid color-mix(in srgb, var(--ivory) 48%, transparent);
+  border-radius: 50%;
+  background: var(--bronze);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-ink) 24%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursorDot {
+    transition:
+      transform 100ms ease-out,
+      opacity 160ms ease;
+  }
+
+  .cursorDot[data-visible] {
+    opacity: 1;
+  }
 }
 
 .actions {
@@ -141,19 +266,19 @@
   height: auto;
 }
 
-@media (min-width: 23.75rem) {
-  .caption {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+@media (max-width: 35rem) {
+  .activeCaption {
+    gap: 0.4rem;
+    padding-inline: 0.55rem;
+  }
+
+  .activeEyebrow {
+    font-size: 0.63rem;
+    letter-spacing: 0.07em;
   }
 
   .kindIcon {
-    display: block;
-  }
-}
-
-@media (min-width: 56rem) {
-  .cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: none;
   }
 }
 
@@ -165,9 +290,17 @@
       translate 260ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .cards > button:is(:hover, :focus-visible) .photoArrow {
+  .activePhoto:is(:hover, :focus-visible) .photoArrow {
     translate: 2px 0;
     background: var(--ivory);
     color: var(--accent-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .activeMedia,
+  .activePanel .activeCaption {
+    transition: none;
   }
 }

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { SiteLogo } from "@/components/site-logo";
+import { ConsultationLink } from "@/components/consultation-dialog";
 import { nav } from "@/lib/site-navigation";
 
 export function Header({ sticky = false }: { sticky?: boolean }) {
@@ -54,7 +55,7 @@ export function Header({ sticky = false }: { sticky?: boolean }) {
       }}
     >
       <div
-        className={`mx-auto flex items-center justify-between px-4 py-0.5 md:px-6 ${sticky ? "max-w-[82rem]" : "max-w-6xl"}`}
+        className={`mx-auto flex items-center justify-between px-4 py-px md:px-6 ${sticky ? "max-w-[82rem]" : "max-w-6xl"}`}
       >
         <SiteLogo />
         <nav
@@ -72,14 +73,12 @@ export function Header({ sticky = false }: { sticky?: boolean }) {
             </a>
           ))}
         </nav>
-        <a
-          href="/contact#enquiry"
-          className="hidden min-h-11 shrink-0 items-center gap-2 rounded-md border border-accent/70 px-4 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent hover:text-accent-foreground @min-[1100px]/header:inline-flex"
-        >
+        <ConsultationLink className="hidden min-h-11 shrink-0 items-center gap-2 rounded-md border border-accent/70 px-4 text-sm font-semibold text-accent-ink transition-colors hover:bg-accent hover:text-accent-foreground @min-[1100px]/header:inline-flex">
           Request a Quote <ArrowRight size={16} />
-        </a>
+        </ConsultationLink>
         <button
           type="button"
+          id="site-mobile-menu-toggle"
           ref={menuToggle}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -108,13 +107,13 @@ export function Header({ sticky = false }: { sticky?: boolean }) {
             {label}
           </a>
         ))}
-        <a
-          href="/contact#enquiry"
+        <ConsultationLink
+          focusFallback="site-mobile-menu-toggle"
           onClick={() => setOpen(false)}
           className="mt-2 flex min-h-11 items-center justify-center rounded-sm bg-accent px-3 py-2.5 text-center text-sm font-bold text-accent-foreground uppercase transition-colors hover:bg-accent/85"
         >
           Request a Quote
-        </a>
+        </ConsultationLink>
       </nav>
     </header>
   );

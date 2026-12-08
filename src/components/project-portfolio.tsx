@@ -1,56 +1,93 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Photo } from "@/components/project-photo";
-import { services } from "@/lib/client-content";
+import { lohumProject, residentialInteriorProject, services } from "@/lib/client-content";
 import styles from "./project-portfolio.module.css";
 
-type Project = (typeof services)[number];
+type Service = (typeof services)[number];
 type ProjectNote = { description: string; scope: string };
+type PortfolioProject = ProjectNote & {
+  id: string;
+  name: string;
+  category: Service["category"];
+  image: string;
+  actions: readonly { label: string; accessibleLabel: string; href: string }[];
+};
 
 // Scope and photography come from the original S S INFRA portfolio.
-const notes: Record<Project["id"], ProjectNote> = {
+const notes: Record<Service["id"], ProjectNote> = {
   "industrial-construction": {
-    description:
-      "Industrial facilities planned around how people, materials and equipment move through the building. The work emphasises operational efficiency, durable construction and energy-conscious systems.",
+    description: "Durable, energy-conscious facilities with efficient layouts.",
     scope: "Factories and warehouses",
   },
   "residential-construction": {
-    description:
-      "Residential construction with an emphasis on comfortable layouts, natural light and ventilation. Planning responds to everyday use at both the individual home and apartment scale.",
+    description: "Comfortable layouts with natural light and ventilation.",
     scope: "Single-family homes, villas and apartment complexes",
   },
   "commercial-construction": {
-    description:
-      "Commercial buildings with layouts that support the way businesses operate and welcome customers. Adaptable spaces allow for changes in use over time.",
+    description: "Adaptable layouts for businesses and their customers.",
     scope: "Shopping centres, office buildings and retail outlets",
   },
   "institutional-construction": {
-    description:
-      "Construction for environments where safety, functionality and user needs shape the design. The portfolio covers spaces for both learning and healthcare.",
+    description: "Safe, practical spaces for learning and healthcare.",
     scope: "Schools, hospitals and other institutional facilities",
   },
   "office-interiors": {
-    description:
-      "Workplace interiors with ergonomic layouts, furnishings and finishes shaped by how each organisation works.",
+    description: "Ergonomic layouts and finishes tailored to each workplace.",
     scope: "Open-plan workspaces and executive offices",
   },
   "residential-interiors": {
-    description:
-      "Home interiors that reflect the way clients live, with practical storage and carefully selected materials and finishes.",
+    description: "Practical storage and carefully selected finishes for everyday living.",
     scope: "Living rooms, bedrooms and storage",
   },
   "institutional-interiors": {
-    description:
-      "Durable, functional interiors planned for learning and collaboration, with finishes suited to everyday use.",
+    description: "Durable, functional interiors for learning and collaboration.",
     scope: "Libraries, lecture halls and other learning spaces",
   },
 };
 
 const lead = services[3];
-const projects = [lead, ...services.filter(({ id }) => id !== lead.id)];
+const projects: PortfolioProject[] = [
+  ...[lead, ...services.filter(({ id }) => id !== lead.id)].map(
+    ({ id, name, category, project: image }) => {
+      const enquiry = {
+        label: "Enquire",
+        accessibleLabel: `Enquire about ${name}`,
+        href: `/contact?service=${id}#enquiry`,
+      };
+      const actions =
+        id === residentialInteriorProject.id
+          ? [
+              {
+                label: "View Photos",
+                accessibleLabel: `View photos for ${name}`,
+                href: residentialInteriorProject.galleryHref,
+              },
+              enquiry,
+            ]
+          : [enquiry];
 
-function PortfolioEntry({ project }: { project: Project }) {
-  const { id, name, category, project: image } = project;
-  const { description, scope } = notes[id];
+      return { id, name, category, image, ...notes[id], actions };
+    },
+  ),
+  {
+    id: lohumProject.id,
+    name: lohumProject.name,
+    category: "Interiors",
+    image: lohumProject.cover,
+    description: "Client photos of fit-out progress and finished rooms.",
+    scope: "Site work and interior fit-out",
+    actions: [
+      {
+        label: "View Photos",
+        accessibleLabel: `View ${lohumProject.name} photos`,
+        href: lohumProject.galleryHref,
+      },
+    ],
+  },
+];
+
+function PortfolioEntry({ project }: { project: PortfolioProject }) {
+  const { id, name, category, image, description, scope, actions } = project;
 
   return (
     <article
@@ -78,13 +115,13 @@ function PortfolioEntry({ project }: { project: Project }) {
           <dt>Project types</dt>
           <dd>{scope}</dd>
         </dl>
-        <a
-          href={`/contact?service=${id}#enquiry`}
-          aria-label={`Enquire about ${name}`}
-          className={styles["enquiry"]}
-        >
-          Enquire <ArrowUpRight size={17} aria-hidden="true" />
-        </a>
+        <div className={styles["actions"]}>
+          {actions.map(({ href, accessibleLabel, label }) => (
+            <a key={href} href={href} aria-label={accessibleLabel} className={styles["action"]}>
+              {label} <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
       </div>
     </article>
   );

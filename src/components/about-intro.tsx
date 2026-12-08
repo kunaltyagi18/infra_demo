@@ -34,8 +34,8 @@ export function AboutIntro({ homepage = false }: { homepage?: boolean }) {
           <figure className={styles["artwork"]}>
             <ImageShineFrame className={`absolute block overflow-hidden ${styles["facade"]}`}>
               <SiteImage
-                src={media("client-source/commercial-facade.webp")}
-                alt="High-rise towers seen from street level"
+                src={media("work-visuals/about-blue-glass-towers.webp")}
+                alt="Blue-glass high-rise towers beneath a clear sky"
                 loading="lazy"
                 sizes="(min-width: 1312px) 485px, (min-width: 1024px) 38vw, 75vw"
                 className={`${styles["image"]} object-[center_32%]`}

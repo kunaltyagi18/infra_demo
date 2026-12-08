@@ -24,7 +24,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Site
       intro={intro}
     >
       <div className="site-section-shell site-section-space">
-        <EnquiryForm contactPage requestedService={firstQueryValue(service)} />
+        <EnquiryForm requestedService={firstQueryValue(service)} />
       </div>
       <ContactDetails />
       <section id="location" className="site-section-shell scroll-mt-20 pb-[var(--section-space)]">

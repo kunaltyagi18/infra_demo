@@ -14,6 +14,26 @@ export const enquiryEndpoint = "https://email-58kr.onrender.com/mail/ssinfra";
 export const description =
   "S S INFRA is a construction and interiors firm based in Faridabad, Haryana, established in 2014.";
 
+export const residentialInteriorProject = {
+  id: "residential-interiors",
+  name: "Residential Interiors",
+  cover: "projects/residential-interiors/arched-mural-cover.webp",
+  galleryHref: "/photos?project=residential-interiors#gallery",
+  photos: [
+    ["living-room-balcony", "Living room facing the balcony", "Interiors"],
+    ["galley-kitchen", "Galley kitchen with built-in cabinetry", "Interiors"],
+    ["curved-ceiling", "Curved ceiling and balcony glazing", "Interiors"],
+    ["vanity", "Vanity with a vessel basin and lit shelving", "Interiors"],
+    ["wardrobes-and-flooring", "Built-in wardrobes and herringbone flooring", "Interiors"],
+    ["living-room-reverse", "Living room from the balcony side", "Interiors"],
+    ["marble-feature-wall", "Marble feature wall and timber slats", "Interiors"],
+    ["glass-shower", "Bathroom with a glass shower enclosure", "Interiors"],
+    ["wardrobe-wall", "Fitted wardrobe wall", "Interiors"],
+    ["balcony-facing-room", "Room with full-height balcony glazing", "Interiors"],
+    ["herringbone-flooring", "Herringbone flooring and white wall panelling", "Interiors"],
+  ],
+} as const;
+
 export const services = [
   {
     id: "residential-construction",
@@ -61,11 +81,11 @@ export const services = [
       "Open workspaces and executive offices with ergonomic layouts, furnishings and finishes tailored to the organisation.",
   },
   {
-    id: "residential-interiors",
-    name: "Residential Interiors",
+    id: residentialInteriorProject.id,
+    name: residentialInteriorProject.name,
     category: "Interiors",
     image: "service-residential-interiors.png",
-    project: "project-residential-interiors.jpg",
+    project: residentialInteriorProject.cover,
     description:
       "Living rooms and bedrooms that reflect how clients live, with carefully selected materials and practical storage.",
   },
@@ -79,6 +99,56 @@ export const services = [
       "Durable, functional interiors for schools, colleges and other institutions, from libraries to lecture halls.",
   },
 ] as const;
+
+export const lohumProject = {
+  id: "lohum",
+  name: "Lohum Cleantech",
+  cover: "projects/lohum/office-cover.webp",
+  galleryHref: "/photos?project=lohum#gallery",
+  photos: [
+    ["lounge", "Furnished lounge", "Interiors"],
+    ["room-finishes", "Room finishes and fitted cabinet", "Interiors"],
+    ["finished-corridor", "Corridor with wood-look flooring", "Interiors"],
+    ["joinery", "Fitted desk and storage", "Interiors"],
+    ["workspace-fitout", "Workspace fit-out", "Interiors"],
+    ["corridor-fitout", "Corridor during fit-out", "Interiors"],
+    ["ceiling-installation", "Ceiling installation in progress", "Interiors"],
+    ["early-site-interior", "Building interior during site work", "Construction"],
+    ["exterior-site", "Exterior site preparation", "Construction"],
+  ],
+} as const;
+
+export const constructionProgressGallery = {
+  id: "construction-progress",
+  name: "Construction Progress",
+  photos: [
+    ["site-setting-out", "Site layout markings", "Construction"],
+    ["foundation-excavation", "Foundation excavation", "Construction"],
+    ["foundation-concrete", "Concrete work at foundation level", "Construction"],
+    ["foundation-reinforcement", "Foundation reinforcement grid", "Construction"],
+    ["steel-grid-detail", "Steel reinforcement and column starter bars", "Construction"],
+    ["concrete-frame", "Concrete frame and column formwork", "Construction"],
+    ["upper-floor-formwork", "Formwork and temporary supports for the upper floor", "Construction"],
+    ["structure-overview", "Elevated view of the structure under construction", "Construction"],
+    ["upper-slab-reinforcement", "Steel reinforcement for the upper slab", "Construction"],
+  ],
+} as const;
+
+export const msStructureGallery = {
+  id: "ms-structure",
+  name: "MS Structure",
+  photos: [
+    ["rooftop-overview", null, "Construction"],
+    ["exposed-steel-arches", "Exposed steel arches", "Construction"],
+    ["steel-frame-and-roof-services", "Steel frame beside roof services", "Construction"],
+    ["painted-steel-frame", "Painted steel frame beside solar panels", "Construction"],
+    ["frame-along-panel-rows", "Side view along the solar panel rows", "Construction"],
+    ["completed-canopy-and-solar-panels", "Covered canopy beside solar panels", "Construction"],
+    ["canopy-arch-detail", "Canopy arch and support column", "Construction"],
+    ["canopy-side-elevation", "Side elevation of the rooftop canopy", "Construction"],
+    ["canopy-from-neighbouring-roof", "Canopy viewed from the neighbouring roof", "Construction"],
+  ],
+} as const;
 
 export const clients = [
   [
@@ -99,7 +169,7 @@ export const clients = [
   ["Jaypee Knit Fab", "client-logos/jaypee.webp", "Knit fabric manufacturing."],
   ["Akemi MFC Pvt Ltd", "akemi.jpg", "Furniture and construction solutions."],
   [
-    "Lohum Cleantech",
+    lohumProject.name,
     "client-logos/lohum.webp",
     "Battery material recycling, repurposing and refining.",
   ],

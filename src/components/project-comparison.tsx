@@ -17,7 +17,7 @@ import styles from "./project-comparison.module.css";
 const columns = [
   {
     name: "Residential",
-    image: "work-visuals/comparison-residential.webp",
+    image: "work-visuals/comparison-residential-villa.webp",
     icon: House,
     scope: "Residential construction",
     construction: "Homes, villas and apartment complexes",

@@ -26,6 +26,7 @@ import teamStyles from "./leadership.module.css";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { SiteFrame } from "@/components/site-shell";
 import { EnquiryForm } from "@/components/enquiry-form";
+import { ConsultationLink } from "@/components/consultation-dialog";
 import { SiteImage } from "@/components/site-image";
 import { address, brand, description, leadership, media, services } from "@/lib/client-content";
 
@@ -125,12 +126,13 @@ function Hero() {
               sustainability.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
+              <ConsultationLink
+                id="home-consultation-trigger"
                 href="#enquiry"
                 className="resort-action bg-accent text-accent-foreground sm:min-h-12 sm:px-5"
               >
                 Enquire for Details <ArrowRight size={16} aria-hidden="true" />
-              </a>
+              </ConsultationLink>
               <Dialog>
                 <DialogTrigger asChild>
                   <button

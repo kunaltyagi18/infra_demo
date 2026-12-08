@@ -2,9 +2,27 @@
 
 import { useState } from "react";
 import { Photo } from "@/components/project-photo";
+import {
+  constructionProgressGallery,
+  lohumProject,
+  msStructureGallery,
+  residentialInteriorProject,
+} from "@/lib/client-content";
 import styles from "./portfolio-gallery.module.css";
 
-const filters = ["All Photos", "Construction", "Interiors", "Client Archive"] as const;
+const projectGalleries = [
+  lohumProject,
+  residentialInteriorProject,
+  constructionProgressGallery,
+  msStructureGallery,
+] as const;
+const filters = [
+  "All Photos",
+  "Construction",
+  "Interiors",
+  "Client Archive",
+  ...projectGalleries.map(({ name }) => name),
+] as const;
 type Filter = (typeof filters)[number];
 
 const photos: ReadonlyArray<{
@@ -12,7 +30,16 @@ const photos: ReadonlyArray<{
   file: string;
   category: "Construction" | "Interiors";
   archive?: boolean;
+  project?: (typeof projectGalleries)[number]["name"];
 }> = [
+  ...projectGalleries.flatMap(({ id, name, photos }) =>
+    photos.map(([file, caption, category]) => ({
+      caption: caption ? `${name} – ${caption}` : name,
+      file: `projects/${id}/${file}.webp`,
+      category,
+      project: name,
+    })),
+  ),
   {
     caption: "Commercial building frame",
     file: "archive/commercial-frame.webp",
@@ -55,11 +82,16 @@ const photos: ReadonlyArray<{
   },
 ];
 
-export function PortfolioGallery() {
-  const [filter, setFilter] = useState<Filter>("All Photos");
+export function PortfolioGallery({ project }: { project: string | undefined }) {
+  const [filter, setFilter] = useState<Filter>(
+    projectGalleries.find(({ id }) => id === project)?.name ?? "All Photos",
+  );
   const visible = photos.filter(
-    ({ category, archive }) =>
-      filter === "All Photos" || category === filter || (filter === "Client Archive" && archive),
+    ({ category, archive, project }) =>
+      filter === "All Photos" ||
+      category === filter ||
+      (filter === "Client Archive" && archive) ||
+      project === filter,
   );
 
   return (

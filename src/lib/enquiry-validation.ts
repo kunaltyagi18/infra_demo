@@ -9,7 +9,7 @@ export const enquiryLimits = {
 
 export type EnquiryFieldName = keyof typeof enquiryLimits;
 export type EnquiryErrors = Partial<Record<EnquiryFieldName, string>>;
-const fields = Object.keys(enquiryLimits) as EnquiryFieldName[];
+export type EnquiryValues = Record<EnquiryFieldName, string>;
 
 const personName = /^\p{L}[\p{L}\p{M}]*\.?(?:[ ’'-]\p{L}[\p{L}\p{M}]*\.?)*$/u;
 const emailFormat =
@@ -17,6 +17,11 @@ const emailFormat =
 const phoneFormat = /^\+?\d(?:[ -]?\d){8,14}$/;
 const hasLettersOrNumbers = /[\p{L}\p{N}]/u;
 const controlCharacters = /\p{Cc}/u;
+const placeholderPhone = /^(\d)\1+$/;
+
+function countLettersAndNumbers(value: string) {
+  return (value.match(/[\p{L}\p{N}]/gu) ?? []).length;
+}
 
 export function validateEnquiry(form: FormData) {
   const errors: EnquiryErrors = {};
@@ -47,10 +52,13 @@ export function validateEnquiry(form: FormData) {
   const subject = read("subject");
   const message = read("message");
   const localEmail = email.split("@", 1)[0] ?? "";
+  const phoneDigits = phone.replace(/\D/g, "");
+  const nationalPhone =
+    phone.startsWith("+91") && phoneDigits.length === 12 ? phoneDigits.slice(2) : phoneDigits;
 
-  if (name.length < 2 || !personName.test(name)) {
+  if ((name.match(/\p{L}/gu) ?? []).length < 2 || !personName.test(name)) {
     errors.name ??=
-      "Enter at least 2 characters using letters, spaces, or common name punctuation.";
+      "Enter your name using at least 2 letters. Spaces and common name punctuation are allowed.";
   }
   if (city && !hasLettersOrNumbers.test(city)) {
     errors.city ??= "Enter a project location or leave this field blank.";
@@ -60,12 +68,14 @@ export function validateEnquiry(form: FormData) {
   }
   if (!phoneFormat.test(phone)) {
     errors.phone ??= "Enter 9–15 digits. You can include a + country code, spaces, or hyphens.";
+  } else if (placeholderPhone.test(nationalPhone)) {
+    errors.phone ??= "Enter a valid phone number without placeholder digits.";
   }
-  if (subject.length < 4 || !hasLettersOrNumbers.test(subject)) {
-    errors.subject ??= "Enter a subject of at least 4 characters.";
+  if (countLettersAndNumbers(subject) < 4) {
+    errors.subject ??= "Enter a subject with at least 4 letters or numbers.";
   }
-  if (message.replace(/\s/g, "").length < 10 || !hasLettersOrNumbers.test(message)) {
-    errors.message ??= "Describe your project in at least 10 characters, excluding spaces.";
+  if (countLettersAndNumbers(message) < 10) {
+    errors.message ??= "Describe your project using at least 10 letters or numbers.";
   }
 
   if (Object.keys(errors).length) return { ok: false, errors } as const;

@@ -1,14 +1,6 @@
-import { Armchair, ArrowRight, Factory, House, Landmark } from "lucide-react";
-import { Photo } from "@/components/project-photo";
-import { services } from "@/lib/client-content";
+import { ArrowRight } from "lucide-react";
+import { HomeProjectShowcase } from "@/components/home-project-showcase";
 import styles from "./home-project-gallery.module.css";
-
-const highlights = [
-  { name: services[0].name, file: "archive/residential-frame.webp", Icon: House },
-  { name: services[2].name, file: "service-institutional.jpg", Icon: Landmark },
-  { name: services[3].name, file: "archive/industrial-frame.webp", Icon: Factory },
-  { name: services[4].name, file: "service-office.jpg", Icon: Armchair },
-] as const;
 
 function GalleryWaves() {
   return (
@@ -45,36 +37,12 @@ export function HomeProjectGallery() {
           <span className="eyebrow">Our Work</span>
           <h2 id="featured-work-heading">Construction &amp; Interior Projects</h2>
           <p data-section-copy>
-            Explore residential, institutional, industrial and office project categories.
+            Explore our residential, institutional, industrial and office project categories. Photos
+            illustrate each category.
           </p>
         </div>
 
-        <div className={styles["cards"]}>
-          {highlights.map(({ file, name, Icon }) => {
-            const [firstWord, ...rest] = name.split(" ");
-            return (
-              <Photo
-                key={file}
-                file={file}
-                caption={name}
-                tile="block w-full"
-                sizes="(min-width: 1440px) 330px, (min-width: 896px) 25vw, 48vw"
-                overlay={
-                  <span className={styles["caption"]} aria-hidden="true">
-                    <Icon className={styles["kindIcon"]} strokeWidth={1.35} />
-                    <span className={styles["projectName"]}>
-                      <span>{firstWord}</span>
-                      <span>{rest.join(" ")}</span>
-                    </span>
-                    <span className={styles["photoArrow"]}>
-                      <ArrowRight />
-                    </span>
-                  </span>
-                }
-              />
-            );
-          })}
-        </div>
+        <HomeProjectShowcase />
 
         <div id="project-comparison" className={`${styles["actions"]} scroll-mt-24`}>
           <a href="/projects" className={`resort-action ${styles["primary"]}`}>

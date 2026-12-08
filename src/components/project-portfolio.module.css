@@ -72,7 +72,13 @@
   font-weight: 750;
 }
 
-.enquiry {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(0.65rem, 1.1vw, 1.15rem);
+}
+
+.action {
   display: inline-flex;
   width: fit-content;
   min-height: 2.75rem;
@@ -85,11 +91,11 @@
   text-underline-offset: 0.2em;
 }
 
-.enquiry svg {
+.action svg {
   flex: none;
 }
 
-.enquiry:is(:hover, :focus-visible) {
+.action:is(:hover, :focus-visible) {
   text-decoration: underline;
 }
 

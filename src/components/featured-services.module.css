@@ -232,6 +232,16 @@
   background: transparent;
 }
 
+@media (width < 768px) {
+  .transparentFeatures {
+    margin-block-start: clamp(1.65rem, 6vw, 2.2rem);
+  }
+
+  .transparentFeatures li {
+    padding-block: 0.9rem;
+  }
+}
+
 .features strong,
 .featureCopy {
   display: block;
