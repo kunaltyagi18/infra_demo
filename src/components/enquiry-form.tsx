@@ -66,9 +66,7 @@ function EnquiryField({
   );
 }
 
-export function EnquiryForm({
-  requestedService,
-}: { requestedService?: string | undefined } = {}) {
+export function EnquiryForm({ requestedService }: { requestedService?: string | undefined } = {}) {
   const defaultSubject = services.find(({ id }) => id === requestedService)?.name;
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [errors, setErrors] = useState<EnquiryErrors>({});
